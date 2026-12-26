@@ -1,18 +1,19 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ContestCheck · 제출 리허설</title>
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="rehearsal.css"><link rel="icon" href="logo.svg">
-<script src="app.js" defer></script><script src="rehearsal.js" defer></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RubricLoop · 기획서 검토</title>
+<link rel="stylesheet" href="loop.css"><link rel="icon" href="loop.svg">
+<script src="loop.js" defer></script>
 </head>
 <body>
 <header><div class="wrap bar">
-<div class="logo"><img src="logo.svg" width="33" alt="">ContestCheck</div>
-<nav><button id="rehearsal" class="active">제출 리허설</button><button id="desk">원문·파일 검토</button><button id="history">변경 기록</button></nav>
-<div class="actions"><button id="help" class="plain" data-icon="help">이용 안내</button><button id="new" class="primary" data-icon="plus">새 검토</button></div>
+<a class="brand" href="/"><img src="loop.svg" alt="" width="34">RubricLoop</a>
+<nav aria-label="검토 메뉴"><button data-do="home" aria-current="page">기획서 검토</button><button data-do="diff">변경 비교</button><a href="schedule.html" target="_blank" rel="noopener">일정 대조 ↗</a></nav>
+<div class="tools"><button class="quiet" data-do="help">이용 안내</button><button class="primary" data-do="new">내 파일 검토</button></div>
 </div></header>
-<main class="wrap" id="app"><div class="empty">공개 규칙과 예시 PDF를 대조하고 있습니다.</div></main>
-<dialog id="modal" aria-labelledby="dialogtitle"></dialog>
-<div role="status" aria-live="polite" id="toast"></div>
+<main id="app" class="wrap"><div class="wait">기획서 본문을 읽고 있습니다.</div></main>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+<input id="file" type="file" accept=".pdf,.txt,.md" aria-label="기획서" hidden>
 </body></html>

@@ -143,3 +143,7 @@
 [teaser]: https://teaser.daker.ai/dacon-human-in-the-loop#tp-schedule-title
 [teaserfaq]: https://teaser.daker.ai/dacon-human-in-the-loop#tp-faq-title
 [ranking]: https://daker.ai/public/hackathons/dacon-human-in-the-loop-2026?section=leaderboard
+
+## GitHub 공개와 플랫폼 공유
+
+[동의사항][consent] 나8 B는 참가자가 작성한 대회 관련 공개 코드에 데이콘 플랫폼을 통한 공유 조건을 둔다. 외부 공개 저장소만으로 이 조건을 충족하거나, 데이콘에 링크만 게시하면 충분하다는 운영진의 확인은 받지 못했다. 라이선스 적용과 게시 위치를 확인한다. 대회 가입, 데이콘 게시, 1차 PDF 제출은 각기 별도 절차다.

@@ -196,7 +196,7 @@ try:
                     L('#desk').click()
                 t.wait_for_selector('#priority')
             def esc():t.keyboard.press('Escape')
-            t.goto(base)
+            t.goto(base+'/schedule.html')
             t.evaluate('document.fonts.ready')
             rehearsal(t,snap)
             settled(from_plan=True)

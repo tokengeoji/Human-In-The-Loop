@@ -111,7 +111,7 @@ def exercise(page, url, width):
         expect(find('#rankList input:checked')).to_have_count(1)
         expect(find('#tryPair')).to_be_enabled()
 
-    page.goto(url)
+    page.goto(url+'/schedule.html')
     expect(find('#keepTrial')).to_be_enabled(timeout=15000)
     page.evaluate('document.fonts.ready')
     # The optional shortcut uses the same fictional wording and must never

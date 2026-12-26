@@ -115,7 +115,7 @@ async def run(request:Request):
         return await run_in_threadpool(analyze,documents,draft,form.get('target',STAGES[0]),int(year))
 @app.post('/api/review')
 async def review_pdf(request:Request):
-    from .rubric import review
+    from .loop import review
     async with request.form(max_files=3,max_fields=2,max_part_size=100_000) as form:
         file=form.get('draft')
         if len(form.multi_items())!=1 or not hasattr(file,'filename') or not file.filename:
@@ -125,5 +125,20 @@ async def review_pdf(request:Request):
             return await run_in_threadpool(review,doc)
         except ValueError:
             reject('본문 근거를 검증하지 못했습니다. 텍스트를 선택할 수 있는 문서를 사용하세요.')
+
+@app.post('/api/recover')
+async def find_evidence(request:Request):
+    from .loop import search_once
+    async with request.form(max_files=1,max_fields=2,max_part_size=2000) as form:
+        f=form.get('draft')
+        question=form.get('question')
+        topic=form.get('topic','')
+        from .rubric import RUBRIC
+        if not isinstance(topic,str) or (topic and topic not in RUBRIC):
+            reject('평가 항목을 확인하세요.')
+        if not getattr(f,'filename',None) or not isinstance(question,str) or not 1<=len(question.strip())<=200:
+            reject('기획서 한 개와 200자 이내 질문을 입력하세요.')
+        doc=await run_in_threadpool(parse,f.filename,await f.read(),True)
+        return await run_in_threadpool(search_once,doc,question.strip(),topic)
 
 app.mount('/', StaticFiles(directory=ROOT/'frontend',html=True),name='ui')

@@ -1,0 +1,314 @@
+[
+  {
+    "id": "G01",
+    "predictions": {
+      "problem": {
+        "status": "weak",
+        "page": 1
+      },
+      "ai": {
+        "status": "weak",
+        "page": 2
+      },
+      "ux": {
+        "status": "weak",
+        "page": 3
+      },
+      "build": {
+        "status": "weak",
+        "page": 1
+      },
+      "impact": {
+        "status": "weak",
+        "page": 1
+      }
+    },
+    "seconds": 20.0204
+  },
+  {
+    "id": "G02",
+    "predictions": {
+      "problem": {
+        "status": "weak",
+        "page": 1
+      },
+      "ai": {
+        "status": "weak",
+        "page": 2
+      },
+      "ux": {
+        "status": "weak",
+        "page": 3
+      },
+      "build": {
+        "status": "weak",
+        "page": 4
+      },
+      "impact": {
+        "status": "weak",
+        "page": 1
+      }
+    },
+    "seconds": 19.6057
+  },
+  {
+    "id": "G03",
+    "predictions": {
+      "problem": {
+        "status": "weak",
+        "page": 1
+      },
+      "ai": {
+        "status": "weak",
+        "page": 2
+      },
+      "ux": {
+        "status": "weak",
+        "page": 3
+      },
+      "build": {
+        "status": "weak",
+        "page": 1
+      },
+      "impact": {
+        "status": "weak",
+        "page": 1
+      }
+    },
+    "seconds": 18.3862
+  },
+  {
+    "id": "G04",
+    "predictions": {
+      "problem": {
+        "status": "weak",
+        "page": 1
+      },
+      "ai": {
+        "status": "weak",
+        "page": 2
+      },
+      "ux": {
+        "status": "weak",
+        "page": 3
+      },
+      "build": {
+        "status": "weak",
+        "page": 4
+      },
+      "impact": {
+        "status": "weak",
+        "page": 1
+      }
+    },
+    "seconds": 23.1435
+  },
+  {
+    "id": "G05",
+    "predictions": {
+      "problem": {
+        "status": "strong",
+        "page": 1
+      },
+      "ai": {
+        "status": "weak",
+        "page": 2
+      },
+      "ux": {
+        "status": "weak",
+        "page": 3
+      },
+      "build": {
+        "status": "strong",
+        "page": 3
+      },
+      "impact": {
+        "status": "weak",
+        "page": 1
+      }
+    },
+    "seconds": 22.0014
+  },
+  {
+    "id": "G06",
+    "predictions": {
+      "problem": {
+        "status": "strong",
+        "page": 1
+      },
+      "ai": {
+        "status": "strong",
+        "page": 2
+      },
+      "ux": {
+        "status": "weak",
+        "page": 2
+      },
+      "build": {
+        "status": "strong",
+        "page": 2
+      },
+      "impact": {
+        "status": "weak",
+        "page": 2
+      }
+    },
+    "seconds": 18.8818
+  },
+  {
+    "id": "G07",
+    "predictions": {
+      "problem": {
+        "status": "weak",
+        "page": 1
+      },
+      "ai": {
+        "status": "weak",
+        "page": 2
+      },
+      "ux": {
+        "status": "weak",
+        "page": 3
+      },
+      "build": {
+        "status": "weak",
+        "page": 4
+      },
+      "impact": {
+        "status": "weak",
+        "page": 1
+      }
+    },
+    "seconds": 25.6135
+  },
+  {
+    "id": "G08",
+    "predictions": {
+      "problem": {
+        "status": "strong",
+        "page": 1
+      },
+      "ai": {
+        "status": "weak",
+        "page": 2
+      },
+      "ux": {
+        "status": "weak",
+        "page": 3
+      },
+      "build": {
+        "status": "weak",
+        "page": 4
+      },
+      "impact": {
+        "status": "weak",
+        "page": 1
+      }
+    },
+    "seconds": 21.8225
+  },
+  {
+    "id": "G09",
+    "predictions": {
+      "problem": {
+        "status": "strong",
+        "page": 1
+      },
+      "ai": {
+        "status": "strong",
+        "page": 2
+      },
+      "ux": {
+        "status": "weak",
+        "page": 3
+      },
+      "build": {
+        "status": "strong",
+        "page": 1
+      },
+      "impact": {
+        "status": "weak",
+        "page": 3
+      }
+    },
+    "seconds": 19.7986
+  },
+  {
+    "id": "G10",
+    "predictions": {
+      "problem": {
+        "status": "weak",
+        "page": 1
+      },
+      "ai": {
+        "status": "weak",
+        "page": 2
+      },
+      "ux": {
+        "status": "weak",
+        "page": 3
+      },
+      "build": {
+        "status": "weak",
+        "page": 1
+      },
+      "impact": {
+        "status": "weak",
+        "page": 1
+      }
+    },
+    "seconds": 20.5277
+  },
+  {
+    "id": "G11",
+    "predictions": {
+      "problem": {
+        "status": "strong",
+        "page": 1
+      },
+      "ai": {
+        "status": "weak",
+        "page": 2
+      },
+      "ux": {
+        "status": "weak",
+        "page": 3
+      },
+      "build": {
+        "status": "weak",
+        "page": 4
+      },
+      "impact": {
+        "status": "weak",
+        "page": 1
+      }
+    },
+    "seconds": 22.8767
+  },
+  {
+    "id": "G12",
+    "predictions": {
+      "problem": {
+        "status": "strong",
+        "page": 1
+      },
+      "ai": {
+        "status": "strong",
+        "page": 2
+      },
+      "ux": {
+        "status": "strong",
+        "page": 3
+      },
+      "build": {
+        "status": "strong",
+        "page": 3
+      },
+      "impact": {
+        "status": "strong",
+        "page": 3
+      }
+    },
+    "seconds": 23.6613
+  }
+]

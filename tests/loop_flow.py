@@ -1,0 +1,152 @@
+"""Headless integration tests against a temporary local server. No external pages."""
+import sys
+from pathlib import Path
+import json
+import shutil
+from playwright.sync_api import sync_playwright,expect
+from bridge_flow import local_app
+
+ROOT=Path(__file__).resolve().parents[1]
+def check(p,url,w):
+    errors=[]
+    p.on('pageerror',lambda exc:errors.append(str(exc)))
+    p.set_default_timeout(24000)
+    q=p.locator
+    def click(k):q(f'[data-do="{k}"]').first.click()
+    def snap(name):
+        p.evaluate("document.fonts.ready")
+        assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(w,name)
+        assert p.evaluate("!document.querySelector('dialog[open]')||document.querySelector('dialog').scrollWidth<=document.querySelector('dialog').clientWidth+1"),name
+        if w in [1440,390]:
+            p.screenshot(path=ROOT/'screenshots'/f'{w}-loop-{name}.png',
+                         full_page=not p.locator('dialog').is_visible(),animations='disabled')
+    p.goto(url)
+    expect(q('h1')).to_contain_text('비교 기준')
+    expect(q('.row')).to_have_count(5)
+    expect(q('.row.on')).to_contain_text('기대 효과')
+    expect(q('.facts')).to_contain_text('8 / 8')
+    snap('review')
+    click('rules')
+    snap('rules')
+    expect(q('.entry')).to_have_count(13)
+    p.keyboard.press('Escape')
+    click('source')
+    expect(q('mark.line')).to_have_count(2)
+    snap('source')
+    p.keyboard.press('Escape')
+    click('help')
+    snap('help')
+    p.keyboard.press('Escape')
+    click('todo')
+    click('plan')
+    expect(q('#invalid')).to_contain_text('판단')
+    q('#reason').fill('기존 방식과 준비 시간, 누락률을 비교하자.')
+    click('plan')
+    expect(q('.log')).to_contain_text('기존 방식')
+    snap('plan')
+    click('after')
+    expect(q('h1')).to_contain_text('수정 전후')
+    expect(q('details')).to_have_count(5)
+    expect(q('details[open]')).to_have_count(1)
+    expect(q('.change + details')).to_contain_text('단서 증가')
+    expect(q('details[open]')).to_contain_text('이전 기록')
+    expect(q('details[open]')).to_contain_text('누락률')
+    snap('diff')
+    q('details[open] button').click()
+    expect(q('.row.on')).to_contain_text('근거 후보')
+    expect(q('.log')).to_have_count(0)
+    click('find')
+    q('#query').fill('기존 방식과 말결의 평균 소요 시간과 누락률 비교')
+    q('#ask button').click()
+    expect(q('#discover')).to_contain_text('제안',timeout=30000)
+    expect(q('.choice').first).to_be_visible()
+    snap('search')
+    click('apply')
+    expect(q('#invalid')).to_contain_text('선택')
+    q('#manual').select_option('4')
+    q('.choice').filter(has_text='참가자 12명이').first.click()
+    q('#reason').fill('참가자 12명의 두 조건과 평가지표를 원문에서 확인했다.')
+    click('apply')
+    expect(q('.row.on')).to_contain_text('직접 확인')
+    expect(q('.log')).to_contain_text('두 조건')
+    snap('checked')
+    with p.expect_download() as download:
+        click('save')
+    record=json.loads(download.value.path().read_text())
+    assert record['current']['rows'][-1]['manual']['e']['page']==4
+    assert record['previous']['rows'][-1]['manual']['status']=='todo'
+    click('undo')
+    click('find')
+    q('#manual').select_option('3')
+    q('.choice').first.click()
+    q('#reason').fill('그림에 표시된 단서를 기록하는 테스트')
+    click('apply')
+    expect(q('.detail')).to_contain_text('그림 또는 표 직접 확인')
+    click('undo')
+    click('new')
+    snap('upload')
+    if w==1440:
+        p.evaluate("""() => {const f=new DataTransfer(); f.items.add(new File([new Uint8Array(24000001)],'large.pdf'));document.querySelector('.filezone').dispatchEvent(new DragEvent('drop',{dataTransfer:f}))}""")
+        expect(q('dialog')).to_contain_text('24 MB 이하')
+        p.keyboard.press('Escape')
+        click('new')
+    q('#file').set_input_files({'name':'bad.pdf','mimeType':'application/pdf','buffer':b'NOT A PDF'})
+    expect(q('dialog')).to_contain_text('검토하지 못했습니다')
+    expect(q('h1')).to_contain_text('원본')
+    snap('error')
+    p.keyboard.press('Escape')
+    click('new')
+    q('#file').set_input_files({'name':'sample.md','mimeType':'text/markdown','buffer':'<img src=x onerror="alert(1)">고장 원인을 사례로 제시한다.'.encode()})
+    expect(q('.facts')).to_contain_text('sample.md')
+    expect(q('.alert')).to_contain_text('PDF 1부')
+    click('source')
+    expect(q('dialog img')).to_have_count(0)
+    expect(q('dialog')).to_contain_text('<img')
+    p.keyboard.press('Escape')
+    click('new')
+    q('#file').set_input_files(ROOT/'frontend/before.pdf')
+    expect(q('h1')).to_contain_text('비교 기준')
+    click('compare')
+    q('#file').set_input_files(ROOT/'frontend/before.pdf')
+    expect(q('#notice')).to_contain_text('같은 파일')
+    click('compare')
+    q('#file').set_input_files(ROOT/'frontend/after.pdf')
+    expect(q('details[open]')).to_contain_text('단서 증가')
+    click('home')
+    for k in ('problem','ai','ux','build','impact'):
+        q(f'[data-key="{k}"]').click()
+        expect(q('.row.on')).to_have_attribute('data-key',k)
+    click('new')
+    click('sample')
+    expect(q('[data-do="split"]')).to_be_visible()
+    click('split')
+    expect(q('.facts')).to_contain_text('근거분산')
+    expect(q('.detail')).to_contain_text('보완 권장')
+    click('find')
+    expect(q('#discover')).to_contain_text('항목 분류',timeout=30000)
+    if 'E5' in q('#discover').text_content():
+        choice=q('.choice').filter(has_text='몇 분이 걸렸는지').first
+        expect(choice).to_be_visible()
+        choice.click()
+    else:
+        q('#manual').select_option('3')
+        q('.choice').filter(has_text='몇 분이 걸렸는지').first.click()
+    q('#context').check()
+    snap('recover')
+    q('#reason').fill('3쪽에 두 가지 연습 조건과 녹음까지 걸린 분을 재는 방법이 있다.')
+    click('apply')
+    expect(q('.detail')).to_contain_text('직접 확인')
+    expect(q('.detail blockquote').first).to_contain_text('발표자 열두 명')
+    expect(q('.detail blockquote').first).to_contain_text('몇 분이 걸렸는지')
+    snap('linked')
+    assert not errors,errors
+    print('passed',w,flush=True)
+
+if __name__=='__main__':
+    with local_app() as url, sync_playwright() as pw:
+        b=pw.chromium.launch(executable_path=shutil.which('chromium'))
+        for w in (390,1440,768,320):
+            p=b.new_page(viewport={'width':w,'height':940 if w>400 else 844},locale='ko-KR')
+            check(p,url,w)
+            p.close()
+        b.close()

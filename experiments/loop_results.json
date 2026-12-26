@@ -1,0 +1,2414 @@
+{
+  "inputs": {
+    "rubric_gold.json": "8c0907aed3714f8cfe55a00064d8ddef487185f0be203b92fb677bec5affe4f6",
+    "measure_loop.py": "7a42f24425ab7590cf549c029fe91c9049aba46d546575ff74868f5222a3c4b2",
+    "rubric.py": "b02ac772afb453b3a3fe89696034d09122744850039eee8d81cfd36a27b9a21d"
+  },
+  "arms": {
+    "rules": {
+      "metrics": {
+        "agreement": 50,
+        "correct_page": 29,
+        "invalid": 0,
+        "tp": 40,
+        "tn": 14,
+        "fp": 6,
+        "fn": 0,
+        "precision": 0.8696,
+        "recall": 1.0,
+        "f1": 0.9302,
+        "fpr": 0.3,
+        "seconds": 0.0019
+      },
+      "details": [
+        {
+          "id": "G01",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "strong",
+              "page": 2,
+              "span": [
+                1,
+                2,
+                0,
+                182
+              ]
+            },
+            "ux": {
+              "status": "weak",
+              "page": 3,
+              "span": [
+                1,
+                2,
+                0,
+                62
+              ]
+            },
+            "build": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "impact": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            }
+          },
+          "seconds": 0.01103
+        },
+        {
+          "id": "G02",
+          "predictions": {
+            "problem": {
+              "status": "weak",
+              "page": 1,
+              "span": [
+                1,
+                2,
+                0,
+                83
+              ]
+            },
+            "ai": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ux": {
+              "status": "strong",
+              "page": 2,
+              "span": [
+                1,
+                2,
+                0,
+                146
+              ]
+            },
+            "build": {
+              "status": "strong",
+              "page": 3,
+              "span": [
+                1,
+                2,
+                0,
+                146
+              ]
+            },
+            "impact": {
+              "status": "weak",
+              "page": 4,
+              "span": [
+                1,
+                2,
+                0,
+                62
+              ]
+            }
+          },
+          "seconds": 0.00184
+        },
+        {
+          "id": "G03",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "weak",
+              "page": 1,
+              "span": [
+                1,
+                2,
+                0,
+                81
+              ]
+            },
+            "ux": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "build": {
+              "status": "weak",
+              "page": 2,
+              "span": [
+                1,
+                2,
+                0,
+                47
+              ]
+            },
+            "impact": {
+              "status": "strong",
+              "page": 3,
+              "span": [
+                1,
+                2,
+                0,
+                171
+              ]
+            }
+          },
+          "seconds": 0.00103
+        },
+        {
+          "id": "G04",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "weak",
+              "page": 3,
+              "span": [
+                1,
+                2,
+                0,
+                53
+              ]
+            },
+            "ux": {
+              "status": "strong",
+              "page": 2,
+              "span": [
+                1,
+                2,
+                0,
+                132
+              ]
+            },
+            "build": {
+              "status": "weak",
+              "page": 4,
+              "span": [
+                1,
+                2,
+                0,
+                36
+              ]
+            },
+            "impact": {
+              "status": "weak",
+              "page": 2,
+              "span": [
+                1,
+                2,
+                0,
+                132
+              ]
+            }
+          },
+          "seconds": 0.00118
+        },
+        {
+          "id": "G05",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "strong",
+              "page": 1,
+              "span": [
+                1,
+                2,
+                0,
+                189
+              ]
+            },
+            "ux": {
+              "status": "weak",
+              "page": 1,
+              "span": [
+                1,
+                2,
+                0,
+                189
+              ]
+            },
+            "build": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "impact": {
+              "status": "strong",
+              "page": 3,
+              "span": [
+                1,
+                2,
+                0,
+                173
+              ]
+            }
+          },
+          "seconds": 0.00118
+        },
+        {
+          "id": "G06",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ux": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "build": {
+              "status": "strong",
+              "page": 2,
+              "span": [
+                1,
+                2,
+                0,
+                172
+              ]
+            },
+            "impact": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            }
+          },
+          "seconds": 0.00064
+        },
+        {
+          "id": "G07",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ux": {
+              "status": "weak",
+              "page": 3,
+              "span": [
+                1,
+                2,
+                0,
+                60
+              ]
+            },
+            "build": {
+              "status": "strong",
+              "page": 2,
+              "span": [
+                1,
+                2,
+                0,
+                150
+              ]
+            },
+            "impact": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            }
+          },
+          "seconds": 0.00113
+        },
+        {
+          "id": "G08",
+          "predictions": {
+            "problem": {
+              "status": "weak",
+              "page": 3,
+              "span": [
+                1,
+                2,
+                0,
+                149
+              ]
+            },
+            "ai": {
+              "status": "weak",
+              "page": 2,
+              "span": [
+                1,
+                2,
+                0,
+                149
+              ]
+            },
+            "ux": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "build": {
+              "status": "weak",
+              "page": 4,
+              "span": [
+                1,
+                2,
+                0,
+                49
+              ]
+            },
+            "impact": {
+              "status": "strong",
+              "page": 3,
+              "span": [
+                1,
+                2,
+                0,
+                149
+              ]
+            }
+          },
+          "seconds": 0.00104
+        },
+        {
+          "id": "G09",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "weak",
+              "page": 1,
+              "span": [
+                2,
+                2,
+                0,
+                9
+              ]
+            },
+            "ux": {
+              "status": "weak",
+              "page": 2,
+              "span": [
+                1,
+                2,
+                0,
+                131
+              ]
+            },
+            "build": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "impact": {
+              "status": "weak",
+              "page": 1,
+              "span": [
+                4,
+                4,
+                0,
+                8
+              ]
+            }
+          },
+          "seconds": 0.00097
+        },
+        {
+          "id": "G10",
+          "predictions": {
+            "problem": {
+              "status": "strong",
+              "page": 3,
+              "span": [
+                1,
+                2,
+                0,
+                135
+              ]
+            },
+            "ai": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ux": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "build": {
+              "status": "weak",
+              "page": 2,
+              "span": [
+                1,
+                2,
+                0,
+                53
+              ]
+            },
+            "impact": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            }
+          },
+          "seconds": 0.00093
+        },
+        {
+          "id": "G11",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "weak",
+              "page": 2,
+              "span": [
+                1,
+                2,
+                0,
+                41
+              ]
+            },
+            "ux": {
+              "status": "weak",
+              "page": 3,
+              "span": [
+                1,
+                2,
+                0,
+                56
+              ]
+            },
+            "build": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "impact": {
+              "status": "weak",
+              "page": 4,
+              "span": [
+                1,
+                2,
+                0,
+                56
+              ]
+            }
+          },
+          "seconds": 0.00063
+        },
+        {
+          "id": "G12",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "strong",
+              "page": 2,
+              "span": [
+                1,
+                2,
+                0,
+                148
+              ]
+            },
+            "ux": {
+              "status": "strong",
+              "page": 1,
+              "span": [
+                1,
+                2,
+                0,
+                128
+              ]
+            },
+            "build": {
+              "status": "strong",
+              "page": 3,
+              "span": [
+                1,
+                2,
+                0,
+                157
+              ]
+            },
+            "impact": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            }
+          },
+          "seconds": 0.00091
+        }
+      ]
+    },
+    "tfidf": {
+      "metrics": {
+        "agreement": 21,
+        "correct_page": 0,
+        "invalid": 0,
+        "tp": 40,
+        "tn": 0,
+        "fp": 20,
+        "fn": 0,
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1": 0.8,
+        "fpr": 1.0,
+        "seconds": 0.0047
+      },
+      "details": [
+        {
+          "id": "G01",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ux": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "build": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "impact": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            }
+          },
+          "seconds": 0.00545
+        },
+        {
+          "id": "G02",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ux": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "build": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "impact": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            }
+          },
+          "seconds": 0.00671
+        },
+        {
+          "id": "G03",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ux": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "build": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "impact": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            }
+          },
+          "seconds": 0.0046
+        },
+        {
+          "id": "G04",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ux": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "build": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "impact": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            }
+          },
+          "seconds": 0.00436
+        },
+        {
+          "id": "G05",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ux": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "build": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "impact": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            }
+          },
+          "seconds": 0.00531
+        },
+        {
+          "id": "G06",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ux": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "build": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "impact": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            }
+          },
+          "seconds": 0.00354
+        },
+        {
+          "id": "G07",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ux": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "build": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "impact": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            }
+          },
+          "seconds": 0.00448
+        },
+        {
+          "id": "G08",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ux": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "build": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "impact": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            }
+          },
+          "seconds": 0.005
+        },
+        {
+          "id": "G09",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ux": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "build": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "impact": {
+              "status": "weak",
+              "page": 1,
+              "span": [
+                4,
+                4,
+                0,
+                8
+              ]
+            }
+          },
+          "seconds": 0.00338
+        },
+        {
+          "id": "G10",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ux": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "build": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "impact": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            }
+          },
+          "seconds": 0.00467
+        },
+        {
+          "id": "G11",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ux": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "build": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "impact": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            }
+          },
+          "seconds": 0.00404
+        },
+        {
+          "id": "G12",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ux": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "build": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "impact": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            }
+          },
+          "seconds": 0.00508
+        }
+      ]
+    },
+    "hybrid": {
+      "metrics": {
+        "agreement": 50,
+        "correct_page": 29,
+        "invalid": 0,
+        "tp": 40,
+        "tn": 14,
+        "fp": 6,
+        "fn": 0,
+        "precision": 0.8696,
+        "recall": 1.0,
+        "f1": 0.9302,
+        "fpr": 0.3,
+        "seconds": 0.0042
+      },
+      "details": [
+        {
+          "id": "G01",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "strong",
+              "page": 2,
+              "span": [
+                2,
+                2,
+                0,
+                169
+              ]
+            },
+            "ux": {
+              "status": "weak",
+              "page": 3,
+              "span": [
+                1,
+                2,
+                0,
+                62
+              ]
+            },
+            "build": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "impact": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            }
+          },
+          "seconds": 0.00465
+        },
+        {
+          "id": "G02",
+          "predictions": {
+            "problem": {
+              "status": "weak",
+              "page": 1,
+              "span": [
+                1,
+                2,
+                0,
+                83
+              ]
+            },
+            "ai": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ux": {
+              "status": "strong",
+              "page": 2,
+              "span": [
+                2,
+                2,
+                0,
+                137
+              ]
+            },
+            "build": {
+              "status": "strong",
+              "page": 3,
+              "span": [
+                2,
+                2,
+                0,
+                136
+              ]
+            },
+            "impact": {
+              "status": "weak",
+              "page": 4,
+              "span": [
+                1,
+                2,
+                0,
+                62
+              ]
+            }
+          },
+          "seconds": 0.00444
+        },
+        {
+          "id": "G03",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "weak",
+              "page": 1,
+              "span": [
+                2,
+                2,
+                0,
+                62
+              ]
+            },
+            "ux": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "build": {
+              "status": "weak",
+              "page": 2,
+              "span": [
+                2,
+                2,
+                0,
+                41
+              ]
+            },
+            "impact": {
+              "status": "strong",
+              "page": 3,
+              "span": [
+                2,
+                2,
+                0,
+                155
+              ]
+            }
+          },
+          "seconds": 0.00362
+        },
+        {
+          "id": "G04",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "weak",
+              "page": 3,
+              "span": [
+                2,
+                2,
+                0,
+                45
+              ]
+            },
+            "ux": {
+              "status": "strong",
+              "page": 2,
+              "span": [
+                2,
+                2,
+                0,
+                123
+              ]
+            },
+            "build": {
+              "status": "weak",
+              "page": 4,
+              "span": [
+                1,
+                2,
+                0,
+                36
+              ]
+            },
+            "impact": {
+              "status": "weak",
+              "page": 2,
+              "span": [
+                2,
+                2,
+                0,
+                123
+              ]
+            }
+          },
+          "seconds": 0.00423
+        },
+        {
+          "id": "G05",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "strong",
+              "page": 1,
+              "span": [
+                2,
+                2,
+                0,
+                166
+              ]
+            },
+            "ux": {
+              "status": "weak",
+              "page": 2,
+              "span": [
+                2,
+                2,
+                0,
+                44
+              ]
+            },
+            "build": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "impact": {
+              "status": "strong",
+              "page": 3,
+              "span": [
+                2,
+                2,
+                0,
+                157
+              ]
+            }
+          },
+          "seconds": 0.00395
+        },
+        {
+          "id": "G06",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ux": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "build": {
+              "status": "strong",
+              "page": 2,
+              "span": [
+                1,
+                2,
+                0,
+                172
+              ]
+            },
+            "impact": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            }
+          },
+          "seconds": 0.00349
+        },
+        {
+          "id": "G07",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ux": {
+              "status": "weak",
+              "page": 3,
+              "span": [
+                2,
+                2,
+                0,
+                46
+              ]
+            },
+            "build": {
+              "status": "strong",
+              "page": 2,
+              "span": [
+                1,
+                2,
+                0,
+                150
+              ]
+            },
+            "impact": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            }
+          },
+          "seconds": 0.0042
+        },
+        {
+          "id": "G08",
+          "predictions": {
+            "problem": {
+              "status": "weak",
+              "page": 3,
+              "span": [
+                1,
+                2,
+                0,
+                149
+              ]
+            },
+            "ai": {
+              "status": "weak",
+              "page": 2,
+              "span": [
+                2,
+                2,
+                0,
+                142
+              ]
+            },
+            "ux": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "build": {
+              "status": "weak",
+              "page": 4,
+              "span": [
+                1,
+                2,
+                0,
+                49
+              ]
+            },
+            "impact": {
+              "status": "strong",
+              "page": 3,
+              "span": [
+                1,
+                2,
+                0,
+                149
+              ]
+            }
+          },
+          "seconds": 0.0041
+        },
+        {
+          "id": "G09",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "weak",
+              "page": 1,
+              "span": [
+                2,
+                2,
+                0,
+                9
+              ]
+            },
+            "ux": {
+              "status": "weak",
+              "page": 2,
+              "span": [
+                1,
+                2,
+                0,
+                131
+              ]
+            },
+            "build": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "impact": {
+              "status": "weak",
+              "page": 1,
+              "span": [
+                4,
+                4,
+                0,
+                8
+              ]
+            }
+          },
+          "seconds": 0.00489
+        },
+        {
+          "id": "G10",
+          "predictions": {
+            "problem": {
+              "status": "strong",
+              "page": 3,
+              "span": [
+                1,
+                2,
+                0,
+                135
+              ]
+            },
+            "ai": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ux": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "build": {
+              "status": "weak",
+              "page": 2,
+              "span": [
+                1,
+                2,
+                0,
+                53
+              ]
+            },
+            "impact": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            }
+          },
+          "seconds": 0.00506
+        },
+        {
+          "id": "G11",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "weak",
+              "page": 2,
+              "span": [
+                1,
+                2,
+                0,
+                41
+              ]
+            },
+            "ux": {
+              "status": "weak",
+              "page": 3,
+              "span": [
+                1,
+                2,
+                0,
+                56
+              ]
+            },
+            "build": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "impact": {
+              "status": "weak",
+              "page": 4,
+              "span": [
+                1,
+                2,
+                0,
+                56
+              ]
+            }
+          },
+          "seconds": 0.00381
+        },
+        {
+          "id": "G12",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "strong",
+              "page": 3,
+              "span": [
+                2,
+                2,
+                0,
+                147
+              ]
+            },
+            "ux": {
+              "status": "strong",
+              "page": 1,
+              "span": [
+                2,
+                2,
+                0,
+                113
+              ]
+            },
+            "build": {
+              "status": "strong",
+              "page": 3,
+              "span": [
+                1,
+                2,
+                0,
+                157
+              ]
+            },
+            "impact": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            }
+          },
+          "seconds": 0.00414
+        }
+      ]
+    },
+    "cross": {
+      "metrics": {
+        "agreement": 50,
+        "correct_page": 30,
+        "invalid": 0,
+        "tp": 40,
+        "tn": 14,
+        "fp": 6,
+        "fn": 0,
+        "precision": 0.8696,
+        "recall": 1.0,
+        "f1": 0.9302,
+        "fpr": 0.3,
+        "seconds": 1.0775
+      },
+      "details": [
+        {
+          "id": "G01",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "strong",
+              "page": 2,
+              "span": [
+                2,
+                2,
+                0,
+                169
+              ]
+            },
+            "ux": {
+              "status": "weak",
+              "page": 3,
+              "span": [
+                1,
+                2,
+                0,
+                62
+              ]
+            },
+            "build": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "impact": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            }
+          },
+          "seconds": 1.22247
+        },
+        {
+          "id": "G02",
+          "predictions": {
+            "problem": {
+              "status": "weak",
+              "page": 1,
+              "span": [
+                1,
+                2,
+                0,
+                83
+              ]
+            },
+            "ai": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ux": {
+              "status": "strong",
+              "page": 2,
+              "span": [
+                2,
+                2,
+                0,
+                137
+              ]
+            },
+            "build": {
+              "status": "strong",
+              "page": 3,
+              "span": [
+                2,
+                2,
+                0,
+                136
+              ]
+            },
+            "impact": {
+              "status": "weak",
+              "page": 4,
+              "span": [
+                1,
+                2,
+                0,
+                62
+              ]
+            }
+          },
+          "seconds": 1.16623
+        },
+        {
+          "id": "G03",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "weak",
+              "page": 1,
+              "span": [
+                2,
+                2,
+                0,
+                62
+              ]
+            },
+            "ux": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "build": {
+              "status": "weak",
+              "page": 2,
+              "span": [
+                2,
+                2,
+                0,
+                41
+              ]
+            },
+            "impact": {
+              "status": "strong",
+              "page": 3,
+              "span": [
+                2,
+                2,
+                0,
+                155
+              ]
+            }
+          },
+          "seconds": 0.94229
+        },
+        {
+          "id": "G04",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "weak",
+              "page": 3,
+              "span": [
+                2,
+                2,
+                0,
+                45
+              ]
+            },
+            "ux": {
+              "status": "strong",
+              "page": 2,
+              "span": [
+                2,
+                2,
+                0,
+                123
+              ]
+            },
+            "build": {
+              "status": "weak",
+              "page": 4,
+              "span": [
+                1,
+                2,
+                0,
+                36
+              ]
+            },
+            "impact": {
+              "status": "weak",
+              "page": 2,
+              "span": [
+                2,
+                2,
+                0,
+                123
+              ]
+            }
+          },
+          "seconds": 1.38923
+        },
+        {
+          "id": "G05",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "strong",
+              "page": 1,
+              "span": [
+                2,
+                2,
+                0,
+                166
+              ]
+            },
+            "ux": {
+              "status": "weak",
+              "page": 2,
+              "span": [
+                2,
+                2,
+                0,
+                44
+              ]
+            },
+            "build": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "impact": {
+              "status": "strong",
+              "page": 3,
+              "span": [
+                2,
+                2,
+                0,
+                157
+              ]
+            }
+          },
+          "seconds": 1.08764
+        },
+        {
+          "id": "G06",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ux": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "build": {
+              "status": "strong",
+              "page": 2,
+              "span": [
+                1,
+                2,
+                0,
+                172
+              ]
+            },
+            "impact": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            }
+          },
+          "seconds": 0.62908
+        },
+        {
+          "id": "G07",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ux": {
+              "status": "weak",
+              "page": 3,
+              "span": [
+                2,
+                2,
+                0,
+                46
+              ]
+            },
+            "build": {
+              "status": "strong",
+              "page": 2,
+              "span": [
+                1,
+                2,
+                0,
+                150
+              ]
+            },
+            "impact": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            }
+          },
+          "seconds": 1.20796
+        },
+        {
+          "id": "G08",
+          "predictions": {
+            "problem": {
+              "status": "weak",
+              "page": 3,
+              "span": [
+                1,
+                2,
+                0,
+                149
+              ]
+            },
+            "ai": {
+              "status": "weak",
+              "page": 2,
+              "span": [
+                2,
+                2,
+                0,
+                142
+              ]
+            },
+            "ux": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "build": {
+              "status": "weak",
+              "page": 4,
+              "span": [
+                1,
+                2,
+                0,
+                49
+              ]
+            },
+            "impact": {
+              "status": "strong",
+              "page": 3,
+              "span": [
+                1,
+                2,
+                0,
+                149
+              ]
+            }
+          },
+          "seconds": 1.32412
+        },
+        {
+          "id": "G09",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "weak",
+              "page": 1,
+              "span": [
+                2,
+                2,
+                0,
+                9
+              ]
+            },
+            "ux": {
+              "status": "weak",
+              "page": 2,
+              "span": [
+                1,
+                2,
+                0,
+                131
+              ]
+            },
+            "build": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "impact": {
+              "status": "weak",
+              "page": 1,
+              "span": [
+                4,
+                4,
+                0,
+                8
+              ]
+            }
+          },
+          "seconds": 1.20466
+        },
+        {
+          "id": "G10",
+          "predictions": {
+            "problem": {
+              "status": "strong",
+              "page": 3,
+              "span": [
+                1,
+                2,
+                0,
+                135
+              ]
+            },
+            "ai": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ux": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "build": {
+              "status": "weak",
+              "page": 2,
+              "span": [
+                1,
+                2,
+                0,
+                53
+              ]
+            },
+            "impact": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            }
+          },
+          "seconds": 1.0606
+        },
+        {
+          "id": "G11",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "weak",
+              "page": 2,
+              "span": [
+                1,
+                2,
+                0,
+                41
+              ]
+            },
+            "ux": {
+              "status": "weak",
+              "page": 3,
+              "span": [
+                1,
+                2,
+                0,
+                56
+              ]
+            },
+            "build": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "impact": {
+              "status": "weak",
+              "page": 4,
+              "span": [
+                1,
+                2,
+                0,
+                56
+              ]
+            }
+          },
+          "seconds": 0.72512
+        },
+        {
+          "id": "G12",
+          "predictions": {
+            "problem": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            },
+            "ai": {
+              "status": "strong",
+              "page": 2,
+              "span": [
+                1,
+                2,
+                0,
+                148
+              ]
+            },
+            "ux": {
+              "status": "strong",
+              "page": 1,
+              "span": [
+                2,
+                2,
+                0,
+                113
+              ]
+            },
+            "build": {
+              "status": "strong",
+              "page": 3,
+              "span": [
+                1,
+                2,
+                0,
+                157
+              ]
+            },
+            "impact": {
+              "status": "missing",
+              "page": 0,
+              "span": null
+            }
+          },
+          "seconds": 0.97114
+        }
+      ]
+    },
+    "qwen": {
+      "metrics": {
+        "agreement": 20,
+        "correct_page": 20,
+        "invalid": 0,
+        "tp": 29,
+        "tn": 4,
+        "fp": 16,
+        "fn": 11,
+        "precision": 0.6444,
+        "recall": 0.725,
+        "f1": 0.6824,
+        "fpr": 0.8,
+        "seconds": 21.3616
+      },
+      "details": [
+        {
+          "id": "G01",
+          "predictions": {
+            "problem": {
+              "status": "weak",
+              "page": 1
+            },
+            "ai": {
+              "status": "weak",
+              "page": 2
+            },
+            "ux": {
+              "status": "weak",
+              "page": 3
+            },
+            "build": {
+              "status": "weak",
+              "page": 1
+            },
+            "impact": {
+              "status": "weak",
+              "page": 1
+            }
+          },
+          "seconds": 20.0204
+        },
+        {
+          "id": "G02",
+          "predictions": {
+            "problem": {
+              "status": "weak",
+              "page": 1
+            },
+            "ai": {
+              "status": "weak",
+              "page": 2
+            },
+            "ux": {
+              "status": "weak",
+              "page": 3
+            },
+            "build": {
+              "status": "weak",
+              "page": 4
+            },
+            "impact": {
+              "status": "weak",
+              "page": 1
+            }
+          },
+          "seconds": 19.6057
+        },
+        {
+          "id": "G03",
+          "predictions": {
+            "problem": {
+              "status": "weak",
+              "page": 1
+            },
+            "ai": {
+              "status": "weak",
+              "page": 2
+            },
+            "ux": {
+              "status": "weak",
+              "page": 3
+            },
+            "build": {
+              "status": "weak",
+              "page": 1
+            },
+            "impact": {
+              "status": "weak",
+              "page": 1
+            }
+          },
+          "seconds": 18.3862
+        },
+        {
+          "id": "G04",
+          "predictions": {
+            "problem": {
+              "status": "weak",
+              "page": 1
+            },
+            "ai": {
+              "status": "weak",
+              "page": 2
+            },
+            "ux": {
+              "status": "weak",
+              "page": 3
+            },
+            "build": {
+              "status": "weak",
+              "page": 4
+            },
+            "impact": {
+              "status": "weak",
+              "page": 1
+            }
+          },
+          "seconds": 23.1435
+        },
+        {
+          "id": "G05",
+          "predictions": {
+            "problem": {
+              "status": "strong",
+              "page": 1
+            },
+            "ai": {
+              "status": "weak",
+              "page": 2
+            },
+            "ux": {
+              "status": "weak",
+              "page": 3
+            },
+            "build": {
+              "status": "strong",
+              "page": 3
+            },
+            "impact": {
+              "status": "weak",
+              "page": 1
+            }
+          },
+          "seconds": 22.0014
+        },
+        {
+          "id": "G06",
+          "predictions": {
+            "problem": {
+              "status": "strong",
+              "page": 1
+            },
+            "ai": {
+              "status": "strong",
+              "page": 2
+            },
+            "ux": {
+              "status": "weak",
+              "page": 2
+            },
+            "build": {
+              "status": "strong",
+              "page": 2
+            },
+            "impact": {
+              "status": "weak",
+              "page": 2
+            }
+          },
+          "seconds": 18.8818
+        },
+        {
+          "id": "G07",
+          "predictions": {
+            "problem": {
+              "status": "weak",
+              "page": 1
+            },
+            "ai": {
+              "status": "weak",
+              "page": 2
+            },
+            "ux": {
+              "status": "weak",
+              "page": 3
+            },
+            "build": {
+              "status": "weak",
+              "page": 4
+            },
+            "impact": {
+              "status": "weak",
+              "page": 1
+            }
+          },
+          "seconds": 25.6135
+        },
+        {
+          "id": "G08",
+          "predictions": {
+            "problem": {
+              "status": "strong",
+              "page": 1
+            },
+            "ai": {
+              "status": "weak",
+              "page": 2
+            },
+            "ux": {
+              "status": "weak",
+              "page": 3
+            },
+            "build": {
+              "status": "weak",
+              "page": 4
+            },
+            "impact": {
+              "status": "weak",
+              "page": 1
+            }
+          },
+          "seconds": 21.8225
+        },
+        {
+          "id": "G09",
+          "predictions": {
+            "problem": {
+              "status": "strong",
+              "page": 1
+            },
+            "ai": {
+              "status": "strong",
+              "page": 2
+            },
+            "ux": {
+              "status": "weak",
+              "page": 3
+            },
+            "build": {
+              "status": "strong",
+              "page": 1
+            },
+            "impact": {
+              "status": "weak",
+              "page": 3
+            }
+          },
+          "seconds": 19.7986
+        },
+        {
+          "id": "G10",
+          "predictions": {
+            "problem": {
+              "status": "weak",
+              "page": 1
+            },
+            "ai": {
+              "status": "weak",
+              "page": 2
+            },
+            "ux": {
+              "status": "weak",
+              "page": 3
+            },
+            "build": {
+              "status": "weak",
+              "page": 1
+            },
+            "impact": {
+              "status": "weak",
+              "page": 1
+            }
+          },
+          "seconds": 20.5277
+        },
+        {
+          "id": "G11",
+          "predictions": {
+            "problem": {
+              "status": "strong",
+              "page": 1
+            },
+            "ai": {
+              "status": "weak",
+              "page": 2
+            },
+            "ux": {
+              "status": "weak",
+              "page": 3
+            },
+            "build": {
+              "status": "weak",
+              "page": 4
+            },
+            "impact": {
+              "status": "weak",
+              "page": 1
+            }
+          },
+          "seconds": 22.8767
+        },
+        {
+          "id": "G12",
+          "predictions": {
+            "problem": {
+              "status": "strong",
+              "page": 1
+            },
+            "ai": {
+              "status": "strong",
+              "page": 2
+            },
+            "ux": {
+              "status": "strong",
+              "page": 3
+            },
+            "build": {
+              "status": "strong",
+              "page": 3
+            },
+            "impact": {
+              "status": "strong",
+              "page": 3
+            }
+          },
+          "seconds": 23.6613
+        }
+      ]
+    }
+  }
+}

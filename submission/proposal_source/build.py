@@ -46,5 +46,5 @@ for term in ['제안 요약','문제 정의 및 근거','핵심 기능','AI 활�
 assert '\ufffd' not in text
 print('PDF',len(doc.pages),output.stat().st_size)
 assert not any(0xe000<=ord(char)<=0xf8ff for char in text), 'Private-use glyphs in extracted text'
-for term in ('95.2%', '83.7%', '47/54', '30/33','01.23','01.25'):
+for term in ('RubricLoop','20MB','12편','45%','29/40','12명'):
     assert term in ''.join(text.split()),term
