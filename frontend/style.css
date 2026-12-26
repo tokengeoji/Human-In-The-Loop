@@ -169,3 +169,5 @@ nav button{min-height:46px;font-size:14px}
 .scope{display:flex;align-items:center;gap:15px;font-size:13px;font-weight:520;color:var(--gray);margin:-5px 0 16px}
 .scope select{display:inline-block;width:auto;padding:6px 9px;font-size:13px;margin:0}
 .manual{color:var(--blue);font-size:13px;margin:4px 0}
+.coverage{font-size:13px;color:#4c607b;line-height:1.55;margin:15px 3px 0}
+#copyError{color:#ad3908}

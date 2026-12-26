@@ -6,7 +6,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 from pypdf import PdfReader
-from .engine import inspect, STAGES
+from .engine import inspect, STAGES, MixedStageError
 
 ROOT=Path(__file__).resolve().parents[1]
 DEMO=loads((ROOT/'backend/sample.json').read_text(encoding='utf-8'))
@@ -46,7 +46,10 @@ def analyze(documents,draft,target):
     if target not in STAGES:reject('지원하지 않는 제출 단계입니다.')
     if not 1<=len(documents)<=8:reject('공고를 1~8개 넣어 주세요.')
     if len({s['name'] for s in documents})!=len(documents):reject('출처 이름을 서로 다르게 지정하세요.')
-    result=inspect(documents,draft,target)
+    try:
+        result=inspect(documents,draft,target)
+    except MixedStageError as error:
+        reject(str(error))
     result['docs']=documents
     result['draft']={k:v for k,v in draft.items() if k!='pages'}|{'count':len(draft['pages'])} if draft else None
     return result

@@ -31,7 +31,7 @@ function work(active=true){
 }
 function note(r){return decisions[r.signature]||''}
 function save(result,reset=false){
- if(reset){logs=[];decisions={};signed={};data=null;originals=result.docs.map(x=>({name:x.name,pages:[...x.pages]}))}
+ if(reset){clearTimeout(toastTimer);$('#toast').className='';logs=[];decisions={};signed={};data=null;originals=result.docs.map(x=>({name:x.name,pages:[...x.pages]}))}
  let changes=[];
  if(data){
   for(const doc of result.docs){
@@ -79,6 +79,7 @@ function render(){
  if(!data)return;
  work();
  const rows=data.rows.filter(r=>tab==='all'||state(r)===tab);
+ const covered=data.rows.filter(x=>x.kind==='content'&&[target,'공통'].includes(x.stage)).length;
  const r=rows.find(q=>q.id===selected)||rows[0];selected=r?.id||'';
  const badge=sample||draftFile?.example?'예시 · 가상 PDF':draftFile?'내 제출 파일':'공고만 검토';
  const urgent=data.unsure.filter(x=>x.reason);
@@ -101,6 +102,7 @@ function render(){
  <span class="rowtext"><strong>${esc(q.title)}</strong><small>${esc((!['공통',target].includes(q.stage)?'다른 단계 · ':'')+(q.kind==='deadline'&&q.state==='conflict'?q.refs.length+'곳의 마감 표기가 다릅니다':q.finding))}</small></span>
  <span class="status ${state(q)}">${labels[state(q)]}</span>${icon('right',15)}</button>`).join('')||'<div class="empty">해당 항목이 없습니다. 보류 문장과 원문도 살펴보세요.</div>'}</div></section>
  <section id="detail">${r?detail(r):'<div class="empty">조건을 찾지 못한 경우 자료 편집에서 단계와 원문을 확인하세요.</div>'}</section></div>
+ <div class="coverage">이번 단계에서 추출한 본문 검토 항목 ${covered}개 · ${covered?'목차가 빠졌을 수 있으니 원문과 대조하세요.':'본문 누락을 판단할 수 없습니다. 공고의 필수 목차를 직접 확인하세요.'}</div>
  <div class="foot"><span>${icon('lock',15)} 이 실행 서버에서 분석하며 새로고침하면 검토 기록이 사라집니다.</span><button class="plain" id="export">${icon('export',15)}검토표 저장</button></div>`;
  $('#priority').onclick=()=>{
   const focus=priority[0]||data.rows.find(q=>['공통',target].includes(q.stage)&&state(q)==='review');
@@ -142,7 +144,7 @@ function detail(r){
  ${r.hit?'<h3>제출 파일 · '+r.hit.page+'쪽</h3><blockquote>'+esc(r.hit.quote)+'</blockquote>':''}
  <div class="advice"><h3>${r.state==='ok'?'검사 결과':'다음 행동'}</h3><p>${esc(r.fix)}</p>
  ${note(r)?'<div class="memo">내 기록 · '+esc(note(r))+'</div>':''}
- <div class="actions">${r.state==='conflict'?'<button class="primary" id="ask">'+icon('copy',16)+'문의 문구 복사</button>':r.state==='missing'?'<button id="replace" class="primary">'+icon('upload',16)+'파일 교체</button>':''}
+ <div class="actions">${r.state==='conflict'?'<button class="primary" id="ask">'+icon('copy',16)+'문의 문구 검토</button>':r.state==='missing'?'<button id="replace" class="primary">'+icon('upload',16)+'파일 교체</button>':''}
  <button id="mark">${icon('bookmark',16)}${note(r)?'기록 수정':'검토 기록'}</button></div>
  ${sample&&r.kind==='content'&&r.state==='missing'?'<button class="plain" id="revision">'+icon('sync',15)+'가상 수정본 PDF로 다시 검사</button>':''}</div>`;
 }
@@ -162,8 +164,14 @@ function bindDetail(r){
  };
  if($('#replace'))$('#replace').onclick=()=>{editor(false);$('#fileinput').scrollIntoView({block:'center'});$('#fileinput').focus()};
  if($('#ask'))$('#ask').onclick=async()=>{
- const q='안녕하세요. '+r.title+' 관련 안내가 서로 달라 문의드립니다.\n'+r.refs.map(z=>'• '+z.source+(edited(z)?' [편집]':'')+' ('+z.page+'쪽 '+z.line+'행) '+z.quote).join('\n')+'\n적용되는 기준과 실제 접수 가능 기간을 확인 부탁드립니다.';
- try{await navigator.clipboard.writeText(q);toast('문의 문구를 복사했습니다. 게시 전 내용을 확인하세요.')}catch{popup('문의 문구',`<div class="pad"><textarea readonly>${esc(q)}</textarea>직접 복사해 주세요.</div>`)}
+ const q='안녕하세요. '+r.title+' 관련 안내가 서로 달라 문의드립니다.\n'+r.refs.map((z,i)=>'• 근거 '+(i+1)+(edited(z)?' [편집한 문장]':'')+(z.automatic_stage?' [단계 직접 지정 · '+z.stage+']':'')+' ('+z.page+'쪽 '+z.line+'행) '+z.quote).join('\n')+'\n적용되는 기준'+(r.kind==='deadline'?'과 실제 접수 가능 기간':'')+'을 확인 부탁드립니다.';
+ popup('문의 문구 검토',`<div class="pad"><p>파일명은 제외했습니다. 공개 가능한 출처를 적고 개인정보나 비공개 내용은 지워 주세요. 자동으로 게시하지 않습니다.</p><textarea id="question" aria-label="문의 문구" rows="8">${esc(q)}</textarea><div id="copyError" role="alert"></div><button class="primary" id="copy">${icon('copy',16)}검토한 문구 복사</button></div>`);
+ $('#copy').onclick=async()=>{
+  const question=$('#question').value.trim();
+  if(!question){$('#copyError').textContent='복사할 문구를 입력하세요.';return}
+  try{await navigator.clipboard.writeText(question);modal.close();toast('검토한 문구를 복사했습니다.')}
+  catch{$('#question').select();$('#copyError').textContent='선택한 문구를 직접 복사하세요.'}
+ };
  };
  $('#mark').onclick=()=>{
  const canSign=!!data.draft&&r.kind==='content'&&[target,'공통'].includes(r.stage);
@@ -244,8 +252,10 @@ async function run(fresh=false,editing=false,replacement=null){
 }
 function download(){
  const out=['# '+name+' 검토 내역',target+' · '+(data.draft?.name||'제출 파일 없음'),'자동 판정은 완전성을 보장하지 않습니다. 원문을 다시 확인하세요.'];
- out.push('우선 검토 '+data.rows.filter(r=>['conflict','missing'].includes(state(r))).length+'건 · 보류 문장 '+data.unsure.length+'개');
- data.rows.forEach(r=>out.push('','## '+r.title+' · '+labels[state(r)],r.finding,r.fix,...r.refs.map(z=>'> '+z.source+(z.automatic_stage?' (단계 지정 · '+z.stage+')':'')+(edited(z)?' (편집)':'')+' · '+z.page+'쪽 '+z.line+'행 · '+z.quote),note(r)));
+ const pending=data.rows.filter(r=>['conflict','missing'].includes(state(r)));
+ const now=pending.filter(r=>[target,'공통'].includes(r.stage)).length;
+ out.push('현재 단계 우선 검토 '+now+'건 · 다른 단계 '+(pending.length-now)+'건 · 보류 문장 '+data.unsure.length+'개');
+ data.rows.forEach(r=>out.push('','## '+r.stage+' · '+r.title+' · '+labels[state(r)],r.finding,r.fix,r.hit?'제출 파일 '+r.hit.page+'쪽 · '+r.hit.quote:'',...r.refs.map(z=>'> '+z.source+(z.automatic_stage?' (단계 지정 · '+z.stage+')':'')+(edited(z)?' (편집)':'')+' · '+z.page+'쪽 '+z.line+'행 · '+z.quote),note(r)));
  out.push('','## 보류 문장',...data.unsure.map(z=>z.source+(z.automatic_stage?' (단계 지정 · '+z.stage+')':'')+(edited(z)?' (편집)':'')+' · '+z.page+'쪽 '+z.line+'행 · '+z.quote),'','## 변경 기록',...logs.flatMap(z=>[z.when+' '+z.title,...z.items]));
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out.join('\n')],{type:'text/plain;charset=utf-8'}));a.download='contestcheck.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }

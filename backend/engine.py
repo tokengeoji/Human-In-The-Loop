@@ -129,10 +129,17 @@ def dates_differ(values):
     return any(len(group)>1 for group in (
       {tuple(d[-2:]) for d in days},{d[0] for d in days if len(d)>2},{s[1] for s in pieces if len(s)>1}))
 
+class MixedStageError(ValueError):
+    pass
+
 def inspect(sources, draft=None, target='1차 기획서'):
     facts,unsure=extract(sources)
     # Optional participant action. Keep the automatic stage and the source unchanged.
     overrides={doc['name']:doc['manual'] for doc in sources if doc.get('manual') in STAGES}
+    for name in overrides:
+        stages={f['stage'] for f in facts if f['source']==name and f['stage']!='공통'}
+        if len(stages)>1:
+            raise MixedStageError('여러 단계가 감지된 출처입니다. 자동 분류를 유지하거나 단계별로 나눠 넣으세요.')
     for f in facts:
         if f['source'] in overrides:
             f['automatic_stage']=f['stage']
