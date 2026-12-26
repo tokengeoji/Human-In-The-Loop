@@ -113,4 +113,17 @@ async def run(request:Request):
         if not isinstance(year,str) or len(year)!=4 or not year.isascii() or not year.isdecimal() or not 2000<=int(year)<=2099:
             reject('마감 기준 연도는 2000~2099 사이로 지정하세요.')
         return await run_in_threadpool(analyze,documents,draft,form.get('target',STAGES[0]),int(year))
-app.mount('/',StaticFiles(directory=ROOT/'frontend',html=True),name='ui')
+@app.post('/api/review')
+async def review_pdf(request:Request):
+    from .rubric import review
+    async with request.form(max_files=3,max_fields=2,max_part_size=100_000) as form:
+        file=form.get('draft')
+        if len(form.multi_items())!=1 or not hasattr(file,'filename') or not file.filename:
+            reject('기획서 파일 한 개를 선택하세요.')
+        doc=await run_in_threadpool(parse,file.filename,await file.read(),True)
+        try:
+            return await run_in_threadpool(review,doc)
+        except ValueError:
+            reject('본문 근거를 검증하지 못했습니다. 텍스트를 선택할 수 있는 문서를 사용하세요.')
+
+app.mount('/', StaticFiles(directory=ROOT/'frontend',html=True),name='ui')
