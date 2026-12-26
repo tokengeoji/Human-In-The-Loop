@@ -19,7 +19,18 @@ with sync_playwright() as p:
     assert t.evaluate("Array.from(document.images).every(img=>img.complete && img.naturalWidth>0)")
     checks=t.evaluate("""Array.from(document.querySelectorAll('section')).map((s,i)=>{
       const b=s.getBoundingClientRect(),foot=s.querySelector('footer').getBoundingClientRect();
-      let boxes=[...s.querySelectorAll('main,main *')].map(e=>e.getBoundingClientRect());
+      let boxes=[...s.querySelectorAll('main,main *')].map(e=>{
+        const r=e.getBoundingClientRect();
+        // Only screenshots use a cropped viewport. Check the whole viewport and
+        // ensure the image covers its interior. All prose uses its full geometry.
+        if(e.matches('.desktop>img,.phone>img,.dialogshot>img')){
+          let view=e.parentElement.getBoundingClientRect();
+          if(getComputedStyle(e.parentElement).overflow!=='hidden'||r.left>view.left+2||
+             r.top>view.top+2||r.right<view.right-2||r.bottom<view.bottom-2)throw Error('screen crop '+(i+1));
+          return view;
+        }
+        return r;
+      });
       return [i+1,Math.round(foot.top-Math.max(...boxes.map(x=>x.bottom))),Math.round(b.right-Math.max(...boxes.map(x=>x.right)))]
     })""")
     print('Page, footer gap, right gap',checks)
@@ -34,3 +45,6 @@ for term in ['제안 요약','문제 정의 및 근거','핵심 기능','AI 활�
     assert term.replace(' ','') in ''.join(text.split()),term
 assert '\ufffd' not in text
 print('PDF',len(doc.pages),output.stat().st_size)
+assert not any(0xe000<=ord(char)<=0xf8ff for char in text), 'Private-use glyphs in extracted text'
+for term in ('95.2%', '83.7%', '47/54', '30/33','01.23','01.25'):
+    assert term in ''.join(text.split()),term

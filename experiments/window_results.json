@@ -1,0 +1,4325 @@
+{
+  "version": {
+    "engine": "081eaa574670911967ae802f02e0c027e3674c1d3b83f1d20e0b2bcaa712f9d3",
+    "rehearsal": "8ab3e9881fb9d985ce1e4c571a46da1045ae4500d61ed8a26a4bf0fc0f95a31a",
+    "classifier": "28944f581d277638d093fe8810e4abe9f6590b36ce4bcd6401ef9be9374d22fa",
+    "training": "474c6a8e39139e16f998a37cac7448144836db061f94ceff1b4cc1ac52dc5378",
+    "benchmark": "6fc5295250553226aa9b030d67f1bae1449ed313106f95ba2495cfeeb1b2bc62",
+    "gold": {
+      "window_gold.json": "d07acd11ca591cee5781b222dfd3e88945052477daf7d77e65e9a80f4a454d56",
+      "gold.json": "3a99a0c32bb51ec90602abfefc39860ec39d7f1cd1bf6d0dfe4c9c7e20bf0156",
+      "holdout_gold.json": "1768a91c1ea543edba470d481caa0898e819f32125e9ef99ef62e70115743d89"
+    },
+    "python": "3.12.14"
+  },
+  "ai": {
+    "synthetic": {
+      "counts": {
+        "n": 40,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "tn": 20,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_alarm_rate": 0.0,
+        "exact": 40,
+        "evidence": 40,
+        "supported_exact": 40,
+        "uncertain": 0,
+        "errors": [],
+        "matrix": {
+          "disjoint": {
+            "disjoint": 10
+          },
+          "different": {
+            "different": 10
+          },
+          "same": {
+            "same": 10
+          },
+          "separate": {
+            "separate": 10
+          }
+        },
+        "mean_ms": 8.9074682
+      },
+      "results": [
+        {
+          "id": "N01",
+          "expected": "disjoint",
+          "predicted": "disjoint",
+          "pair_evidence": true,
+          "ms": 220.101161,
+          "groups": [
+            {
+              "stage": "2차 설계서",
+              "kind": "disjoint",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "2027.04.17 10:00",
+                  "2027.04.20 12:00"
+                ],
+                [
+                  "일정",
+                  1,
+                  "2027.04.10 10:00",
+                  "2027.04.16 17:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N02",
+          "expected": "separate",
+          "predicted": "separate",
+          "pair_evidence": true,
+          "ms": 2.997594,
+          "groups": [
+            {
+              "stage": "3차 프로토타입",
+              "kind": "single",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.08.16 18:00"
+                ]
+              ]
+            },
+            {
+              "stage": "3차 코드",
+              "kind": "single",
+              "refs": [
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2027.08.17 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N03",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 4.059918,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "same",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "2027.04.04 09:00",
+                  "2027.04.17 12:00"
+                ],
+                [
+                  "일정",
+                  2,
+                  "2027.04.04 09:00",
+                  "2027.04.17 12:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N04",
+          "expected": "separate",
+          "predicted": "separate",
+          "pair_evidence": true,
+          "ms": 5.484736,
+          "groups": [
+            {
+              "stage": "1차 기획서",
+              "kind": "single",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.03.01 18:00"
+                ]
+              ]
+            },
+            {
+              "stage": "2차 설계서",
+              "kind": "single",
+              "refs": [
+                [
+                  "일정",
+                  1,
+                  "2027.03.07 10:00",
+                  "2027.03.12 18:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N05",
+          "expected": "separate",
+          "predicted": "separate",
+          "pair_evidence": true,
+          "ms": 3.696698,
+          "groups": [
+            {
+              "stage": "1차 기획서",
+              "kind": "single",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.05.11 11:00"
+                ]
+              ]
+            },
+            {
+              "stage": "1차 코드",
+              "kind": "single",
+              "refs": [
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2027.05.12 11:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N06",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 4.357977,
+          "groups": [
+            {
+              "stage": "2차 설계서",
+              "kind": "same",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.03.10 13:00"
+                ],
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2027.03.10 13:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N07",
+          "expected": "disjoint",
+          "predicted": "disjoint",
+          "pair_evidence": true,
+          "ms": 3.782945,
+          "groups": [
+            {
+              "stage": "1차 기획서",
+              "kind": "disjoint",
+              "refs": [
+                [
+                  "공고",
+                  2,
+                  "",
+                  "2027.09.21 10:00"
+                ],
+                [
+                  "일정",
+                  2,
+                  "2027.09.22 09:30",
+                  "2027.09.25 18:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N08",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 2.978282,
+          "groups": [
+            {
+              "stage": "1차 기획서",
+              "kind": "same",
+              "refs": [
+                [
+                  "공고",
+                  2,
+                  "",
+                  "2027.08.09 10:00"
+                ],
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2027.08.09 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N09",
+          "expected": "different",
+          "predicted": "different",
+          "pair_evidence": true,
+          "ms": 3.851232,
+          "groups": [
+            {
+              "stage": "최종 발표자료",
+              "kind": "different",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.11.25 16:00"
+                ],
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2028.11.25 16:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N10",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 3.946943,
+          "groups": [
+            {
+              "stage": "3차 프로토타입",
+              "kind": "same",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.10.15 00:00"
+                ],
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2027.10.15 00:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N11",
+          "expected": "different",
+          "predicted": "different",
+          "pair_evidence": true,
+          "ms": 3.252014,
+          "groups": [
+            {
+              "stage": "최종 발표자료",
+              "kind": "different",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "2027.06.02 10:00",
+                  "2027.06.06 10:00"
+                ],
+                [
+                  "일정",
+                  1,
+                  "2027.06.02 10:00",
+                  "2027.06.06 12:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N12",
+          "expected": "different",
+          "predicted": "different",
+          "pair_evidence": true,
+          "ms": 4.569305,
+          "groups": [
+            {
+              "stage": "1차 기획서",
+              "kind": "different",
+              "refs": [
+                [
+                  "공고",
+                  2,
+                  "",
+                  "2027.07.08 09:00"
+                ],
+                [
+                  "일정",
+                  2,
+                  "2027.07.01 10:00",
+                  "2027.07.08 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N13",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 4.907127,
+          "groups": [
+            {
+              "stage": "최종 발표자료",
+              "kind": "same",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.06.23 11:20"
+                ],
+                [
+                  "일정",
+                  2,
+                  "2027.06.01 14:00",
+                  "2027.06.23 11:20"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N14",
+          "expected": "different",
+          "predicted": "different",
+          "pair_evidence": true,
+          "ms": 3.960165,
+          "groups": [
+            {
+              "stage": "3차 프로토타입",
+              "kind": "different",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.05.24 09:59"
+                ],
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2027.05.24 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N15",
+          "expected": "separate",
+          "predicted": "separate",
+          "pair_evidence": true,
+          "ms": 5.264725,
+          "groups": [
+            {
+              "stage": "보고서",
+              "kind": "single",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.07.15 15:00"
+                ]
+              ]
+            },
+            {
+              "stage": "데이터",
+              "kind": "single",
+              "refs": [
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2027.07.12 12:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N16",
+          "expected": "different",
+          "predicted": "different",
+          "pair_evidence": true,
+          "ms": 2.898287,
+          "groups": [
+            {
+              "stage": "2차 설계서",
+              "kind": "different",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "2027.03.01 10:00",
+                  "2027.03.10 10:00"
+                ],
+                [
+                  "일정",
+                  1,
+                  "2027.03.03 10:00",
+                  "2027.03.09 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N17",
+          "expected": "disjoint",
+          "predicted": "disjoint",
+          "pair_evidence": true,
+          "ms": 6.201682,
+          "groups": [
+            {
+              "stage": "최종 발표자료",
+              "kind": "disjoint",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.05.04 13:59"
+                ],
+                [
+                  "일정",
+                  2,
+                  "2027.05.04 14:00",
+                  "2027.05.04 15:30"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N18",
+          "expected": "disjoint",
+          "predicted": "disjoint",
+          "pair_evidence": true,
+          "ms": 2.158672,
+          "groups": [
+            {
+              "stage": "1차 기획서",
+              "kind": "disjoint",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "2027.08.24 11:00",
+                  "2027.08.25 17:00"
+                ],
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2027.08.23 18:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N19",
+          "expected": "disjoint",
+          "predicted": "disjoint",
+          "pair_evidence": true,
+          "ms": 8.257098,
+          "groups": [
+            {
+              "stage": "3차 프로토타입",
+              "kind": "disjoint",
+              "refs": [
+                [
+                  "공고",
+                  2,
+                  "",
+                  "2027.07.11 12:00"
+                ],
+                [
+                  "일정",
+                  2,
+                  "2027.07.12 10:00",
+                  "2027.07.15 18:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N20",
+          "expected": "separate",
+          "predicted": "separate",
+          "pair_evidence": true,
+          "ms": 3.224135,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "single",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.02.03 09:59"
+                ]
+              ]
+            },
+            {
+              "stage": "1차 기획서",
+              "kind": "single",
+              "refs": [
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2027.02.03 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N21",
+          "expected": "different",
+          "predicted": "different",
+          "pair_evidence": true,
+          "ms": 3.584364,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "different",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.04.12 15:00"
+                ],
+                [
+                  "일정",
+                  2,
+                  "2027.04.02 09:00",
+                  "2027.04.12 15:30"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N22",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 5.032567,
+          "groups": [
+            {
+              "stage": "3차 프로토타입",
+              "kind": "same",
+              "refs": [
+                [
+                  "공고",
+                  2,
+                  "",
+                  "2027.05.08 16:30"
+                ],
+                [
+                  "일정",
+                  2,
+                  "2027.05.01 10:00",
+                  "2027.05.08 16:30"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N23",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 5.407108,
+          "groups": [
+            {
+              "stage": "최종 발표자료",
+              "kind": "same",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "2027.12.29 16:00",
+                  "2028.01.04 10:00"
+                ],
+                [
+                  "일정",
+                  1,
+                  "2027.12.29 16:00",
+                  "2028.01.04 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N24",
+          "expected": "different",
+          "predicted": "different",
+          "pair_evidence": true,
+          "ms": 4.25273,
+          "groups": [
+            {
+              "stage": "3차 프로토타입",
+              "kind": "different",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "2027.09.14 12:00",
+                  "2027.09.16 16:00"
+                ],
+                [
+                  "일정",
+                  1,
+                  "2027.09.16 15:30",
+                  "2027.09.17 18:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N25",
+          "expected": "disjoint",
+          "predicted": "disjoint",
+          "pair_evidence": true,
+          "ms": 3.279621,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "disjoint",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "2027.12.20 10:00",
+                  "2027.12.31 23:59"
+                ],
+                [
+                  "일정",
+                  2,
+                  "2028.01.01 00:00",
+                  "2028.01.02 23:59"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N26",
+          "expected": "different",
+          "predicted": "different",
+          "pair_evidence": true,
+          "ms": 2.142232,
+          "groups": [
+            {
+              "stage": "1차 기획서",
+              "kind": "different",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.02.08 17:55"
+                ],
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2027.02.08 18:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N27",
+          "expected": "separate",
+          "predicted": "separate",
+          "pair_evidence": true,
+          "ms": 2.776567,
+          "groups": [
+            {
+              "stage": "최종 발표자료",
+              "kind": "single",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.11.08 13:00"
+                ]
+              ]
+            },
+            {
+              "stage": "영상",
+              "kind": "single",
+              "refs": [
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2027.11.08 17:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N28",
+          "expected": "separate",
+          "predicted": "separate",
+          "pair_evidence": true,
+          "ms": 2.186628,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "single",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.09.07 11:00"
+                ]
+              ]
+            },
+            {
+              "stage": "공통",
+              "kind": "single",
+              "refs": [
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2027.09.08 11:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N29",
+          "expected": "disjoint",
+          "predicted": "disjoint",
+          "pair_evidence": true,
+          "ms": 2.771756,
+          "groups": [
+            {
+              "stage": "1차 기획서",
+              "kind": "disjoint",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.03.08 18:00"
+                ],
+                [
+                  "일정",
+                  2,
+                  "2027.03.09 09:00",
+                  "2027.03.11 18:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N30",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 2.295226,
+          "groups": [
+            {
+              "stage": "2차 설계서",
+              "kind": "same",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.09.06 14:00"
+                ],
+                [
+                  "일정",
+                  1,
+                  "2027.09.01 10:00",
+                  "2027.09.06 14:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N31",
+          "expected": "disjoint",
+          "predicted": "disjoint",
+          "pair_evidence": true,
+          "ms": 2.133236,
+          "groups": [
+            {
+              "stage": "2차 설계서",
+              "kind": "disjoint",
+              "refs": [
+                [
+                  "공고",
+                  2,
+                  "",
+                  "2027.10.15 12:00"
+                ],
+                [
+                  "일정",
+                  2,
+                  "2027.10.16 10:00",
+                  "2027.10.20 17:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N32",
+          "expected": "different",
+          "predicted": "different",
+          "pair_evidence": true,
+          "ms": 2.830087,
+          "groups": [
+            {
+              "stage": "2차 설계서",
+              "kind": "different",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.10.03 11:00"
+                ],
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2027.10.03 23:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N33",
+          "expected": "separate",
+          "predicted": "separate",
+          "pair_evidence": true,
+          "ms": 1.898929,
+          "groups": [
+            {
+              "stage": "2차 설계서",
+              "kind": "single",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.06.05 10:00"
+                ]
+              ]
+            },
+            {
+              "stage": "2차 영상",
+              "kind": "single",
+              "refs": [
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2027.06.06 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N34",
+          "expected": "separate",
+          "predicted": "separate",
+          "pair_evidence": true,
+          "ms": 2.421619,
+          "groups": [
+            {
+              "stage": "중간 보고서",
+              "kind": "single",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.10.03 16:00"
+                ]
+              ]
+            },
+            {
+              "stage": "최종 보고서",
+              "kind": "single",
+              "refs": [
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2027.10.23 16:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N35",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 2.331807,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "same",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.07.01 12:00"
+                ],
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2027.07.01 12:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N36",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 1.905615,
+          "groups": [
+            {
+              "stage": "1차 기획서",
+              "kind": "same",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.02.19 10:00"
+                ],
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2027.02.19 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N37",
+          "expected": "disjoint",
+          "predicted": "disjoint",
+          "pair_evidence": true,
+          "ms": 2.459457,
+          "groups": [
+            {
+              "stage": "최종 발표자료",
+              "kind": "disjoint",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "2027.11.01 09:00",
+                  "2027.11.03 15:00"
+                ],
+                [
+                  "일정",
+                  1,
+                  "2027.11.03 17:00",
+                  "2027.11.08 09:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N38",
+          "expected": "different",
+          "predicted": "different",
+          "pair_evidence": true,
+          "ms": 2.174678,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "different",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.08.18 16:00"
+                ],
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2027.08.19 16:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N39",
+          "expected": "separate",
+          "predicted": "separate",
+          "pair_evidence": true,
+          "ms": 2.213361,
+          "groups": [
+            {
+              "stage": "최종 발표자료",
+              "kind": "single",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.04.09 16:00"
+                ]
+              ]
+            },
+            {
+              "stage": "3차 프로토타입",
+              "kind": "single",
+              "refs": [
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2027.04.05 16:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N40",
+          "expected": "disjoint",
+          "predicted": "disjoint",
+          "pair_evidence": true,
+          "ms": 2.250444,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "disjoint",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.06.30 17:00"
+                ],
+                [
+                  "일정",
+                  2,
+                  "2027.07.01 09:00",
+                  "2027.07.07 17:00"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "public": {
+      "counts": {
+        "n": 33,
+        "tp": 4,
+        "fp": 3,
+        "fn": 0,
+        "tn": 26,
+        "precision": 0.5714285714285714,
+        "recall": 1.0,
+        "f1": 0.7272727272727273,
+        "false_alarm_rate": 0.10344827586206896,
+        "exact": 26,
+        "evidence": 33,
+        "supported_exact": 26,
+        "uncertain": 0,
+        "errors": [
+          "H01",
+          "H02",
+          "H03",
+          "H05",
+          "F03",
+          "W02",
+          "T01"
+        ],
+        "matrix": {
+          "disjoint": {
+            "different": 1
+          },
+          "different": {
+            "different": 3
+          },
+          "same": {
+            "different": 3,
+            "same": 21,
+            "separate": 3
+          },
+          "separate": {
+            "separate": 2
+          }
+        },
+        "mean_ms": 2.463759878787879
+      },
+      "results": [
+        {
+          "id": "H01",
+          "expected": "disjoint",
+          "predicted": "different",
+          "pair_evidence": true,
+          "ms": 2.106104,
+          "groups": [
+            {
+              "stage": "최종 발표자료",
+              "kind": "different",
+              "refs": [
+                [
+                  "규칙",
+                  2,
+                  "",
+                  "2027.01.23 10:00"
+                ],
+                [
+                  "상세 일정",
+                  2,
+                  "01.25 10:00",
+                  "01.27 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "H02",
+          "expected": "same",
+          "predicted": "different",
+          "pair_evidence": true,
+          "ms": 2.313465,
+          "groups": [
+            {
+              "stage": "1차 기획서",
+              "kind": "different",
+              "refs": [
+                [
+                  "규칙",
+                  2,
+                  "",
+                  "2027.01.04 10:00"
+                ],
+                [
+                  "상세 일정",
+                  2,
+                  "12.02 10:00",
+                  "01.04 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "H03",
+          "expected": "same",
+          "predicted": "different",
+          "pair_evidence": true,
+          "ms": 2.152137,
+          "groups": [
+            {
+              "stage": "2차 설계서",
+              "kind": "different",
+              "refs": [
+                [
+                  "규칙",
+                  2,
+                  "",
+                  "2027.01.12 10:00"
+                ],
+                [
+                  "상세 일정",
+                  2,
+                  "01.06 10:00",
+                  "01.12 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "H05",
+          "expected": "same",
+          "predicted": "different",
+          "pair_evidence": true,
+          "ms": 1.886577,
+          "groups": [
+            {
+              "stage": "3차 프로토타입",
+              "kind": "different",
+              "refs": [
+                [
+                  "규칙",
+                  2,
+                  "",
+                  "2027.01.20 10:00"
+                ],
+                [
+                  "상세 일정",
+                  2,
+                  "01.14 10:00",
+                  "01.20 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "A01",
+          "expected": "different",
+          "predicted": "different",
+          "pair_evidence": true,
+          "ms": 2.888532,
+          "groups": [
+            {
+              "stage": "공통",
+              "kind": "different",
+              "refs": [
+                [
+                  "규정",
+                  1,
+                  "",
+                  "08.02 08:00"
+                ],
+                [
+                  "상세 일정",
+                  2,
+                  "08.01 14:00",
+                  "08.02 08:10"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "A03",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 2.377499,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "same",
+              "refs": [
+                [
+                  "개요",
+                  2,
+                  "08.01 09:00",
+                  "08.02 10:00"
+                ],
+                [
+                  "상세 일정",
+                  2,
+                  "08.01 09:00",
+                  "08.02 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "K01",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 2.390726,
+          "groups": [
+            {
+              "stage": "1차 기획서",
+              "kind": "same",
+              "refs": [
+                [
+                  "예선 기획서",
+                  1,
+                  "",
+                  "2026.11.12 10:00"
+                ],
+                [
+                  "기획서 제출",
+                  2,
+                  "10.01 10:00",
+                  "11.12 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "K03",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 2.339034,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "same",
+              "refs": [
+                [
+                  "참가 신청",
+                  1,
+                  "10.01 10:00",
+                  "11.12 10:00"
+                ],
+                [
+                  "개요",
+                  2,
+                  "10.01 10:00",
+                  "11.12 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "P01",
+          "expected": "different",
+          "predicted": "different",
+          "pair_evidence": true,
+          "ms": 2.642392,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "different",
+              "refs": [
+                [
+                  "신청 안내",
+                  2,
+                  "09.30 10:00",
+                  "11.25 17:00"
+                ],
+                [
+                  "규칙",
+                  1,
+                  "",
+                  "2026.10.25 17:00"
+                ]
+              ]
+            },
+            {
+              "stage": "1차 기획서",
+              "kind": "single",
+              "refs": [
+                [
+                  "규칙",
+                  1,
+                  "",
+                  "2026.10.25 23:59"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "P02",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 2.578652,
+          "groups": [
+            {
+              "stage": "1차 기획서",
+              "kind": "same",
+              "refs": [
+                [
+                  "요약",
+                  2,
+                  "",
+                  "10.25 23:59"
+                ],
+                [
+                  "상세 일정",
+                  2,
+                  "10.06 10:00",
+                  "10.25 23:59"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "V01",
+          "expected": "separate",
+          "predicted": "separate",
+          "pair_evidence": true,
+          "ms": 2.2917,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "single",
+              "refs": [
+                [
+                  "참가",
+                  2,
+                  "01.19 16:00",
+                  "02.23 09:59"
+                ]
+              ]
+            },
+            {
+              "stage": "1차 기획서",
+              "kind": "single",
+              "refs": [
+                [
+                  "기획",
+                  2,
+                  "",
+                  "02.23 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "D01",
+          "expected": "separate",
+          "predicted": "separate",
+          "pair_evidence": true,
+          "ms": 1.860415,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "single",
+              "refs": [
+                [
+                  "상세 일정",
+                  2,
+                  "04.06 10:00",
+                  "04.30 09:59"
+                ]
+              ]
+            },
+            {
+              "stage": "1차 기획서",
+              "kind": "single",
+              "refs": [
+                [
+                  "요약",
+                  2,
+                  "",
+                  "04.30 09:59"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "E01",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 3.623353,
+          "groups": [
+            {
+              "stage": "1차 기획서",
+              "kind": "same",
+              "refs": [
+                [
+                  "요약",
+                  2,
+                  "",
+                  "03.30 10:00"
+                ],
+                [
+                  "상세 일정",
+                  2,
+                  "03.09 10:00",
+                  "03.30 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "J00",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 3.010983,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "same",
+              "refs": [
+                [
+                  "상단",
+                  2,
+                  "10.26 10:00",
+                  "11.20 10:00"
+                ],
+                [
+                  "일정",
+                  2,
+                  "10.26 10:00",
+                  "11.20 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "M00",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 3.115231,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "same",
+              "refs": [
+                [
+                  "상단",
+                  2,
+                  "10.30 10:00",
+                  "11.13 12:00"
+                ],
+                [
+                  "일정",
+                  2,
+                  "10.30 10:00",
+                  "11.13 12:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "F00",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 2.362643,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "same",
+              "refs": [
+                [
+                  "상단",
+                  2,
+                  "07.13 10:00",
+                  "09.07 10:00"
+                ],
+                [
+                  "일정",
+                  2,
+                  "07.13 10:00",
+                  "09.07 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C00",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 2.287943,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "same",
+              "refs": [
+                [
+                  "상단",
+                  2,
+                  "08.24 10:00",
+                  "09.14 09:59"
+                ],
+                [
+                  "일정",
+                  2,
+                  "08.24 10:00",
+                  "09.14 09:59"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "R00",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 1.950393,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "same",
+              "refs": [
+                [
+                  "상단",
+                  2,
+                  "06.22 10:00",
+                  "07.23 10:00"
+                ],
+                [
+                  "일정",
+                  2,
+                  "06.22 10:00",
+                  "07.23 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "W00",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 2.091972,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "same",
+              "refs": [
+                [
+                  "상단",
+                  2,
+                  "07.06 10:00",
+                  "07.27 10:00"
+                ],
+                [
+                  "일정",
+                  2,
+                  "07.06 10:00",
+                  "07.27 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "T00",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 2.292879,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "same",
+              "refs": [
+                [
+                  "상단",
+                  2,
+                  "04.27 10:00",
+                  "05.13 10:00"
+                ],
+                [
+                  "일정",
+                  2,
+                  "04.27 10:00",
+                  "05.13 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "I00",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 2.164128,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "same",
+              "refs": [
+                [
+                  "상단",
+                  2,
+                  "03.26 07:00",
+                  "03.29 13:50"
+                ],
+                [
+                  "일정",
+                  2,
+                  "03.26 07:00",
+                  "03.29 13:50"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "J01",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 3.025343,
+          "groups": [
+            {
+              "stage": "1차 기획서",
+              "kind": "same",
+              "refs": [
+                [
+                  "제출물 규칙",
+                  1,
+                  "2026.10.26 10:00",
+                  "11.20 10:00"
+                ],
+                [
+                  "상세 일정",
+                  2,
+                  "10.26 10:00",
+                  "11.20 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "F01",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 2.427219,
+          "groups": [
+            {
+              "stage": "1차 기획서",
+              "kind": "same",
+              "refs": [
+                [
+                  "제출물 규칙",
+                  2,
+                  "",
+                  "09.07 10:00"
+                ],
+                [
+                  "상세 일정",
+                  2,
+                  "07.13 10:00",
+                  "09.07 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "F02",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 2.323512,
+          "groups": [
+            {
+              "stage": "3차 프로토타입",
+              "kind": "same",
+              "refs": [
+                [
+                  "제출물 규칙",
+                  2,
+                  "",
+                  "09.07 10:00"
+                ],
+                [
+                  "상세 일정",
+                  2,
+                  "07.13 10:00",
+                  "09.07 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "F03",
+          "expected": "same",
+          "predicted": "separate",
+          "pair_evidence": true,
+          "ms": 3.293456,
+          "groups": [
+            {
+              "stage": "최종 산출물",
+              "kind": "single",
+              "refs": [
+                [
+                  "제출물 규칙",
+                  3,
+                  "",
+                  "10.08 10:00"
+                ]
+              ]
+            },
+            {
+              "stage": "공통",
+              "kind": "single",
+              "refs": [
+                [
+                  "상세 일정",
+                  2,
+                  "09.23 10:00",
+                  "10.08 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C01",
+          "expected": "different",
+          "predicted": "different",
+          "pair_evidence": true,
+          "ms": 2.243348,
+          "groups": [
+            {
+              "stage": "1차 기획서",
+              "kind": "different",
+              "refs": [
+                [
+                  "제출물 규칙",
+                  2,
+                  "",
+                  "09.28 10:00"
+                ],
+                [
+                  "상세 일정",
+                  2,
+                  "09.14 10:00",
+                  "09.28 09:59"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "R01",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 2.436525,
+          "groups": [
+            {
+              "stage": "공통",
+              "kind": "same",
+              "refs": [
+                [
+                  "상단",
+                  2,
+                  "",
+                  "07.23 10:00"
+                ],
+                [
+                  "상세 일정",
+                  2,
+                  "06.22 10:00",
+                  "07.23 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "W01",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 2.681941,
+          "groups": [
+            {
+              "stage": "1차 기획서",
+              "kind": "same",
+              "refs": [
+                [
+                  "제출물 규칙",
+                  2,
+                  "",
+                  "07.27 10:00"
+                ],
+                [
+                  "상세 일정",
+                  2,
+                  "07.06 10:00",
+                  "07.27 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "W02",
+          "expected": "same",
+          "predicted": "separate",
+          "pair_evidence": true,
+          "ms": 2.247159,
+          "groups": [
+            {
+              "stage": "공통",
+              "kind": "single",
+              "refs": [
+                [
+                  "제출물 규칙",
+                  2,
+                  "",
+                  "08.03 10:00"
+                ]
+              ]
+            },
+            {
+              "stage": "영상",
+              "kind": "single",
+              "refs": [
+                [
+                  "상세 일정",
+                  2,
+                  "07.27 10:00",
+                  "08.03 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "T01",
+          "expected": "same",
+          "predicted": "separate",
+          "pair_evidence": true,
+          "ms": 2.879496,
+          "groups": [
+            {
+              "stage": "공통",
+              "kind": "single",
+              "refs": [
+                [
+                  "제출물 규칙",
+                  4,
+                  "",
+                  "05.13 10:00"
+                ]
+              ]
+            },
+            {
+              "stage": "1차 기획서",
+              "kind": "single",
+              "refs": [
+                [
+                  "상세 일정",
+                  2,
+                  "04.27 10:00",
+                  "05.13 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "I01",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 2.080852,
+          "groups": [
+            {
+              "stage": "1차 기획서",
+              "kind": "same",
+              "refs": [
+                [
+                  "상단",
+                  2,
+                  "",
+                  "03.29 10:00"
+                ],
+                [
+                  "상세 일정",
+                  2,
+                  "03.28 17:00",
+                  "03.29 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "I02",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 2.555284,
+          "groups": [
+            {
+              "stage": "공통",
+              "kind": "same",
+              "refs": [
+                [
+                  "상단",
+                  2,
+                  "",
+                  "03.29 15:13"
+                ],
+                [
+                  "상세 일정",
+                  2,
+                  "03.29 10:00",
+                  "03.29 15:13"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "I03",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 2.383183,
+          "groups": [
+            {
+              "stage": "최종 발표자료",
+              "kind": "same",
+              "refs": [
+                [
+                  "상단",
+                  2,
+                  "",
+                  "03.29 16:00"
+                ],
+                [
+                  "상세 일정",
+                  2,
+                  "03.29 13:00",
+                  "03.29 16:00"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "rules": {
+    "synthetic": {
+      "counts": {
+        "n": 40,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "tn": 20,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_alarm_rate": 0.0,
+        "exact": 40,
+        "evidence": 40,
+        "supported_exact": 40,
+        "uncertain": 0,
+        "errors": [],
+        "matrix": {
+          "disjoint": {
+            "disjoint": 10
+          },
+          "different": {
+            "different": 10
+          },
+          "same": {
+            "same": 10
+          },
+          "separate": {
+            "separate": 10
+          }
+        },
+        "mean_ms": 0.187138125
+      },
+      "results": [
+        {
+          "id": "N01",
+          "expected": "disjoint",
+          "predicted": "disjoint",
+          "pair_evidence": true,
+          "ms": 0.241911,
+          "groups": [
+            {
+              "stage": "2차 설계서",
+              "kind": "disjoint",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "2027.04.17 10:00",
+                  "2027.04.20 12:00"
+                ],
+                [
+                  "일정",
+                  1,
+                  "2027.04.10 10:00",
+                  "2027.04.16 17:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N02",
+          "expected": "separate",
+          "predicted": "separate",
+          "pair_evidence": true,
+          "ms": 0.151512,
+          "groups": [
+            {
+              "stage": "3차 프로토타입",
+              "kind": "single",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.08.16 18:00"
+                ]
+              ]
+            },
+            {
+              "stage": "3차 코드",
+              "kind": "single",
+              "refs": [
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2027.08.17 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N03",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 0.190648,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "same",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "2027.04.04 09:00",
+                  "2027.04.17 12:00"
+                ],
+                [
+                  "일정",
+                  2,
+                  "2027.04.04 09:00",
+                  "2027.04.17 12:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N04",
+          "expected": "separate",
+          "predicted": "separate",
+          "pair_evidence": true,
+          "ms": 0.152994,
+          "groups": [
+            {
+              "stage": "1차 기획서",
+              "kind": "single",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.03.01 18:00"
+                ]
+              ]
+            },
+            {
+              "stage": "2차 설계서",
+              "kind": "single",
+              "refs": [
+                [
+                  "일정",
+                  1,
+                  "2027.03.07 10:00",
+                  "2027.03.12 18:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N05",
+          "expected": "separate",
+          "predicted": "separate",
+          "pair_evidence": true,
+          "ms": 0.122891,
+          "groups": [
+            {
+              "stage": "1차 기획서",
+              "kind": "single",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.05.11 11:00"
+                ]
+              ]
+            },
+            {
+              "stage": "1차 코드",
+              "kind": "single",
+              "refs": [
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2027.05.12 11:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N06",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 0.118261,
+          "groups": [
+            {
+              "stage": "2차 설계서",
+              "kind": "same",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.03.10 13:00"
+                ],
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2027.03.10 13:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N07",
+          "expected": "disjoint",
+          "predicted": "disjoint",
+          "pair_evidence": true,
+          "ms": 0.202022,
+          "groups": [
+            {
+              "stage": "1차 기획서",
+              "kind": "disjoint",
+              "refs": [
+                [
+                  "공고",
+                  2,
+                  "",
+                  "2027.09.21 10:00"
+                ],
+                [
+                  "일정",
+                  2,
+                  "2027.09.22 09:30",
+                  "2027.09.25 18:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N08",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 0.14919,
+          "groups": [
+            {
+              "stage": "1차 기획서",
+              "kind": "same",
+              "refs": [
+                [
+                  "공고",
+                  2,
+                  "",
+                  "2027.08.09 10:00"
+                ],
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2027.08.09 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N09",
+          "expected": "different",
+          "predicted": "different",
+          "pair_evidence": true,
+          "ms": 0.117701,
+          "groups": [
+            {
+              "stage": "최종 발표자료",
+              "kind": "different",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.11.25 16:00"
+                ],
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2028.11.25 16:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N10",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 0.121529,
+          "groups": [
+            {
+              "stage": "3차 프로토타입",
+              "kind": "same",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.10.15 00:00"
+                ],
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2027.10.15 00:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N11",
+          "expected": "different",
+          "predicted": "different",
+          "pair_evidence": true,
+          "ms": 0.160979,
+          "groups": [
+            {
+              "stage": "최종 발표자료",
+              "kind": "different",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "2027.06.02 10:00",
+                  "2027.06.06 10:00"
+                ],
+                [
+                  "일정",
+                  1,
+                  "2027.06.02 10:00",
+                  "2027.06.06 12:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N12",
+          "expected": "different",
+          "predicted": "different",
+          "pair_evidence": true,
+          "ms": 0.182973,
+          "groups": [
+            {
+              "stage": "1차 기획서",
+              "kind": "different",
+              "refs": [
+                [
+                  "공고",
+                  2,
+                  "",
+                  "2027.07.08 09:00"
+                ],
+                [
+                  "일정",
+                  2,
+                  "2027.07.01 10:00",
+                  "2027.07.08 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N13",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 0.177381,
+          "groups": [
+            {
+              "stage": "최종 발표자료",
+              "kind": "same",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.06.23 11:20"
+                ],
+                [
+                  "일정",
+                  2,
+                  "2027.06.01 14:00",
+                  "2027.06.23 11:20"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N14",
+          "expected": "different",
+          "predicted": "different",
+          "pair_evidence": true,
+          "ms": 0.146746,
+          "groups": [
+            {
+              "stage": "3차 프로토타입",
+              "kind": "different",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.05.24 09:59"
+                ],
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2027.05.24 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N15",
+          "expected": "separate",
+          "predicted": "separate",
+          "pair_evidence": true,
+          "ms": 0.248792,
+          "groups": [
+            {
+              "stage": "보고서",
+              "kind": "single",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.07.15 15:00"
+                ]
+              ]
+            },
+            {
+              "stage": "데이터",
+              "kind": "single",
+              "refs": [
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2027.07.12 12:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N16",
+          "expected": "different",
+          "predicted": "different",
+          "pair_evidence": true,
+          "ms": 0.151771,
+          "groups": [
+            {
+              "stage": "2차 설계서",
+              "kind": "different",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "2027.03.01 10:00",
+                  "2027.03.10 10:00"
+                ],
+                [
+                  "일정",
+                  1,
+                  "2027.03.03 10:00",
+                  "2027.03.09 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N17",
+          "expected": "disjoint",
+          "predicted": "disjoint",
+          "pair_evidence": true,
+          "ms": 0.15546,
+          "groups": [
+            {
+              "stage": "최종 발표자료",
+              "kind": "disjoint",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.05.04 13:59"
+                ],
+                [
+                  "일정",
+                  2,
+                  "2027.05.04 14:00",
+                  "2027.05.04 15:30"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N18",
+          "expected": "disjoint",
+          "predicted": "disjoint",
+          "pair_evidence": true,
+          "ms": 0.13786,
+          "groups": [
+            {
+              "stage": "1차 기획서",
+              "kind": "disjoint",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "2027.08.24 11:00",
+                  "2027.08.25 17:00"
+                ],
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2027.08.23 18:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N19",
+          "expected": "disjoint",
+          "predicted": "disjoint",
+          "pair_evidence": true,
+          "ms": 0.204071,
+          "groups": [
+            {
+              "stage": "3차 프로토타입",
+              "kind": "disjoint",
+              "refs": [
+                [
+                  "공고",
+                  2,
+                  "",
+                  "2027.07.11 12:00"
+                ],
+                [
+                  "일정",
+                  2,
+                  "2027.07.12 10:00",
+                  "2027.07.15 18:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N20",
+          "expected": "separate",
+          "predicted": "separate",
+          "pair_evidence": true,
+          "ms": 0.161861,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "single",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.02.03 09:59"
+                ]
+              ]
+            },
+            {
+              "stage": "1차 기획서",
+              "kind": "single",
+              "refs": [
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2027.02.03 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N21",
+          "expected": "different",
+          "predicted": "different",
+          "pair_evidence": true,
+          "ms": 0.150304,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "different",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.04.12 15:00"
+                ],
+                [
+                  "일정",
+                  2,
+                  "2027.04.02 09:00",
+                  "2027.04.12 15:30"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N22",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 0.164074,
+          "groups": [
+            {
+              "stage": "3차 프로토타입",
+              "kind": "same",
+              "refs": [
+                [
+                  "공고",
+                  2,
+                  "",
+                  "2027.05.08 16:30"
+                ],
+                [
+                  "일정",
+                  2,
+                  "2027.05.01 10:00",
+                  "2027.05.08 16:30"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N23",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 0.149835,
+          "groups": [
+            {
+              "stage": "최종 발표자료",
+              "kind": "same",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "2027.12.29 16:00",
+                  "2028.01.04 10:00"
+                ],
+                [
+                  "일정",
+                  1,
+                  "2027.12.29 16:00",
+                  "2028.01.04 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N24",
+          "expected": "different",
+          "predicted": "different",
+          "pair_evidence": true,
+          "ms": 0.155144,
+          "groups": [
+            {
+              "stage": "3차 프로토타입",
+              "kind": "different",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "2027.09.14 12:00",
+                  "2027.09.16 16:00"
+                ],
+                [
+                  "일정",
+                  1,
+                  "2027.09.16 15:30",
+                  "2027.09.17 18:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N25",
+          "expected": "disjoint",
+          "predicted": "disjoint",
+          "pair_evidence": true,
+          "ms": 0.210034,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "disjoint",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "2027.12.20 10:00",
+                  "2027.12.31 23:59"
+                ],
+                [
+                  "일정",
+                  2,
+                  "2028.01.01 00:00",
+                  "2028.01.02 23:59"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N26",
+          "expected": "different",
+          "predicted": "different",
+          "pair_evidence": true,
+          "ms": 0.122515,
+          "groups": [
+            {
+              "stage": "1차 기획서",
+              "kind": "different",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.02.08 17:55"
+                ],
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2027.02.08 18:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N27",
+          "expected": "separate",
+          "predicted": "separate",
+          "pair_evidence": true,
+          "ms": 0.117128,
+          "groups": [
+            {
+              "stage": "최종 발표자료",
+              "kind": "single",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.11.08 13:00"
+                ]
+              ]
+            },
+            {
+              "stage": "영상",
+              "kind": "single",
+              "refs": [
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2027.11.08 17:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N28",
+          "expected": "separate",
+          "predicted": "separate",
+          "pair_evidence": true,
+          "ms": 0.125427,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "single",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.09.07 11:00"
+                ]
+              ]
+            },
+            {
+              "stage": "공통",
+              "kind": "single",
+              "refs": [
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2027.09.08 11:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N29",
+          "expected": "disjoint",
+          "predicted": "disjoint",
+          "pair_evidence": true,
+          "ms": 0.159972,
+          "groups": [
+            {
+              "stage": "1차 기획서",
+              "kind": "disjoint",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.03.08 18:00"
+                ],
+                [
+                  "일정",
+                  2,
+                  "2027.03.09 09:00",
+                  "2027.03.11 18:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N30",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 0.142786,
+          "groups": [
+            {
+              "stage": "2차 설계서",
+              "kind": "same",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.09.06 14:00"
+                ],
+                [
+                  "일정",
+                  1,
+                  "2027.09.01 10:00",
+                  "2027.09.06 14:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N31",
+          "expected": "disjoint",
+          "predicted": "disjoint",
+          "pair_evidence": true,
+          "ms": 0.456519,
+          "groups": [
+            {
+              "stage": "2차 설계서",
+              "kind": "disjoint",
+              "refs": [
+                [
+                  "공고",
+                  2,
+                  "",
+                  "2027.10.15 12:00"
+                ],
+                [
+                  "일정",
+                  2,
+                  "2027.10.16 10:00",
+                  "2027.10.20 17:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N32",
+          "expected": "different",
+          "predicted": "different",
+          "pair_evidence": true,
+          "ms": 0.262758,
+          "groups": [
+            {
+              "stage": "2차 설계서",
+              "kind": "different",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.10.03 11:00"
+                ],
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2027.10.03 23:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N33",
+          "expected": "separate",
+          "predicted": "separate",
+          "pair_evidence": true,
+          "ms": 0.126659,
+          "groups": [
+            {
+              "stage": "2차 설계서",
+              "kind": "single",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.06.05 10:00"
+                ]
+              ]
+            },
+            {
+              "stage": "2차 영상",
+              "kind": "single",
+              "refs": [
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2027.06.06 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N34",
+          "expected": "separate",
+          "predicted": "separate",
+          "pair_evidence": true,
+          "ms": 0.112826,
+          "groups": [
+            {
+              "stage": "중간 보고서",
+              "kind": "single",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.10.03 16:00"
+                ]
+              ]
+            },
+            {
+              "stage": "최종 보고서",
+              "kind": "single",
+              "refs": [
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2027.10.23 16:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N35",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 0.160207,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "same",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.07.01 12:00"
+                ],
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2027.07.01 12:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N36",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 0.34749,
+          "groups": [
+            {
+              "stage": "1차 기획서",
+              "kind": "same",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.02.19 10:00"
+                ],
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2027.02.19 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N37",
+          "expected": "disjoint",
+          "predicted": "disjoint",
+          "pair_evidence": true,
+          "ms": 0.179147,
+          "groups": [
+            {
+              "stage": "최종 발표자료",
+              "kind": "disjoint",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "2027.11.01 09:00",
+                  "2027.11.03 15:00"
+                ],
+                [
+                  "일정",
+                  1,
+                  "2027.11.03 17:00",
+                  "2027.11.08 09:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N38",
+          "expected": "different",
+          "predicted": "different",
+          "pair_evidence": true,
+          "ms": 0.717021,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "different",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.08.18 16:00"
+                ],
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2027.08.19 16:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N39",
+          "expected": "separate",
+          "predicted": "separate",
+          "pair_evidence": true,
+          "ms": 0.160037,
+          "groups": [
+            {
+              "stage": "최종 발표자료",
+              "kind": "single",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.04.09 16:00"
+                ]
+              ]
+            },
+            {
+              "stage": "3차 프로토타입",
+              "kind": "single",
+              "refs": [
+                [
+                  "일정",
+                  1,
+                  "",
+                  "2027.04.05 16:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "N40",
+          "expected": "disjoint",
+          "predicted": "disjoint",
+          "pair_evidence": true,
+          "ms": 0.169089,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "disjoint",
+              "refs": [
+                [
+                  "공고",
+                  1,
+                  "",
+                  "2027.06.30 17:00"
+                ],
+                [
+                  "일정",
+                  2,
+                  "2027.07.01 09:00",
+                  "2027.07.07 17:00"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "public": {
+      "counts": {
+        "n": 33,
+        "tp": 4,
+        "fp": 3,
+        "fn": 0,
+        "tn": 26,
+        "precision": 0.5714285714285714,
+        "recall": 1.0,
+        "f1": 0.7272727272727273,
+        "false_alarm_rate": 0.10344827586206896,
+        "exact": 26,
+        "evidence": 33,
+        "supported_exact": 26,
+        "uncertain": 0,
+        "errors": [
+          "H01",
+          "H02",
+          "H03",
+          "H05",
+          "F03",
+          "W02",
+          "T01"
+        ],
+        "matrix": {
+          "disjoint": {
+            "different": 1
+          },
+          "different": {
+            "different": 3
+          },
+          "same": {
+            "different": 3,
+            "same": 21,
+            "separate": 3
+          },
+          "separate": {
+            "separate": 2
+          }
+        },
+        "mean_ms": 0.29454351515151517
+      },
+      "results": [
+        {
+          "id": "H01",
+          "expected": "disjoint",
+          "predicted": "different",
+          "pair_evidence": true,
+          "ms": 0.242289,
+          "groups": [
+            {
+              "stage": "최종 발표자료",
+              "kind": "different",
+              "refs": [
+                [
+                  "규칙",
+                  2,
+                  "",
+                  "2027.01.23 10:00"
+                ],
+                [
+                  "상세 일정",
+                  2,
+                  "01.25 10:00",
+                  "01.27 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "H02",
+          "expected": "same",
+          "predicted": "different",
+          "pair_evidence": true,
+          "ms": 0.207246,
+          "groups": [
+            {
+              "stage": "1차 기획서",
+              "kind": "different",
+              "refs": [
+                [
+                  "규칙",
+                  2,
+                  "",
+                  "2027.01.04 10:00"
+                ],
+                [
+                  "상세 일정",
+                  2,
+                  "12.02 10:00",
+                  "01.04 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "H03",
+          "expected": "same",
+          "predicted": "different",
+          "pair_evidence": true,
+          "ms": 2.299455,
+          "groups": [
+            {
+              "stage": "2차 설계서",
+              "kind": "different",
+              "refs": [
+                [
+                  "규칙",
+                  2,
+                  "",
+                  "2027.01.12 10:00"
+                ],
+                [
+                  "상세 일정",
+                  2,
+                  "01.06 10:00",
+                  "01.12 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "H05",
+          "expected": "same",
+          "predicted": "different",
+          "pair_evidence": true,
+          "ms": 0.257202,
+          "groups": [
+            {
+              "stage": "3차 프로토타입",
+              "kind": "different",
+              "refs": [
+                [
+                  "규칙",
+                  2,
+                  "",
+                  "2027.01.20 10:00"
+                ],
+                [
+                  "상세 일정",
+                  2,
+                  "01.14 10:00",
+                  "01.20 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "A01",
+          "expected": "different",
+          "predicted": "different",
+          "pair_evidence": true,
+          "ms": 0.271491,
+          "groups": [
+            {
+              "stage": "공통",
+              "kind": "different",
+              "refs": [
+                [
+                  "규정",
+                  1,
+                  "",
+                  "08.02 08:00"
+                ],
+                [
+                  "상세 일정",
+                  2,
+                  "08.01 14:00",
+                  "08.02 08:10"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "A03",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 0.536267,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "same",
+              "refs": [
+                [
+                  "개요",
+                  2,
+                  "08.01 09:00",
+                  "08.02 10:00"
+                ],
+                [
+                  "상세 일정",
+                  2,
+                  "08.01 09:00",
+                  "08.02 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "K01",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 0.345289,
+          "groups": [
+            {
+              "stage": "1차 기획서",
+              "kind": "same",
+              "refs": [
+                [
+                  "예선 기획서",
+                  1,
+                  "",
+                  "2026.11.12 10:00"
+                ],
+                [
+                  "기획서 제출",
+                  2,
+                  "10.01 10:00",
+                  "11.12 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "K03",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 0.168614,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "same",
+              "refs": [
+                [
+                  "참가 신청",
+                  1,
+                  "10.01 10:00",
+                  "11.12 10:00"
+                ],
+                [
+                  "개요",
+                  2,
+                  "10.01 10:00",
+                  "11.12 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "P01",
+          "expected": "different",
+          "predicted": "different",
+          "pair_evidence": true,
+          "ms": 0.211717,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "different",
+              "refs": [
+                [
+                  "신청 안내",
+                  2,
+                  "09.30 10:00",
+                  "11.25 17:00"
+                ],
+                [
+                  "규칙",
+                  1,
+                  "",
+                  "2026.10.25 17:00"
+                ]
+              ]
+            },
+            {
+              "stage": "1차 기획서",
+              "kind": "single",
+              "refs": [
+                [
+                  "규칙",
+                  1,
+                  "",
+                  "2026.10.25 23:59"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "P02",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 0.249929,
+          "groups": [
+            {
+              "stage": "1차 기획서",
+              "kind": "same",
+              "refs": [
+                [
+                  "요약",
+                  2,
+                  "",
+                  "10.25 23:59"
+                ],
+                [
+                  "상세 일정",
+                  2,
+                  "10.06 10:00",
+                  "10.25 23:59"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "V01",
+          "expected": "separate",
+          "predicted": "separate",
+          "pair_evidence": true,
+          "ms": 0.200221,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "single",
+              "refs": [
+                [
+                  "참가",
+                  2,
+                  "01.19 16:00",
+                  "02.23 09:59"
+                ]
+              ]
+            },
+            {
+              "stage": "1차 기획서",
+              "kind": "single",
+              "refs": [
+                [
+                  "기획",
+                  2,
+                  "",
+                  "02.23 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "D01",
+          "expected": "separate",
+          "predicted": "separate",
+          "pair_evidence": true,
+          "ms": 0.165828,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "single",
+              "refs": [
+                [
+                  "상세 일정",
+                  2,
+                  "04.06 10:00",
+                  "04.30 09:59"
+                ]
+              ]
+            },
+            {
+              "stage": "1차 기획서",
+              "kind": "single",
+              "refs": [
+                [
+                  "요약",
+                  2,
+                  "",
+                  "04.30 09:59"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "E01",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 0.14727,
+          "groups": [
+            {
+              "stage": "1차 기획서",
+              "kind": "same",
+              "refs": [
+                [
+                  "요약",
+                  2,
+                  "",
+                  "03.30 10:00"
+                ],
+                [
+                  "상세 일정",
+                  2,
+                  "03.09 10:00",
+                  "03.30 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "J00",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 0.222913,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "same",
+              "refs": [
+                [
+                  "상단",
+                  2,
+                  "10.26 10:00",
+                  "11.20 10:00"
+                ],
+                [
+                  "일정",
+                  2,
+                  "10.26 10:00",
+                  "11.20 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "M00",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 0.157754,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "same",
+              "refs": [
+                [
+                  "상단",
+                  2,
+                  "10.30 10:00",
+                  "11.13 12:00"
+                ],
+                [
+                  "일정",
+                  2,
+                  "10.30 10:00",
+                  "11.13 12:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "F00",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 0.288041,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "same",
+              "refs": [
+                [
+                  "상단",
+                  2,
+                  "07.13 10:00",
+                  "09.07 10:00"
+                ],
+                [
+                  "일정",
+                  2,
+                  "07.13 10:00",
+                  "09.07 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C00",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 0.160072,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "same",
+              "refs": [
+                [
+                  "상단",
+                  2,
+                  "08.24 10:00",
+                  "09.14 09:59"
+                ],
+                [
+                  "일정",
+                  2,
+                  "08.24 10:00",
+                  "09.14 09:59"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "R00",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 0.15026,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "same",
+              "refs": [
+                [
+                  "상단",
+                  2,
+                  "06.22 10:00",
+                  "07.23 10:00"
+                ],
+                [
+                  "일정",
+                  2,
+                  "06.22 10:00",
+                  "07.23 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "W00",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 0.14814,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "same",
+              "refs": [
+                [
+                  "상단",
+                  2,
+                  "07.06 10:00",
+                  "07.27 10:00"
+                ],
+                [
+                  "일정",
+                  2,
+                  "07.06 10:00",
+                  "07.27 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "T00",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 0.145171,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "same",
+              "refs": [
+                [
+                  "상단",
+                  2,
+                  "04.27 10:00",
+                  "05.13 10:00"
+                ],
+                [
+                  "일정",
+                  2,
+                  "04.27 10:00",
+                  "05.13 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "I00",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 0.153552,
+          "groups": [
+            {
+              "stage": "참가 신청",
+              "kind": "same",
+              "refs": [
+                [
+                  "상단",
+                  2,
+                  "03.26 07:00",
+                  "03.29 13:50"
+                ],
+                [
+                  "일정",
+                  2,
+                  "03.26 07:00",
+                  "03.29 13:50"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "J01",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 0.435039,
+          "groups": [
+            {
+              "stage": "1차 기획서",
+              "kind": "same",
+              "refs": [
+                [
+                  "제출물 규칙",
+                  1,
+                  "2026.10.26 10:00",
+                  "11.20 10:00"
+                ],
+                [
+                  "상세 일정",
+                  2,
+                  "10.26 10:00",
+                  "11.20 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "F01",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 0.234203,
+          "groups": [
+            {
+              "stage": "1차 기획서",
+              "kind": "same",
+              "refs": [
+                [
+                  "제출물 규칙",
+                  2,
+                  "",
+                  "09.07 10:00"
+                ],
+                [
+                  "상세 일정",
+                  2,
+                  "07.13 10:00",
+                  "09.07 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "F02",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 0.221998,
+          "groups": [
+            {
+              "stage": "3차 프로토타입",
+              "kind": "same",
+              "refs": [
+                [
+                  "제출물 규칙",
+                  2,
+                  "",
+                  "09.07 10:00"
+                ],
+                [
+                  "상세 일정",
+                  2,
+                  "07.13 10:00",
+                  "09.07 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "F03",
+          "expected": "same",
+          "predicted": "separate",
+          "pair_evidence": true,
+          "ms": 0.30638,
+          "groups": [
+            {
+              "stage": "최종 산출물",
+              "kind": "single",
+              "refs": [
+                [
+                  "제출물 규칙",
+                  3,
+                  "",
+                  "10.08 10:00"
+                ]
+              ]
+            },
+            {
+              "stage": "공통",
+              "kind": "single",
+              "refs": [
+                [
+                  "상세 일정",
+                  2,
+                  "09.23 10:00",
+                  "10.08 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "C01",
+          "expected": "different",
+          "predicted": "different",
+          "pair_evidence": true,
+          "ms": 0.260343,
+          "groups": [
+            {
+              "stage": "1차 기획서",
+              "kind": "different",
+              "refs": [
+                [
+                  "제출물 규칙",
+                  2,
+                  "",
+                  "09.28 10:00"
+                ],
+                [
+                  "상세 일정",
+                  2,
+                  "09.14 10:00",
+                  "09.28 09:59"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "R01",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 0.278808,
+          "groups": [
+            {
+              "stage": "공통",
+              "kind": "same",
+              "refs": [
+                [
+                  "상단",
+                  2,
+                  "",
+                  "07.23 10:00"
+                ],
+                [
+                  "상세 일정",
+                  2,
+                  "06.22 10:00",
+                  "07.23 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "W01",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 0.199729,
+          "groups": [
+            {
+              "stage": "1차 기획서",
+              "kind": "same",
+              "refs": [
+                [
+                  "제출물 규칙",
+                  2,
+                  "",
+                  "07.27 10:00"
+                ],
+                [
+                  "상세 일정",
+                  2,
+                  "07.06 10:00",
+                  "07.27 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "W02",
+          "expected": "same",
+          "predicted": "separate",
+          "pair_evidence": true,
+          "ms": 0.229291,
+          "groups": [
+            {
+              "stage": "공통",
+              "kind": "single",
+              "refs": [
+                [
+                  "제출물 규칙",
+                  2,
+                  "",
+                  "08.03 10:00"
+                ]
+              ]
+            },
+            {
+              "stage": "영상",
+              "kind": "single",
+              "refs": [
+                [
+                  "상세 일정",
+                  2,
+                  "07.27 10:00",
+                  "08.03 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "T01",
+          "expected": "same",
+          "predicted": "separate",
+          "pair_evidence": true,
+          "ms": 0.287337,
+          "groups": [
+            {
+              "stage": "공통",
+              "kind": "single",
+              "refs": [
+                [
+                  "제출물 규칙",
+                  4,
+                  "",
+                  "05.13 10:00"
+                ]
+              ]
+            },
+            {
+              "stage": "1차 기획서",
+              "kind": "single",
+              "refs": [
+                [
+                  "상세 일정",
+                  2,
+                  "04.27 10:00",
+                  "05.13 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "I01",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 0.162778,
+          "groups": [
+            {
+              "stage": "1차 기획서",
+              "kind": "same",
+              "refs": [
+                [
+                  "상단",
+                  2,
+                  "",
+                  "03.29 10:00"
+                ],
+                [
+                  "상세 일정",
+                  2,
+                  "03.28 17:00",
+                  "03.29 10:00"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "I02",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 0.210821,
+          "groups": [
+            {
+              "stage": "공통",
+              "kind": "same",
+              "refs": [
+                [
+                  "상단",
+                  2,
+                  "",
+                  "03.29 15:13"
+                ],
+                [
+                  "상세 일정",
+                  2,
+                  "03.29 10:00",
+                  "03.29 15:13"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "I03",
+          "expected": "same",
+          "predicted": "same",
+          "pair_evidence": true,
+          "ms": 0.164488,
+          "groups": [
+            {
+              "stage": "최종 발표자료",
+              "kind": "same",
+              "refs": [
+                [
+                  "상단",
+                  2,
+                  "",
+                  "03.29 16:00"
+                ],
+                [
+                  "상세 일정",
+                  2,
+                  "03.29 13:00",
+                  "03.29 16:00"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

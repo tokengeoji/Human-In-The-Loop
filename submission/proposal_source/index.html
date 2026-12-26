@@ -1,11 +1,11 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>ContestCheck | 제출 전 검토 서비스 기획서</title><link rel="icon" href="../../frontend/logo.svg"><link rel="stylesheet" href="style.css"></head>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>ContestCheck | 제출 리허설 서비스 기획서</title><link rel="icon" href="../../frontend/logo.svg"><link rel="stylesheet" href="style.css"></head>
 <body>
 <section class="hero" data-part="제안 요약" data-foot="월간 해커톤 HUMAN IN THE LOOP   /   1차 서비스 기획서">
-<main>
-<h1>규칙대로 준비해도<br><span>접수창이 열리지 않는다면?</span></h1>
-<p class="lede">ContestCheck는 데이커 개인 참가자가 공고와 제출 파일을 대조해<br>지금 고칠 부분과 운영진에게 확인할 부분을 구분하는 제출 전 검토 도구입니다.</p>
+<main><div class="eyebrow">개인 참가자를 위한 제출 리허설</div>
+<h1>시간을 앞당기면 될까?<br><span>운영진에게 물어봐야 할까?</span></h1>
+<p class="lede">ContestCheck는 데이커의 여러 안내에 내 제출 예정 시각을 대입합니다.<br>AI가 같은 제출물일 수 있는 문장을 찾고, 참가자가 연결을 확인하면<br>어느 조건에 걸리는지와 시간을 바꿔 해결할 수 있는지를 보여 줍니다.</p>
 <div class="dates"><div><small>규칙에 적힌 발표자료 마감</small><div class="num">01.23　10:00</div></div><div class="break">48시간 뒤<br>→</div><div><small>상세 일정에 적힌 접수 시작</small><div class="num">01.25　10:00</div></div></div>
-<p class="aside">이번 대회의 2027년 발표 일정입니다. 1차 기획서 마감은 1월 4일 10시입니다. 실제 접수창 동작과 적용 기한은 운영진 확인이 필요합니다. [1–2]</p>
+<p class="aside">이번 대회의 2027년 발표자료 안내입니다. 같은 참가자에게 둘 다 적용되면 공통 시간이 없습니다.<br>실제 적용 기간은 운영진 확인이 필요합니다. 1차 기획서 마감은 1월 4일 10시입니다. [1–2]</p>
 </main></section>
 <section data-part="문제 정의 및 근거" data-foot="공식 공고·게시판 공개 화면 대조   /   2026.12.26 조회   /   출처 [1–4]">
 <main><h2>같은 제출물에 마감이 두 개입니다</h2>
@@ -16,25 +16,47 @@
 <tr><td>마약류 문제 예방과 피해 감소 아이디어 챌린지<br>기획서 [4]</td><td>9월 28일 10:00</td><td>9월 28일 09:59</td><td>동일한 파일의<br>마감이 맞을까?</td></tr></table>
 <div class="cols gap"><div><h3>확인한 사실</h3><p>이번 대회 게시판에는 요약본의 분량, 평가 비율과 참가 인원에 관한 질문이 있었습니다. 공개 글 7건에서 발표자료 기한을 확정한 답변은 찾지 못했습니다.</p></div><div><h3>검증이 필요한 가설</h3><p>공고 한 곳만 요약하면 다른 출처의 예외를 놓칠 수 있습니다. 위 사례로 오접수 발생률이나 피해 규모를 추정하지 않았습니다.</p></div></div>
 </main></section>
-<section data-part="핵심 기능" data-foot="검토 범위   /   한 대회, 여러 출처, 현재 단계의 제출 파일 한 개">
-<main><h2>참가자가 내릴 결정을 세 가지로 나눕니다</h2>
-<p class="lede">“어느 날짜를 믿을까?”에서 “무엇을 물어보고, 어디를 고치고, 다시 무엇을 확인할까?”로.</p>
-<table class="top"><tr><th style="width:20%">기능</th><th style="width:23%">입력</th><th style="width:30%">처리</th><th>결과와 행동</th></tr>
-<tr><td><em>01</em>　원문 대조</td><td>단계 제목을 포함한 공고, 일정, 공지 발췌</td><td>문장 의도를 분류하고 단계와 조건별로 값을 묶어 비교</td><td>충돌한 두 문장과 출처를 열고 문의 문구 복사</td></tr>
-<tr><td><em>02</em>　파일 검사</td><td>검사할 단계와 실제 PDF, TXT 또는 MD</td><td>파일 형식·용량·PDF 쪽수를 측정하고 필수 구성의 본문 단서를 검색</td><td>수치 초과 또는 누락 후보의 수정 방법과 관련 쪽 확인</td></tr>
-<tr><td><em>03</em>　재검토</td><td>출처별 단계 지정, 확인 위치, 수정 파일</td><td>원문을 보존하며 재분류하고 근거·파일 변경 시 이전 판단 해제</td><td>변경 전후를 대조하고 미해결 항목을 검토표에 저장</td></tr></table>
-<div class="note top"><b>기존 도구에서 한 걸음 더 필요한 지점</b><br>DeepRFP는 제안서 누락, GovDash는 일정 변경, Devpost는 제출 절차를 다룹니다. [5]<br>이 서비스에서는 1차 PDF를 고쳐도 미해결인 발표자료 마감이 계속 보입니다. 참가자가 출처별 단계만 바로잡아도 원래 문장을 보존한 채 다시 비교할 수 있습니다.</div>
+
+<section data-part="핵심 기능" data-foot="핵심 과제   /   원문을 연결하고, 제출할 시각을 시험하고, 바뀐 조건을 다시 확인하기">
+<main><h2>제출 리허설 한 번으로 다음 행동을 정합니다</h2>
+<p class="lede">참가자는 어느 안내를 따를지 결정하기 전에, 같은 제출물의 조건들이 함께 성립하는지 확인합니다.</p>
+<table class="top"><tr><th style="width:20%">핵심 기능</th><th style="width:23%">입력</th><th style="width:30%">처리</th><th>결과와 다음 행동</th></tr>
+<tr><td>01　원문 연결</td><td>공고·상세 일정·공지의 단계 제목과 본문</td><td>날짜의 앞 문맥을 읽고 AI가 다른 이름으로 쓰인 제출물의 용도를 분류</td><td>두 출처의 원문과 위치를 열어 동일·별개·보류를 선택</td></tr>
+<tr class="mainrow"><td>02　제출 리허설</td><td>연결된 시간 조건과 내 예정 시각</td><td>출처마다 시작 전·마감 후를 계산하고 공통 시간이 남는지 확인</td><td>예정 시각을 옮겨 다시 확인하거나 근거를 담아 운영진에게 문의</td></tr>
+<tr><td>03　변경 재검토</td><td>고친 공고, 현재 단계의 PDF 또는 확인 기록</td><td>근거가 바뀐 판단을 해제하고 분량·형식·필수 본문 단서를 재검사</td><td>바뀐 결과와 남은 문제를 구분해 검토표로 저장</td></tr></table>
+<div class="note top"><b>왜 별도의 도구가 필요한가</b><br>달력에 이른 마감 하나를 넣으면 접수가 그 뒤에 시작한다는 사실이 사라집니다. DeepRFP는 제안서 누락, GovDash는 변경 관리, Devpost는 제출 절차를 다룹니다. [5] 여기서 필요한 판단은 두 원문을 보존한 채 내 시각만 바꿨을 때 문제가 풀리는지입니다.</div></main></section>
+<section data-part="사용자 시나리오" data-foot="실제 PC 화면 발췌   /   HUMAN IN THE LOOP [1]   /   2027년 1월 가정, 한국 표준시">
+<main><h2>1월 24일에 발표자료를 올리려는 참가자</h2>
+<p class="lede">두 안내를 붙여 넣고 마감 연도를 2027년으로 지정한 뒤 ‘최종 발표자료’를 고릅니다.</p>
+<div class="desktop"><img src="../../screenshots/1440-rehearsal.png" alt="규칙상 마감 후, 상세 일정상 접수 전인 1월 24일 10시"></div>
+<p class="small center"><b>다음 행동</b>　두 원문을 첨부해 3차 제출팀과 오프라인 진출자에게 같은 기간이 적용되는지 직접 묻습니다. 자동 전송은 없습니다.</p>
 </main></section>
-<section data-part="사용자 시나리오" data-foot="실제 데스크톱 화면   /   공개 공고 3개 발췌와 직접 만든 가상 기획서 1부">
-<main><h2>마감 전날, 먼저 고칠 한 건을 찾습니다</h2>
-<p class="lede">개인 참가자가 1차 기획서를 내기 전 이번 대회 공고를 대조하는 가상 상황입니다.</p>
-<div class="cols top" style="grid-template-columns:665px 1fr;gap:32px">
-<figure><img class="visual" src="../../screenshots/1440-desk.png" alt="왼쪽의 검토 목록과 오른쪽의 두 마감 원문"></figure>
-<div class="steps"><article><h3>1　자료 넣기</h3><p>새 검토에서 같은 대회의 규칙과 일정을 따로 넣습니다. 검사할 단계로 1차 기획서를 고르고 실제 PDF를 추가합니다.</p></article>
-<article><h3>2　위험 구분하기</h3><p>현재 단계의 우선 검토를 누르면 가상 초안에서 ‘기대 효과 및 검증 계획’을 찾지 못한 이유가 보입니다.</p></article>
-<article><h3>3　다른 단계는 따로 묻기</h3><p>발표자료 마감은 규칙 1월 23일, 상세 일정 1월 27일입니다. 문구를 검토하고 복사해 직접 문의합니다. 날짜는 자동으로 택하지 않습니다.</p></article></div></div>
+<section data-part="UX/UI 설계 방향" data-foot="실제 모바일 화면 발췌   /   AGENT:24의 제출 규정과 상세 일정 [3]   /   시각을 바꾸는 모의 과제">
+<main><h2>이번에는 15분 앞당기면 어떻게 될까요?</h2>
+<div class="threeFlows gap"><figure><div class="phone"><img src="../../screenshots/390-shift.png" alt="08시 05분에 한쪽 마감을 5분 지남"></div><figcaption>08:05　규정의 마감을 지남</figcaption></figure><figure><div class="phone"><img src="../../screenshots/390-within.png" alt="07시 50분에 표기된 시간 조건 안"></div><figcaption>07:50　명시된 조건 안</figcaption></figure>
+<div class="steps"><article><h3>사람이 먼저 연결합니다</h3><p>‘제출 규정’과 ‘산출물 제출’이 같은 대상인지 모호합니다. 원문을 읽고 ‘같은 제출물’을 선택해야 비교가 열립니다. 별개면 분리하고, 보류하면 문의 초안 생성을 멈춥니다.</p></article>
+<article><h3>예정 시각만 바꿉니다</h3><p>08:00과 08:10 사이에 제출하려던 참가자가 07:50으로 옮깁니다. 두 표기와 모두 양립하지만 공식 마감의 불일치는 여전히 남습니다.</p></article>
+<article><h3>확인할 조건을 남깁니다</h3><p>점선은 시작 시각이 없다는 뜻입니다. 경계와 같은 분에는 별도 확인을 요청합니다. 10분 여유는 연습용이며 업로드를 보장하지 않습니다.</p></article></div></div></main></section>
+<section data-part="AI 활용 계획  /  원문 연결" data-foot="가상 공고를 실제로 분석한 화면   /   분류 결과로 날짜를 확정하거나 접수를 자동화하지 않습니다">
+<main><h2>11시 마감인데, 10시 30분이 늦을 수 있을까요?</h2>
+<p class="lede">처음에는 11시 기획서와 10시 설명문이 따로 묶입니다. 용도 분류기가 10시 안내를 영상보다<br>먼저 보여 줍니다. 두 문장을 같은 제출물로 연결해야 30분 지연이 드러납니다.</p>
+<div class="cols gap" style="grid-template-columns:520px 1fr;gap:42px">
+<figure><div class="dialogshot"><img src="../../screenshots/1440-bridge-dialog.png" alt="가상 기획서와 동일 용도 후보를 직접 선택하는 창"></div><figcaption>전체 후보에서 직접 선택하거나 ‘맞는 근거 없음’으로 종료</figcaption></figure>
+<div class="steps"><article><h3>1　이름과 설명의 차이</h3><p>규칙은 ‘1차 기획서’에 11시를 명시합니다. 다른 안내는 고객의 불편과 해결 방법을 적는 문서에 10시를 씁니다. 둘은 같은 기획서일까요?</p></article>
+<article><h3>2　사람이 바꾸는 판정</h3><p>두 문장을 선택해도 일단 보류합니다. ‘같은 제출물’을 누르면 이른 마감 10분 전인 9시 50분을 시험할 수 있습니다. 별개로 바꾸면 비교가 해제됩니다.</p></article>
+<article><h3>3　틀렸을 때의 복구</h3><p>비슷한 용도의 다른 단계가 섞일 수 있습니다. 원문과 쪽·행을 보존하고 별도 비교를 만듭니다. 자료나 기준 연도를 바꾸면 이전 연결을 다시 확인합니다.</p></article></div></div>
 </main></section>
-<section data-part="UX/UI 설계 방향" data-foot="390px 모바일 화면   /   수정 전후 가상 PDF 2부를 실제로 읽은 결과">
+<section data-part="AI 활용 계획  /  처리와 검증" data-foot="한국어 합성 문장으로 학습한 로컬 분류기   /   단일 문장 용도 평가   /   참가자의 판단 성과는 미측정">
+<main><h2>AI의 역할을 ‘대조할 원문 찾기’로 좁혔습니다</h2>
+<div class="flow"><div>문장 분류<small>의도 5종 · 244문장</small></div><span>→</span><div>일정 묶기<small>제목·본문 · 552문장</small></div><span>→</span><div>용도 재검토<small>7종과 기타 · 1,704문장</small></div><span>→</span><div>참가자 판단<small>같은 대상인지 확인</small></div></div>
+<p>한국어 글자 조각의 TF-IDF와 로지스틱 회귀를 사용합니다. 명시된 단계는 규칙으로 먼저 묶고, 불명확하면 문맥 분류를 참고합니다. 용도 모델은 별도로 읽어 같은 용도 후보를 앞에 놓습니다. 시각 계산은 코드가 맡습니다.</p>
+<table class="top score tight"><tr><th>동일한 합성 54문장</th><th>7가지 용도 정답 42개</th><th>기타 정답 12개</th><th>전체 일치</th><th>잘못 붙인 용도</th></tr>
+<tr><td>규칙만 쓴 단계 판정</td><td>18</td><td>12</td><td>30 / 54</td><td>0건</td></tr>
+<tr><td>규칙과 기존 문맥 분류</td><td>24</td><td>9</td><td>33 / 54</td><td>4건</td></tr>
+<tr class="focus"><td>별도 용도 분류기</td><td>37</td><td>10</td><td>47 / 54</td><td>3건</td></tr></table>
+<p class="small gap">별도 AI 검토자가 만든 표준·변형·서술 문장의 첫 시험입니다. 47건은 단일 문장 용도가 맞은 수입니다. 잘못된 용도 3건과 보류한 정답 4건이 남았습니다. 사람의 이중 검수는 아직 없습니다.</p>
+<div class="note gap"><b>원문 연결에도 도움이 됐을까?</b>　같은 54문장에 표준 공고 7개씩을 붙여 재검사했습니다. 정답이 있는 42건 중 24건은 처음부터 연결됐고 13건은 AI가 추가 후보로 찾았습니다. 전체에서 잘못된 추가 후보도 3건 있어 직접 확인이 필요합니다.</div></main></section>
+<section data-part="UX/UI 설계 방향  /  변경 재검토" data-foot="이번 대회 1차 기획서   /   390px 모바일 화면   /   수정 전후 가상 PDF 2부의 실제 검사 결과">
 <main><h2>파일을 고친 뒤, 바뀐 근거를 확인합니다</h2>
 <div class="cols top" style="grid-template-columns:283px 283px 1fr;gap:24px">
 <img class="visual" src="../../screenshots/390-before-detail.png" alt="수정 후보로 잡힌 검증 계획">
@@ -44,62 +66,37 @@
 <article><h3>상태를 바꾸는 조건</h3><p>메모만으로 경고가 사라지지 않습니다. 본문 확인을 선택하고 위치를 남겨야 수동 확인으로 바뀝니다. 새 파일을 읽지 못하면 기존 결과를 유지합니다.</p></article>
 <article><p class="small">데스크톱은 목록과 원문을 나란히 두고, 모바일은 목록에서 근거로 이동합니다. 색상과 상태 문구를 함께 씁니다.</p></article></div></div>
 </main></section>
-<section data-part="AI 활용 계획" data-foot="입력 문장 분류부터 원문 확인까지   /   로컬 CPU 실행   /   외부 생성형 모델 호출 없음">
-<main><h2>AI가 찾은 후보를 원문과 파일로 검증합니다</h2>
-<p class="lede">‘발표 심사’, ‘발표 자료’, ‘결과 발표’처럼 비슷한 말이 다른 역할을 합니다.<br>표현이 바뀌는 문장에서는 학습 모델이 후보를 넓히고, 명시된 값은 코드로 읽습니다.</p>
-<div class="flow"><div>입력<small>공고와 파일</small></div><span>→</span><div>문장 분류<small>한국어 5개 의도</small></div><span>→</span><div>근거 대조<small>단계·속성·값</small></div><span>→</span><div>사람의 검토<small>지정·수정·재검사</small></div></div>
-<div class="cols">
-<div class="rule"><h3>모델이 맡는 부분</h3><p>직접 생성한 합성 문장 244개로 문자 2~4그램 TF-IDF와 11개 패턴 신호를 결합한 로지스틱 회귀를 학습합니다. 마감·형식·상한·내용·기타 중 한 의도를 반환합니다.</p><p class="gap">예를 들어 제목이 생략된 ‘8/1 14:00 ~ 8/2 08:10’도 일정 후보가 됩니다. 상대 점수는 정답 확률로 쓰지 않습니다.</p></div>
-<div class="rule"><h3>코드와 사람이 맡는 부분</h3><p>명시된 수치와 파일 속성을 대조하고, 제출 단계와 근거의 쪽·행을 보존합니다. 연도가 빠진 날짜는 연도를 채우지 않습니다. 선택·면제 표현과 역전된 기간은 별도로 살핍니다.</p><p class="gap">분류·파싱 오류에 대비해 원문과 보류 문장을 엽니다. AI가 마감을 확정하거나 본문의 적합성을 판정하지 않습니다.</p></div>
-</div><div class="note top"><b>재검토가 필요한 순간</b>　‘1.5MB’를 1월 5일로 읽던 오류는 단위 검사로 수정했습니다. 여러 단계가 잡힌 문서는 한 단계로 덮어쓰지 못하게 막고 출처를 나누도록 안내합니다.</div></main></section>
-<section data-part="기대 효과 및 검증 계획  /  1" data-foot="로컬 실측   /   요구사항 단위 정답과 근거를 먼저 작성   /   출처 [1, 3–4, 6]">
-<main><h2>새 대회에서는 79개 요건 중 45개를 맞혔습니다</h2>
-<p class="lede">7개 대회와 합성 예시로 오류를 수정한 뒤, 겹치지 않는 8개 대회로 처음부터 다시 측정했습니다.</p>
-<table class="score top"><tr><th>자료와 방식</th><th>입력</th><th>일치 / 출력</th><th>정밀도</th><th>재현율</th><th>F1</th></tr>
-<tr><td>개발용 · 수정 전</td><td>40</td><td>81 / 92</td><td>88.0%</td><td>89.0%</td><td>88.5%</td></tr>
-<tr><td>개발용 · 수정 후</td><td>40</td><td>90 / 90</td><td>100%</td><td>98.9%</td><td>99.4%</td></tr>
-<tr><td>새 8개 대회 · 분류기 제외</td><td>21</td><td>38 / 48</td><td>79.2%</td><td>48.1%</td><td>59.8%</td></tr>
-<tr class="focus"><td>새 8개 대회 · 분류기 사용</td><td>21</td><td>45 / 64</td><td>70.3%</td><td>57.0%</td><td>62.9%</td></tr></table>
-<div class="cols gap"><div><h3>추가로 찾은 정답 7개, 오답 9개</h3><p>새 대회에서 분류기만 끄고 같은 파서를 비교했습니다. 분류기를 켜면 정답을 더 찾지만 검토 부담도 커집니다. 신청 일정만 보면 F1이 85.7%에서 75.0%로 떨어졌습니다.</p></div>
-<div><h3>근거를 얼마나 믿을 수 있나</h3><p>출처·제출 단계·종류·값이 일치해야 정답입니다. 인용한 행은 64개 모두 원문에 있지만 올바른 요건을 지지하는 근거는 45개(70.3%)입니다.</p></div></div>
-<p class="small gap">개발용은 공개 발췌 20개와 합성 입력 20개, 정답 91개를 반복 사용했습니다. 사전 정답은 AI가 작성했으며 독립적인 사람 두 명의 검수는 아직 없습니다. 새 공고 입력 평균 11.80ms는 첫 학습을 포함하고 업로드·화면 표시는 제외한 값입니다.</p>
-</main></section>
-<section data-part="기대 효과 및 검증 계획  /  2" data-foot="실제 공고 [4]의 두 문장을 사용한 단계 교정 시연   /   오른쪽은 실행 화면">
-<main><h2>1분 차이를 놓친 이유는 잘못 묶인 단계였습니다</h2>
-<div class="cols top" style="grid-template-columns:1fr 265px;gap:53px">
-<div>
-<p class="lede">새 공고에서 잘못 출력한 19개 중 <b class="red">18개가 단계 오류</b>였습니다. 규칙의 ‘기획서’ 아래 10:00은 공통, 일정의 09:59는 1차로 나뉘었습니다. 두 값은 비교되지 않았습니다.</p>
-<table class="tight gap"><tr><th>마감 비교 20건</th><th>자동 결과</th><th>해석</th></tr>
-<tr><td>충돌 없음</td><td>19 / 19</td><td>오경고 없음</td></tr>
-<tr><td>실제 표기 충돌</td><td class="red">0 / 1</td><td>유일한 충돌을 놓침</td></tr>
-<tr><td>단계·날짜·충돌 동시 일치</td><td>10 / 20</td><td>마감 두 개의 값까지 채점</td></tr></table>
-<div class="note gap"><b>실패를 확인한 뒤 바꾼 동작</b><br>공통으로 묶인 마감에는 확인 안내가 뜹니다. 출처의 단계를 1차로 지정하면 원문은 그대로 두고 두 시각을 나란히 보여 줍니다.</div>
-<p class="small gap">정답을 알고 단일 단계 출처 13개를 교정한 별도 모의 실험에서는 일치가 45개에서 62개로 늘었습니다. 이때 F1은 86.7%입니다. 실제 사용자 효과는 미측정이며, 정답 79개 중 17개는 교정 후에도 일치하지 않았습니다.</p></div>
-<img class="visual" src="../../screenshots/390-assigned.png" alt="공통에서 1차로 재지정 후 두 출처의 1분 차이를 노출한 화면"></div>
-</main></section>
-<section data-part="기대 효과 및 검증 계획  /  3" data-foot="효과 검증 설계   /   사람과 범용 LLM 비교는 아직 진행하지 않음">
-<main><h2>참가자가 실제로 덜 놓치는지를 검증합니다</h2>
-<p class="lede">현재는 항목을 찾는 성능만 확인했습니다. 제출 실수와 검토 시간의 변화는 다음 실험에서 측정합니다.</p>
-<div class="cols top"><div>
-<h3>가상 초안의 누락 경고 · 실측</h3>
-<table class="tight"><tr><th>검사 대상</th><th>누락 탐지</th><th>오경보</th></tr>
-<tr><td>개발용 8개 파일</td><td>41 / 41</td><td>4 / 23</td></tr>
-<tr><td>신규 11개 파일</td><td>5 / 15</td><td>1 / 11</td></tr></table>
-<p class="gap">내용이 없는 항목 중 경고한 비율과 내용이 있는데도 경고한 비율입니다. 새 자료에서는 공고의 목차부터 추출하지 못해 누락 탐지율이 33.3%였습니다.</p>
-<p class="gap">본문 검색은 이 대회 1차 구성 8종에 맞췄습니다. 다른 공고의 자유로운 목차나 이미지 본문은 직접 확인하도록 안내합니다.</p></div>
-<div class="rule"><h3>참가자 12명의 교차 과제 · 계획</h3>
-<p>새 공고 12개와 가상 초안을 준비하고 두 검수자가 독립적으로 정답과 원문 위치를 기록해 이견을 조정합니다.</p>
-<p class="gap"><b>A</b>　원문 검색과 빈 표로 수동 확인<br><b>B</b>　범용 LLM에 같은 자료를 한 번 입력<br><b>C</b>　ContestCheck와 참가자의 단계 교정</p>
-<p class="gap">한 사람이 서로 다른 공고로 세 조건을 모두 수행합니다. 순서를 순환 배정하고 자료 준비부터 완료까지 시간, 오경보 처리 수와 최종 오류를 기록합니다.</p></div></div>
-<div class="note top"><b>다음 단계의 채택 기준</b>　수동 대비 미해결 오류 수의 중앙값이 1건 이상 줄고, 완료 시간 중앙값이 늘지 않으며 잘못된 마감 확정이 증가하지 않아야 합니다. 충족하지 못하면 자동 적용 범위를 줄입니다.</div>
+
+<section data-part="기대 효과 및 검증 계획  /  실측" data-foot="평가 단위는 원문 한 쌍   /   사용자 교정 전 자동 출력   /   공개 대회 15개 발췌 [6] 및 별도 합성 자료">
+<main><h2>표기 차이와 공통 시간 부재를 나눠 검증했습니다</h2>
+<p class="lede">한 쌍마다 ‘공통 시간 없음’, ‘마감 차이’, ‘일치’, ‘다른 대상’ 중 하나를 정답으로 정했습니다.<br>경고는 앞의 두 유형입니다. 자동 묶음에 확인 요청이 붙어도 경고 후보로 집계했습니다.</p>
+<table class="score top"><tr><th>합성 40쌍 · 유형별 10쌍</th><th>네 유형 일치</th><th>경고 정탐</th><th>오경보</th><th>경고 F1</th></tr>
+<tr><td>기존 단계 비교</td><td>22 / 40</td><td>18 / 20</td><td>5 / 20</td><td>83.7%</td></tr>
+<tr class="focus"><td>기간 비교 첫 시험</td><td>38 / 40</td><td>20 / 20</td><td>2 / 20</td><td>95.2%</td></tr>
+<tr><td>수정 후 재검사</td><td>40 / 40</td><td>20 / 20</td><td>0 / 20</td><td>100%</td></tr></table>
+<p class="small gap">기존 방식은 공통 시간 부재를 별도로 판정하지 않았습니다. 첫 시험의 오경보 두 건은 서비스 주소와 코드 저장소, 중간·최종 보고서를 합친 경우입니다. 두 유형을 구분한 뒤 같은 자료를 다시 검사했습니다. 이 표본에서 AI를 꺼도 기간 비교 결과는 같았습니다.</p>
+<div class="cols top"><div class="rule"><h3>공개 자료 재검사　<em>30 / 33쌍</em></h3><p>대회별 연도를 주면 충돌 4건 모두 탐지, 오경보 0/29였습니다. 마감이 같은 세 쌍은 AI도 함께 묶지 못했습니다. 이미 본 자료이므로 회귀 시험입니다.</p></div>
+<div class="rule"><h3>연도 하나로 달라지는 결과</h3><p>모두 2026년으로 가정하면 기간 비교기는 26/33쌍을 맞히고 잘못된 경고 3건을 냅니다. 그래서 명시된 마감 연도와 가정이 다를 때는 시각 추천을 보류합니다.</p></div></div></main></section>
+<section data-part="기대 효과 및 검증 계획  /  사용자 실험" data-foot="계획 단계   /   수동 검토·범용 LLM과 사용자 성과를 비교한 실험은 아직 진행하지 않았습니다">
+<main><h2>원문 두 곳을 짚고 맞는 행동을 골랐는가?</h2>
+<p class="lede">목표는 늦은 제출 계획과 불필요한 문의를 함께 줄이는 것입니다. 단순히 경고를 많이 내거나<br>모든 문제를 운영진에게 넘겨도 좋은 결과를 얻지 못하도록 과제를 만듭니다.</p>
+<div class="cols top"><div class="rule"><h3>주지표　근거를 갖춘 판단 성공률</h3>
+<p>배정한 전체 과제 중 참가자가 <b>대상, 두 원문, 후속 행동</b>을 모두 맞힌 비율입니다. 미완료를 실패로 세고 가능한 행동이 여러 개면 사전에 허용 범위를 정합니다.</p>
+<p class="gap"><b>실험 계획</b>　새 공고 12개에서 시각 변경, 문의, 별개 단계, 정보 부족을 균형 있게 뽑습니다. 두 검수자가 독립 표기한 뒤 이견을 조정합니다.</p>
+<p class="gap">참가자 12명이 서로 다른 세 과제를 하나씩 풀고 조건과 순서를 교차 배정합니다. 총 36회로 진행하는 탐색적 시험입니다.</p></div>
+<div class="rule"><h3>같은 정보로 비교할 세 조건</h3>
+<p><b>A</b>　원문 검색과 빈 표로 직접 대조<br><b>B</b>　같은 자료를 범용 LLM에 한 번 입력<br><b>C</b>　제출 리허설과 사용자의 원문 교정</p>
+<p class="gap">준비부터 완료까지 재고 오판·문의·교정 횟수와 비용을 기록합니다. 별도로 AI 용도 분류를 켜고 끌 때 첫 세 후보에 정답이 든 비율을 비교합니다.</p>
+<p class="gap">앞선 신규 8개 대회에서 일반 요건 추출은 F1 62.9%, 가상 파일의 누락 경고는 5/15였습니다. 날짜 이외의 조건은 원문 전체를 함께 검토해야 합니다.</p></div></div>
+<div class="note top"><b>후속 시험 진행 기준</b>　C의 성공 과제가 A보다 2건 이상 많고, 잘못된 ‘조건 안’ 판단과 완료 시간 중앙값은 늘지 않아야 합니다. B도 별도 보고합니다. 소규모 결과는 다음 시험 진행 여부만 정하는 데 씁니다.</div>
 </main></section>
 <section data-part="구현 계획" data-foot="개인 개발 기준   /   기간은 KST   /   다음 단계 진출 시 해당 일정에 맞춰 진행">
-<main><h2>개인 참가자가 유지할 수 있는 범위로 제한합니다</h2>
+<main><h2>개인 개발로 구현하고, 단계별로 검증합니다</h2>
 <div class="flow"><div>브라우저<small>HTML · CSS · JS</small></div><span>→</span><div>FastAPI<small>입력 검사 · pypdf</small></div><span>→</span><div>로컬 분석<small>scikit-learn · 규칙</small></div><span>→</span><div>검토 화면<small>비교 · 메모 · 저장</small></div></div>
 <div class="cols">
 <div class="rule"><h3>현재 작동하는 범위</h3>
-<p>공고 최대 8개와 제출 파일 1개를 읽습니다. 실제 PDF·TXT·MD 분석, 출처 교정, 재검사와 변경 이력을 구현했습니다. 데모는 공개 발췌와 가상 PDF를 같은 엔진으로 처리합니다.</p>
-<p class="gap">분석 API 이용료는 0원입니다. 기존 CPU 장비를 쓰며 전기·서버·노동 비용은 별도입니다. 3차는 무료 호스팅 한도와 가동 시간을 먼저 검증합니다.</p>
+<p>공고 최대 8개와 제출 파일 1개를 읽습니다. 실제 PDF·TXT·MD 분석, 기준 연도·원문 연결 교정, 시각 비교와 변경 이력을 구현했습니다. 공개 공고와 가상 연습, 가상 PDF 모두 같은 엔진을 사용합니다.</p>
+<p class="gap">분석 API 이용료는 0원입니다. 기존 CPU 장비를 쓰며 전기·서버·노동 비용은 별도입니다. 3차는 무료 호스팅 한도와 가동 시간을 검증합니다. 현재 개인용 실행 환경은 심사용 URL로 쓸 수 없습니다.</p>
 </div>
 <div class="rule"><h3>남은 개발 일정</h3>
 <table class="tight" style="font-size:19px"><tr><td style="width:29%">~ 1월 4일</td><td>공고 재확인, 참가자 본인 검토 및 1차 PDF 제출 준비</td></tr>
@@ -108,6 +105,7 @@
 <tr><td>~ 1월 29일</td><td>발표 기한 재확인, 시연 링크 유지와 장애 대응 연습</td></tr></table></div></div>
 <div class="note top"><b>입력 자료 보호</b>　업로드는 실행 서버에서 처리합니다. 별도 DB에 저장하지 않으며 큰 파일은 요청 중 임시 디스크를 사용할 수 있습니다. 민감 자료를 넣지 않도록 안내합니다. 공개 배포 전에는 파일 처리 시간을 제한하고 메모리를 격리합니다. 현재 OCR·자동 수집·실제 접수 연동은 지원하지 않습니다.</div>
 </main></section>
+
 <section data-part="자료 출처와 제작 기록" data-foot="공개 자료 조회   /   2026.12.26   /   밑줄이 있는 이름을 누르면 원문으로 이동합니다">
 <main><h2>검토 근거와 제작 범위</h2>
 <div class="cols top cite"><div class="rule"><h3>공식 안내와 비교 사례</h3>
@@ -117,12 +115,12 @@
 <p>[5] <a href="https://deeprfp.com/">DeepRFP</a>　<a href="https://www.govdash.com/">GovDash</a>　<a href="https://help.devpost.com/article/122-how-to-enter-a-submission">Devpost 제출 안내</a><br>공개 제품 소개와 도움말 기준입니다. 이번 대회 갤러리는 로그인이 필요해 개별 작품을 평가하지 않았습니다.</p>
 </div>
 <div class="rule"><h3>실험과 제작 과정</h3>
-<p>[6] 데이커 공개 공고 15개에서 문장과 단계 제목을 발췌했습니다. 공개 자료 외 입력은 직접 만든 합성 문장과 초안입니다. 타 참가자의 제출물은 사용하지 않았습니다.</p>
+<p>[6] 데이커 공개 공고 15개에서 문장과 단계 제목을 발췌했습니다. 그 외 입력은 합성 문장과 가상 초안입니다. 타 참가자의 제출물은 사용하지 않았습니다.</p>
 <p class="links">개발용　<a href="https://daker.ai/public/hackathons/dacon-human-in-the-loop-2026">HITL</a> · <a href="https://daker.ai/public/hackathons/agent-24-hackathon">AGENT:24</a> · <a href="https://daker.ai/public/hackathons/kic-ai-agent-competition">KIC</a> · <a href="https://daker.ai/public/hackathons/ai-platform-build-challenge-prelims">AI 플랫폼</a> · <a href="https://daker.ai/public/hackathons/vibe-coding-improvement-ai-idea-competition">바이브 코딩</a> · <a href="https://daker.ai/public/hackathons/hackathon-investment-data-skills-dashboard">투자 대시보드</a> · <a href="https://daker.ai/public/hackathons/monthly-hackathon-emergency-handover-docs">긴급 인수인계</a><br>신규　<a href="https://daker.ai/public/hackathons/jeju-ai-bigdata-agent-challenge">제주</a> · <a href="https://daker.ai/public/hackathons/2026-materials-ai-hackathon">소재</a> · <a href="https://daker.ai/public/hackathons/2026-finance-ai-challenge">금융</a> · <a href="https://daker.ai/public/hackathons/csafcas">예방</a> · <a href="https://daker.ai/public/hackathons/media-stats-analysis-competition">언론 통계</a> · <a href="https://daker.ai/public/hackathons/world-cup-manager-tactics-web-challenge">축구</a> · <a href="https://daker.ai/public/hackathons/2026-smart-factory-ai-platform-mvp-hackathon">공장</a> · <a href="https://daker.ai/public/hackathons/2026-ai-maker-ideathon-local-solutions">메이커</a></p>
-<p>OpenAI Codex로 기획 비교, 구현, 가상 자료·정답 작성, 오류 분석과 문서 제작을 진행했습니다. 내부 역할별 모의 검토에서 발견한 날짜·면제 문구 오류를 고치고 같은 반례로 다시 검사했습니다.</p>
+<p>OpenAI Codex로 기획·구현·합성 자료와 정답 작성·검토를 진행했습니다. 별도 합성 검색에서 <a href="https://huggingface.co/Xenova/multilingual-e5-small">E5 변환본</a>의 첫 후보 적중이 0/20이라 제품에서 제외했습니다. <a href="https://huggingface.co/intfloat/multilingual-e5-small">원 모델</a>은 MIT입니다.</p>
 <p><a href="https://scikit-learn.org/">scikit-learn</a> · BSD-3-Clause　<a href="https://pypdf.readthedocs.io/">pypdf</a> · BSD-3-Clause<br><a href="https://fastapi.tiangolo.com/">FastAPI</a> · MIT　<a href="https://github.com/orioncactus/pretendard">Pretendard</a> · OFL 1.1</p>
 </div></div>
-<div class="note gap"><b>확장 순서</b>　단계 교정에 이어 참가자가 빠진 필수 목차를 직접 추가하도록 확장합니다. 이후 운영진이 공지를 바꾸기 전에 기존 일정과 충돌하는 문장을 확인하는 편집 도구로 시험합니다.</div>
+<div class="note gap"><b>확장 순서</b>　먼저 새 공고에서 잘못된 연결과 참가자 수정 부담을 측정합니다. 이후 운영진이 공지를 게시하기 전에 기존 규칙과 충돌하는 기간을 검토하도록 확장합니다.</div>
 </main></section>
 <script>
 const pages=document.querySelectorAll('section');

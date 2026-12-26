@@ -187,9 +187,10 @@ def inspect(sources, draft=None, target='1차 기획서'):
                     _,body,following=lines[pos+1]
                     if following.lstrip('0123456789') in headings or len(following)<3 or re.search(r'미정|미작성|작성\s*예정',body):continue
                     line+=' · '+body
-                match.append((len(line),i,line))
+                # A complete section name outweighs an incidental short alias elsewhere.
+                match.append((compact(v) not in key,len(line),i,line))
             if match:
-                _,page,text=min(match)
+                _,_,page,text=min(match)
                 hit={'page':page,'quote':text[:260]}
                 finding=f'{page}쪽에서 표현 발견'
                 fix='제목이 같은 것만으로 내용이 충분한지 알 수 없습니다. 본문과 원문을 대조하세요.'

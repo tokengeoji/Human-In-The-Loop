@@ -1,0 +1,599 @@
+{
+  "metrics": {
+    "mean_ms": 18.7,
+    "known": {
+      "n": 42,
+      "extracted": 42,
+      "grouped": 24,
+      "wrong_group": 1,
+      "new_hint": 13,
+      "wrong_hint": 1,
+      "oracle_shift": 37
+    },
+    "other": {
+      "n": 12,
+      "extracted": 12,
+      "grouped": 0,
+      "wrong_group": 3,
+      "new_hint": 0,
+      "wrong_hint": 2,
+      "oracle_shift": 0
+    }
+  },
+  "rows": [
+    {
+      "expected": "영상",
+      "style": "서술",
+      "extracted": true,
+      "automatic": [],
+      "hints": [
+        "영상"
+      ],
+      "oracle_status": "shift",
+      "ms": 22.443
+    },
+    {
+      "expected": "프로토타입",
+      "style": "변형",
+      "extracted": true,
+      "automatic": [],
+      "hints": [
+        "프로토타입"
+      ],
+      "oracle_status": "shift",
+      "ms": 19.647
+    },
+    {
+      "expected": "발표자료",
+      "style": "서술",
+      "extracted": true,
+      "automatic": [],
+      "hints": [],
+      "oracle_status": null,
+      "ms": 16.443
+    },
+    {
+      "expected": "설계서",
+      "style": "변형",
+      "extracted": true,
+      "automatic": [
+        "설계서"
+      ],
+      "hints": [],
+      "oracle_status": "shift",
+      "ms": 15.624
+    },
+    {
+      "expected": "기타",
+      "style": "표준",
+      "extracted": true,
+      "automatic": [
+        "기획서"
+      ],
+      "hints": [],
+      "oracle_status": null,
+      "ms": 17.026
+    },
+    {
+      "expected": "참가신청",
+      "style": "서술",
+      "extracted": true,
+      "automatic": [],
+      "hints": [],
+      "oracle_status": null,
+      "ms": 18.455
+    },
+    {
+      "expected": "기획서",
+      "style": "표준",
+      "extracted": true,
+      "automatic": [
+        "기획서"
+      ],
+      "hints": [],
+      "oracle_status": "shift",
+      "ms": 16.136
+    },
+    {
+      "expected": "영상",
+      "style": "표준",
+      "extracted": true,
+      "automatic": [
+        "영상"
+      ],
+      "hints": [],
+      "oracle_status": "shift",
+      "ms": 16.466
+    },
+    {
+      "expected": "기타",
+      "style": "변형",
+      "extracted": true,
+      "automatic": [],
+      "hints": [
+        "코드"
+      ],
+      "oracle_status": null,
+      "ms": 14.315
+    },
+    {
+      "expected": "참가신청",
+      "style": "서술",
+      "extracted": true,
+      "automatic": [],
+      "hints": [
+        "참가신청"
+      ],
+      "oracle_status": "shift",
+      "ms": 17.961
+    },
+    {
+      "expected": "기타",
+      "style": "서술",
+      "extracted": true,
+      "automatic": [],
+      "hints": [],
+      "oracle_status": null,
+      "ms": 19.338
+    },
+    {
+      "expected": "발표자료",
+      "style": "변형",
+      "extracted": true,
+      "automatic": [],
+      "hints": [
+        "발표자료"
+      ],
+      "oracle_status": "shift",
+      "ms": 17.854
+    },
+    {
+      "expected": "참가신청",
+      "style": "변형",
+      "extracted": true,
+      "automatic": [
+        "참가신청"
+      ],
+      "hints": [],
+      "oracle_status": "shift",
+      "ms": 19.439
+    },
+    {
+      "expected": "기획서",
+      "style": "변형",
+      "extracted": true,
+      "automatic": [
+        "기획서"
+      ],
+      "hints": [],
+      "oracle_status": "shift",
+      "ms": 17.081
+    },
+    {
+      "expected": "기타",
+      "style": "변형",
+      "extracted": true,
+      "automatic": [],
+      "hints": [],
+      "oracle_status": null,
+      "ms": 20.636
+    },
+    {
+      "expected": "설계서",
+      "style": "표준",
+      "extracted": true,
+      "automatic": [
+        "설계서"
+      ],
+      "hints": [],
+      "oracle_status": "shift",
+      "ms": 19.865
+    },
+    {
+      "expected": "기타",
+      "style": "표준",
+      "extracted": true,
+      "automatic": [
+        "기획서"
+      ],
+      "hints": [],
+      "oracle_status": null,
+      "ms": 16.561
+    },
+    {
+      "expected": "설계서",
+      "style": "표준",
+      "extracted": true,
+      "automatic": [
+        "설계서"
+      ],
+      "hints": [],
+      "oracle_status": "shift",
+      "ms": 16.519
+    },
+    {
+      "expected": "기타",
+      "style": "표준",
+      "extracted": true,
+      "automatic": [],
+      "hints": [],
+      "oracle_status": null,
+      "ms": 14.667
+    },
+    {
+      "expected": "코드",
+      "style": "서술",
+      "extracted": true,
+      "automatic": [],
+      "hints": [
+        "코드"
+      ],
+      "oracle_status": "shift",
+      "ms": 15.439
+    },
+    {
+      "expected": "참가신청",
+      "style": "표준",
+      "extracted": true,
+      "automatic": [
+        "참가신청"
+      ],
+      "hints": [],
+      "oracle_status": "shift",
+      "ms": 19.086
+    },
+    {
+      "expected": "영상",
+      "style": "표준",
+      "extracted": true,
+      "automatic": [
+        "영상"
+      ],
+      "hints": [],
+      "oracle_status": "shift",
+      "ms": 20.049
+    },
+    {
+      "expected": "설계서",
+      "style": "서술",
+      "extracted": true,
+      "automatic": [],
+      "hints": [
+        "설계서"
+      ],
+      "oracle_status": "shift",
+      "ms": 25.676
+    },
+    {
+      "expected": "발표자료",
+      "style": "서술",
+      "extracted": true,
+      "automatic": [],
+      "hints": [],
+      "oracle_status": null,
+      "ms": 21.538
+    },
+    {
+      "expected": "기획서",
+      "style": "표준",
+      "extracted": true,
+      "automatic": [
+        "기획서"
+      ],
+      "hints": [],
+      "oracle_status": "shift",
+      "ms": 16.498
+    },
+    {
+      "expected": "프로토타입",
+      "style": "변형",
+      "extracted": true,
+      "automatic": [
+        "프로토타입"
+      ],
+      "hints": [],
+      "oracle_status": "shift",
+      "ms": 16.371
+    },
+    {
+      "expected": "기획서",
+      "style": "변형",
+      "extracted": true,
+      "automatic": [
+        "기획서"
+      ],
+      "hints": [],
+      "oracle_status": "shift",
+      "ms": 18.891
+    },
+    {
+      "expected": "코드",
+      "style": "표준",
+      "extracted": true,
+      "automatic": [],
+      "hints": [
+        "코드"
+      ],
+      "oracle_status": "shift",
+      "ms": 20.708
+    },
+    {
+      "expected": "프로토타입",
+      "style": "표준",
+      "extracted": true,
+      "automatic": [
+        "프로토타입"
+      ],
+      "hints": [],
+      "oracle_status": "shift",
+      "ms": 21.65
+    },
+    {
+      "expected": "참가신청",
+      "style": "변형",
+      "extracted": true,
+      "automatic": [
+        "참가신청"
+      ],
+      "hints": [],
+      "oracle_status": "shift",
+      "ms": 24.773
+    },
+    {
+      "expected": "코드",
+      "style": "서술",
+      "extracted": true,
+      "automatic": [],
+      "hints": [],
+      "oracle_status": null,
+      "ms": 21.793
+    },
+    {
+      "expected": "코드",
+      "style": "변형",
+      "extracted": true,
+      "automatic": [
+        "프로토타입"
+      ],
+      "hints": [
+        "코드"
+      ],
+      "oracle_status": "shift",
+      "ms": 16.321
+    },
+    {
+      "expected": "기타",
+      "style": "서술",
+      "extracted": true,
+      "automatic": [],
+      "hints": [
+        "코드"
+      ],
+      "oracle_status": null,
+      "ms": 18.411
+    },
+    {
+      "expected": "설계서",
+      "style": "변형",
+      "extracted": true,
+      "automatic": [
+        "설계서"
+      ],
+      "hints": [],
+      "oracle_status": "shift",
+      "ms": 16.376
+    },
+    {
+      "expected": "기획서",
+      "style": "서술",
+      "extracted": true,
+      "automatic": [
+        "기획서"
+      ],
+      "hints": [],
+      "oracle_status": "shift",
+      "ms": 17.226
+    },
+    {
+      "expected": "영상",
+      "style": "변형",
+      "extracted": true,
+      "automatic": [],
+      "hints": [
+        "영상"
+      ],
+      "oracle_status": "shift",
+      "ms": 14.783
+    },
+    {
+      "expected": "코드",
+      "style": "변형",
+      "extracted": true,
+      "automatic": [
+        "코드"
+      ],
+      "hints": [],
+      "oracle_status": "shift",
+      "ms": 35.665
+    },
+    {
+      "expected": "기획서",
+      "style": "서술",
+      "extracted": true,
+      "automatic": [],
+      "hints": [
+        "기획서"
+      ],
+      "oracle_status": "shift",
+      "ms": 23.257
+    },
+    {
+      "expected": "프로토타입",
+      "style": "표준",
+      "extracted": true,
+      "automatic": [
+        "프로토타입"
+      ],
+      "hints": [],
+      "oracle_status": "shift",
+      "ms": 28.818
+    },
+    {
+      "expected": "기타",
+      "style": "변형",
+      "extracted": true,
+      "automatic": [
+        "참가신청"
+      ],
+      "hints": [],
+      "oracle_status": null,
+      "ms": 29.84
+    },
+    {
+      "expected": "영상",
+      "style": "변형",
+      "extracted": true,
+      "automatic": [],
+      "hints": [
+        "영상"
+      ],
+      "oracle_status": "shift",
+      "ms": 20.112
+    },
+    {
+      "expected": "프로토타입",
+      "style": "서술",
+      "extracted": true,
+      "automatic": [
+        "프로토타입"
+      ],
+      "hints": [],
+      "oracle_status": "shift",
+      "ms": 18.954
+    },
+    {
+      "expected": "발표자료",
+      "style": "표준",
+      "extracted": true,
+      "automatic": [
+        "발표자료"
+      ],
+      "hints": [],
+      "oracle_status": "shift",
+      "ms": 15.124
+    },
+    {
+      "expected": "설계서",
+      "style": "서술",
+      "extracted": true,
+      "automatic": [],
+      "hints": [
+        "설계서"
+      ],
+      "oracle_status": "shift",
+      "ms": 15.044
+    },
+    {
+      "expected": "기타",
+      "style": "변형",
+      "extracted": true,
+      "automatic": [],
+      "hints": [],
+      "oracle_status": null,
+      "ms": 15.839
+    },
+    {
+      "expected": "프로토타입",
+      "style": "서술",
+      "extracted": true,
+      "automatic": [],
+      "hints": [
+        "프로토타입"
+      ],
+      "oracle_status": "shift",
+      "ms": 17.889
+    },
+    {
+      "expected": "기타",
+      "style": "표준",
+      "extracted": true,
+      "automatic": [],
+      "hints": [],
+      "oracle_status": null,
+      "ms": 17.285
+    },
+    {
+      "expected": "코드",
+      "style": "표준",
+      "extracted": true,
+      "automatic": [
+        "코드"
+      ],
+      "hints": [],
+      "oracle_status": "shift",
+      "ms": 15.044
+    },
+    {
+      "expected": "참가신청",
+      "style": "표준",
+      "extracted": true,
+      "automatic": [
+        "참가신청"
+      ],
+      "hints": [],
+      "oracle_status": "shift",
+      "ms": 13.661
+    },
+    {
+      "expected": "기타",
+      "style": "서술",
+      "extracted": true,
+      "automatic": [],
+      "hints": [],
+      "oracle_status": null,
+      "ms": 15.289
+    },
+    {
+      "expected": "발표자료",
+      "style": "표준",
+      "extracted": true,
+      "automatic": [
+        "발표자료"
+      ],
+      "hints": [],
+      "oracle_status": "shift",
+      "ms": 17.065
+    },
+    {
+      "expected": "영상",
+      "style": "서술",
+      "extracted": true,
+      "automatic": [],
+      "hints": [
+        "프로토타입"
+      ],
+      "oracle_status": null,
+      "ms": 14.502
+    },
+    {
+      "expected": "발표자료",
+      "style": "변형",
+      "extracted": true,
+      "automatic": [
+        "발표자료"
+      ],
+      "hints": [],
+      "oracle_status": "shift",
+      "ms": 16.196
+    },
+    {
+      "expected": "기타",
+      "style": "서술",
+      "extracted": true,
+      "automatic": [],
+      "hints": [],
+      "oracle_status": null,
+      "ms": 17.932
+    }
+  ]
+}

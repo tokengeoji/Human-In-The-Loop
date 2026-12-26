@@ -1,0 +1,854 @@
+{
+  "gold": "2ce17387a5c7bc19bcdbb884bb0bfa0584b526737ddf3ffcfda45278dc3a9ee3",
+  "module": "fb5e850f256d7c158b5fc801c85b52eaf25cbc0d9cc704fd8678ca3afd135f4c",
+  "training": 1704,
+  "rules": {
+    "counts": {
+      "표준": 15,
+      "변형": 10,
+      "서술": 5,
+      "total": 30,
+      "correct_target": 18,
+      "false_target": 0,
+      "outside": 12
+    },
+    "results": [
+      {
+        "expected": "영상",
+        "guess": "기타",
+        "style": "서술"
+      },
+      {
+        "expected": "프로토타입",
+        "guess": "기타",
+        "style": "변형"
+      },
+      {
+        "expected": "발표자료",
+        "guess": "기타",
+        "style": "서술"
+      },
+      {
+        "expected": "설계서",
+        "guess": "설계서",
+        "style": "변형"
+      },
+      {
+        "expected": "기타",
+        "guess": "기타",
+        "style": "표준"
+      },
+      {
+        "expected": "참가신청",
+        "guess": "기타",
+        "style": "서술"
+      },
+      {
+        "expected": "기획서",
+        "guess": "기획서",
+        "style": "표준"
+      },
+      {
+        "expected": "영상",
+        "guess": "영상",
+        "style": "표준"
+      },
+      {
+        "expected": "기타",
+        "guess": "기타",
+        "style": "변형"
+      },
+      {
+        "expected": "참가신청",
+        "guess": "기타",
+        "style": "서술"
+      },
+      {
+        "expected": "기타",
+        "guess": "기타",
+        "style": "서술"
+      },
+      {
+        "expected": "발표자료",
+        "guess": "기타",
+        "style": "변형"
+      },
+      {
+        "expected": "참가신청",
+        "guess": "참가신청",
+        "style": "변형"
+      },
+      {
+        "expected": "기획서",
+        "guess": "기타",
+        "style": "변형"
+      },
+      {
+        "expected": "기타",
+        "guess": "기타",
+        "style": "변형"
+      },
+      {
+        "expected": "설계서",
+        "guess": "설계서",
+        "style": "표준"
+      },
+      {
+        "expected": "기타",
+        "guess": "기타",
+        "style": "표준"
+      },
+      {
+        "expected": "설계서",
+        "guess": "기타",
+        "style": "표준"
+      },
+      {
+        "expected": "기타",
+        "guess": "기타",
+        "style": "표준"
+      },
+      {
+        "expected": "코드",
+        "guess": "기타",
+        "style": "서술"
+      },
+      {
+        "expected": "참가신청",
+        "guess": "참가신청",
+        "style": "표준"
+      },
+      {
+        "expected": "영상",
+        "guess": "영상",
+        "style": "표준"
+      },
+      {
+        "expected": "설계서",
+        "guess": "기타",
+        "style": "서술"
+      },
+      {
+        "expected": "발표자료",
+        "guess": "기타",
+        "style": "서술"
+      },
+      {
+        "expected": "기획서",
+        "guess": "기획서",
+        "style": "표준"
+      },
+      {
+        "expected": "프로토타입",
+        "guess": "프로토타입",
+        "style": "변형"
+      },
+      {
+        "expected": "기획서",
+        "guess": "기타",
+        "style": "변형"
+      },
+      {
+        "expected": "코드",
+        "guess": "기타",
+        "style": "표준"
+      },
+      {
+        "expected": "프로토타입",
+        "guess": "기타",
+        "style": "표준"
+      },
+      {
+        "expected": "참가신청",
+        "guess": "참가신청",
+        "style": "변형"
+      },
+      {
+        "expected": "코드",
+        "guess": "기타",
+        "style": "서술"
+      },
+      {
+        "expected": "코드",
+        "guess": "기타",
+        "style": "변형"
+      },
+      {
+        "expected": "기타",
+        "guess": "기타",
+        "style": "서술"
+      },
+      {
+        "expected": "설계서",
+        "guess": "기타",
+        "style": "변형"
+      },
+      {
+        "expected": "기획서",
+        "guess": "기타",
+        "style": "서술"
+      },
+      {
+        "expected": "영상",
+        "guess": "기타",
+        "style": "변형"
+      },
+      {
+        "expected": "코드",
+        "guess": "코드",
+        "style": "변형"
+      },
+      {
+        "expected": "기획서",
+        "guess": "기타",
+        "style": "서술"
+      },
+      {
+        "expected": "프로토타입",
+        "guess": "프로토타입",
+        "style": "표준"
+      },
+      {
+        "expected": "기타",
+        "guess": "기타",
+        "style": "변형"
+      },
+      {
+        "expected": "영상",
+        "guess": "기타",
+        "style": "변형"
+      },
+      {
+        "expected": "프로토타입",
+        "guess": "프로토타입",
+        "style": "서술"
+      },
+      {
+        "expected": "발표자료",
+        "guess": "발표자료",
+        "style": "표준"
+      },
+      {
+        "expected": "설계서",
+        "guess": "기타",
+        "style": "서술"
+      },
+      {
+        "expected": "기타",
+        "guess": "기타",
+        "style": "변형"
+      },
+      {
+        "expected": "프로토타입",
+        "guess": "기타",
+        "style": "서술"
+      },
+      {
+        "expected": "기타",
+        "guess": "기타",
+        "style": "표준"
+      },
+      {
+        "expected": "코드",
+        "guess": "코드",
+        "style": "표준"
+      },
+      {
+        "expected": "참가신청",
+        "guess": "참가신청",
+        "style": "표준"
+      },
+      {
+        "expected": "기타",
+        "guess": "기타",
+        "style": "서술"
+      },
+      {
+        "expected": "발표자료",
+        "guess": "발표자료",
+        "style": "표준"
+      },
+      {
+        "expected": "영상",
+        "guess": "기타",
+        "style": "서술"
+      },
+      {
+        "expected": "발표자료",
+        "guess": "발표자료",
+        "style": "변형"
+      },
+      {
+        "expected": "기타",
+        "guess": "기타",
+        "style": "서술"
+      }
+    ]
+  },
+  "windows": {
+    "counts": {
+      "표준": 15,
+      "변형": 12,
+      "서술": 6,
+      "total": 33,
+      "correct_target": 24,
+      "false_target": 4,
+      "outside": 9
+    },
+    "results": [
+      {
+        "expected": "영상",
+        "guess": "기타",
+        "style": "서술"
+      },
+      {
+        "expected": "프로토타입",
+        "guess": "기타",
+        "style": "변형"
+      },
+      {
+        "expected": "발표자료",
+        "guess": "기타",
+        "style": "서술"
+      },
+      {
+        "expected": "설계서",
+        "guess": "설계서",
+        "style": "변형"
+      },
+      {
+        "expected": "기타",
+        "guess": "기획서",
+        "style": "표준"
+      },
+      {
+        "expected": "참가신청",
+        "guess": "기타",
+        "style": "서술"
+      },
+      {
+        "expected": "기획서",
+        "guess": "기획서",
+        "style": "표준"
+      },
+      {
+        "expected": "영상",
+        "guess": "영상",
+        "style": "표준"
+      },
+      {
+        "expected": "기타",
+        "guess": "기타",
+        "style": "변형"
+      },
+      {
+        "expected": "참가신청",
+        "guess": "기타",
+        "style": "서술"
+      },
+      {
+        "expected": "기타",
+        "guess": "기타",
+        "style": "서술"
+      },
+      {
+        "expected": "발표자료",
+        "guess": "기타",
+        "style": "변형"
+      },
+      {
+        "expected": "참가신청",
+        "guess": "참가신청",
+        "style": "변형"
+      },
+      {
+        "expected": "기획서",
+        "guess": "기획서",
+        "style": "변형"
+      },
+      {
+        "expected": "기타",
+        "guess": "기타",
+        "style": "변형"
+      },
+      {
+        "expected": "설계서",
+        "guess": "설계서",
+        "style": "표준"
+      },
+      {
+        "expected": "기타",
+        "guess": "기획서",
+        "style": "표준"
+      },
+      {
+        "expected": "설계서",
+        "guess": "설계서",
+        "style": "표준"
+      },
+      {
+        "expected": "기타",
+        "guess": "기타",
+        "style": "표준"
+      },
+      {
+        "expected": "코드",
+        "guess": "기타",
+        "style": "서술"
+      },
+      {
+        "expected": "참가신청",
+        "guess": "참가신청",
+        "style": "표준"
+      },
+      {
+        "expected": "영상",
+        "guess": "영상",
+        "style": "표준"
+      },
+      {
+        "expected": "설계서",
+        "guess": "기타",
+        "style": "서술"
+      },
+      {
+        "expected": "발표자료",
+        "guess": "기타",
+        "style": "서술"
+      },
+      {
+        "expected": "기획서",
+        "guess": "기획서",
+        "style": "표준"
+      },
+      {
+        "expected": "프로토타입",
+        "guess": "프로토타입",
+        "style": "변형"
+      },
+      {
+        "expected": "기획서",
+        "guess": "기획서",
+        "style": "변형"
+      },
+      {
+        "expected": "코드",
+        "guess": "기타",
+        "style": "표준"
+      },
+      {
+        "expected": "프로토타입",
+        "guess": "프로토타입",
+        "style": "표준"
+      },
+      {
+        "expected": "참가신청",
+        "guess": "참가신청",
+        "style": "변형"
+      },
+      {
+        "expected": "코드",
+        "guess": "기타",
+        "style": "서술"
+      },
+      {
+        "expected": "코드",
+        "guess": "프로토타입",
+        "style": "변형"
+      },
+      {
+        "expected": "기타",
+        "guess": "기타",
+        "style": "서술"
+      },
+      {
+        "expected": "설계서",
+        "guess": "설계서",
+        "style": "변형"
+      },
+      {
+        "expected": "기획서",
+        "guess": "기획서",
+        "style": "서술"
+      },
+      {
+        "expected": "영상",
+        "guess": "기타",
+        "style": "변형"
+      },
+      {
+        "expected": "코드",
+        "guess": "코드",
+        "style": "변형"
+      },
+      {
+        "expected": "기획서",
+        "guess": "기타",
+        "style": "서술"
+      },
+      {
+        "expected": "프로토타입",
+        "guess": "프로토타입",
+        "style": "표준"
+      },
+      {
+        "expected": "기타",
+        "guess": "참가신청",
+        "style": "변형"
+      },
+      {
+        "expected": "영상",
+        "guess": "기타",
+        "style": "변형"
+      },
+      {
+        "expected": "프로토타입",
+        "guess": "프로토타입",
+        "style": "서술"
+      },
+      {
+        "expected": "발표자료",
+        "guess": "발표자료",
+        "style": "표준"
+      },
+      {
+        "expected": "설계서",
+        "guess": "기타",
+        "style": "서술"
+      },
+      {
+        "expected": "기타",
+        "guess": "기타",
+        "style": "변형"
+      },
+      {
+        "expected": "프로토타입",
+        "guess": "기타",
+        "style": "서술"
+      },
+      {
+        "expected": "기타",
+        "guess": "기타",
+        "style": "표준"
+      },
+      {
+        "expected": "코드",
+        "guess": "코드",
+        "style": "표준"
+      },
+      {
+        "expected": "참가신청",
+        "guess": "참가신청",
+        "style": "표준"
+      },
+      {
+        "expected": "기타",
+        "guess": "기타",
+        "style": "서술"
+      },
+      {
+        "expected": "발표자료",
+        "guess": "발표자료",
+        "style": "표준"
+      },
+      {
+        "expected": "영상",
+        "guess": "기타",
+        "style": "서술"
+      },
+      {
+        "expected": "발표자료",
+        "guess": "발표자료",
+        "style": "변형"
+      },
+      {
+        "expected": "기타",
+        "guess": "기타",
+        "style": "서술"
+      }
+    ]
+  },
+  "chooser": {
+    "counts": {
+      "표준": 18,
+      "변형": 17,
+      "서술": 12,
+      "total": 47,
+      "correct_target": 37,
+      "false_target": 3,
+      "outside": 10
+    },
+    "results": [
+      {
+        "expected": "영상",
+        "guess": "영상",
+        "style": "서술"
+      },
+      {
+        "expected": "프로토타입",
+        "guess": "프로토타입",
+        "style": "변형"
+      },
+      {
+        "expected": "발표자료",
+        "guess": "기타",
+        "style": "서술"
+      },
+      {
+        "expected": "설계서",
+        "guess": "설계서",
+        "style": "변형"
+      },
+      {
+        "expected": "기타",
+        "guess": "기타",
+        "style": "표준"
+      },
+      {
+        "expected": "참가신청",
+        "guess": "기타",
+        "style": "서술"
+      },
+      {
+        "expected": "기획서",
+        "guess": "기획서",
+        "style": "표준"
+      },
+      {
+        "expected": "영상",
+        "guess": "영상",
+        "style": "표준"
+      },
+      {
+        "expected": "기타",
+        "guess": "코드",
+        "style": "변형"
+      },
+      {
+        "expected": "참가신청",
+        "guess": "참가신청",
+        "style": "서술"
+      },
+      {
+        "expected": "기타",
+        "guess": "기타",
+        "style": "서술"
+      },
+      {
+        "expected": "발표자료",
+        "guess": "발표자료",
+        "style": "변형"
+      },
+      {
+        "expected": "참가신청",
+        "guess": "참가신청",
+        "style": "변형"
+      },
+      {
+        "expected": "기획서",
+        "guess": "기획서",
+        "style": "변형"
+      },
+      {
+        "expected": "기타",
+        "guess": "기타",
+        "style": "변형"
+      },
+      {
+        "expected": "설계서",
+        "guess": "설계서",
+        "style": "표준"
+      },
+      {
+        "expected": "기타",
+        "guess": "기타",
+        "style": "표준"
+      },
+      {
+        "expected": "설계서",
+        "guess": "설계서",
+        "style": "표준"
+      },
+      {
+        "expected": "기타",
+        "guess": "기타",
+        "style": "표준"
+      },
+      {
+        "expected": "코드",
+        "guess": "코드",
+        "style": "서술"
+      },
+      {
+        "expected": "참가신청",
+        "guess": "참가신청",
+        "style": "표준"
+      },
+      {
+        "expected": "영상",
+        "guess": "영상",
+        "style": "표준"
+      },
+      {
+        "expected": "설계서",
+        "guess": "설계서",
+        "style": "서술"
+      },
+      {
+        "expected": "발표자료",
+        "guess": "기타",
+        "style": "서술"
+      },
+      {
+        "expected": "기획서",
+        "guess": "기획서",
+        "style": "표준"
+      },
+      {
+        "expected": "프로토타입",
+        "guess": "프로토타입",
+        "style": "변형"
+      },
+      {
+        "expected": "기획서",
+        "guess": "기획서",
+        "style": "변형"
+      },
+      {
+        "expected": "코드",
+        "guess": "코드",
+        "style": "표준"
+      },
+      {
+        "expected": "프로토타입",
+        "guess": "프로토타입",
+        "style": "표준"
+      },
+      {
+        "expected": "참가신청",
+        "guess": "참가신청",
+        "style": "변형"
+      },
+      {
+        "expected": "코드",
+        "guess": "기타",
+        "style": "서술"
+      },
+      {
+        "expected": "코드",
+        "guess": "코드",
+        "style": "변형"
+      },
+      {
+        "expected": "기타",
+        "guess": "코드",
+        "style": "서술"
+      },
+      {
+        "expected": "설계서",
+        "guess": "설계서",
+        "style": "변형"
+      },
+      {
+        "expected": "기획서",
+        "guess": "기획서",
+        "style": "서술"
+      },
+      {
+        "expected": "영상",
+        "guess": "영상",
+        "style": "변형"
+      },
+      {
+        "expected": "코드",
+        "guess": "코드",
+        "style": "변형"
+      },
+      {
+        "expected": "기획서",
+        "guess": "기획서",
+        "style": "서술"
+      },
+      {
+        "expected": "프로토타입",
+        "guess": "프로토타입",
+        "style": "표준"
+      },
+      {
+        "expected": "기타",
+        "guess": "기타",
+        "style": "변형"
+      },
+      {
+        "expected": "영상",
+        "guess": "영상",
+        "style": "변형"
+      },
+      {
+        "expected": "프로토타입",
+        "guess": "프로토타입",
+        "style": "서술"
+      },
+      {
+        "expected": "발표자료",
+        "guess": "발표자료",
+        "style": "표준"
+      },
+      {
+        "expected": "설계서",
+        "guess": "설계서",
+        "style": "서술"
+      },
+      {
+        "expected": "기타",
+        "guess": "기타",
+        "style": "변형"
+      },
+      {
+        "expected": "프로토타입",
+        "guess": "프로토타입",
+        "style": "서술"
+      },
+      {
+        "expected": "기타",
+        "guess": "기타",
+        "style": "표준"
+      },
+      {
+        "expected": "코드",
+        "guess": "코드",
+        "style": "표준"
+      },
+      {
+        "expected": "참가신청",
+        "guess": "참가신청",
+        "style": "표준"
+      },
+      {
+        "expected": "기타",
+        "guess": "기타",
+        "style": "서술"
+      },
+      {
+        "expected": "발표자료",
+        "guess": "발표자료",
+        "style": "표준"
+      },
+      {
+        "expected": "영상",
+        "guess": "프로토타입",
+        "style": "서술"
+      },
+      {
+        "expected": "발표자료",
+        "guess": "발표자료",
+        "style": "변형"
+      },
+      {
+        "expected": "기타",
+        "guess": "기타",
+        "style": "서술"
+      }
+    ]
+  }
+}

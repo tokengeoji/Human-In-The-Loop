@@ -7,10 +7,12 @@ from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 from pypdf import PdfReader
 from .engine import inspect, STAGES, MixedStageError
+from .window_api import router,attach_windows
 
 ROOT=Path(__file__).resolve().parents[1]
 DEMO=loads((ROOT/'backend/sample.json').read_text(encoding='utf-8'))
 app=FastAPI(docs_url=None,redoc_url=None,openapi_url=None)
+app.include_router(router)
 LIMIT=24_000_000
 def reject(reason):
     raise HTTPException(422,detail=reason)
@@ -42,12 +44,13 @@ def parse(name,raw,draft=False):
         reject('문서별 12만 자 또는 3천 줄 이내로 나눠 주세요.')
     return dict(name=name,format=fmt,size=len(raw),pages=pages,hash=sha256(raw).hexdigest())
 
-def analyze(documents,draft,target):
+def analyze(documents,draft,target,year=2027):
     if target not in STAGES:reject('지원하지 않는 제출 단계입니다.')
     if not 1<=len(documents)<=8:reject('공고를 1~8개 넣어 주세요.')
     if len({s['name'] for s in documents})!=len(documents):reject('출처 이름을 서로 다르게 지정하세요.')
     try:
         result=inspect(documents,draft,target)
+        attach_windows(result,documents,year)
     except MixedStageError as error:
         reject(str(error))
     result['docs']=documents
@@ -71,9 +74,17 @@ def demo():
     pdf=ROOT/'frontend/가상_기획서.pdf'
     return analyze([dict(name=s['name'],pages=[s['text']]) for s in DEMO],parse(pdf.name,pdf.read_bytes(),True),STAGES[0])
 
+@app.get('/api/examples/{code}')
+def example(code:str):
+    examples=loads((ROOT/'backend/other_examples.json').read_text(encoding='utf-8'))
+    if code not in examples:reject('예시를 찾지 못했습니다.')
+    item=examples[code]
+    return dict(analyze(item['docs'],None,item['target'],item['year']),
+                name=item['name'],slug=item['slug'],target=item['target'])
+
 @app.post('/api/analyze')
 async def run(request:Request):
-    async with request.form(max_files=9,max_fields=4,max_part_size=2_000_000) as form:
+    async with request.form(max_files=9,max_fields=5,max_part_size=2_000_000) as form:
         try:
             src=loads(form.get('sources','[]'))
             if not isinstance(src,list) or len(src)>8:raise ValueError
@@ -98,5 +109,8 @@ async def run(request:Request):
         elif form.get('sample')=='1':
             pdf=ROOT/'frontend/가상_기획서.pdf'
             draft=await run_in_threadpool(parse,pdf.name,pdf.read_bytes(),True)
-        return await run_in_threadpool(analyze,documents,draft,form.get('target',STAGES[0]))
+        year=form.get('year','2027')
+        if not isinstance(year,str) or len(year)!=4 or not year.isascii() or not year.isdecimal() or not 2000<=int(year)<=2099:
+            reject('마감 기준 연도는 2000~2099 사이로 지정하세요.')
+        return await run_in_threadpool(analyze,documents,draft,form.get('target',STAGES[0]),int(year))
 app.mount('/',StaticFiles(directory=ROOT/'frontend',html=True),name='ui')

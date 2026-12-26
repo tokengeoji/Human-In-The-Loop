@@ -28,7 +28,7 @@ figcaption{margin-top:11px;text-align:center}
 .rule{border-top:2px solid #2b3953;padding-top:17px}
 .top{margin-top:32px}.gap{margin-top:21px}
 .label{font-size:16px;font-weight:680;color:var(--blue);letter-spacing:.025em;margin-bottom:11px}
-.num{font-size:63px;font-weight:720;line-height:1.15;letter-spacing:-.047em;font-variant-numeric:tabular-nums}
+.num{font-size:63px;font-weight:720;line-height:1.15;letter-spacing:-.047em;font-variant-numeric:normal}
 .note{padding:19px 24px;background:#eef2ff;color:#253777;font-size:20px;line-height:1.52;border-left:4px solid var(--blue)}
 .note b{color:#263db3}
 table{border-collapse:collapse;width:100%;font-size:20px;line-height:1.42;letter-spacing:-.013em}
@@ -37,7 +37,7 @@ th{font-size:17px;font-weight:600;color:#516078;border-top:2px solid #273954}
 td:first-child{font-weight:640;color:#192a47}
 td{color:#344158}
 .tight td,.tight th{padding:12px 13px 12px 0}
-.score td:not(:first-child),.score th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.score td:not(:first-child),.score th:not(:first-child){text-align:right;font-variant-numeric:normal}
 .score .focus td{color:#2c40be;font-weight:690;background:#f0f3ff}
 .score .focus td:first-child{padding-left:8px}
 .red{color:var(--red)}
@@ -66,10 +66,34 @@ code{font-family:Pretendard;font-size:18px;color:var(--blue)}
 .cite a{line-height:1.85;display:inline}
 .cite p{margin:0 0 15px}
 .cite h3{font-size:22px}
-section:nth-child(10) .cols p{font-size:19px}
-section:nth-child(10) td{font-size:18px}
-section:nth-child(10) .note{font-size:19px;margin-top:24px}
+section:nth-child(11) .cols p{font-size:19px}
+section:nth-child(11) td{font-size:18px}
+section:nth-child(11) .note{font-size:19px;margin-top:24px}
 .hero h1{margin-top:90px}
 .hero .dates{margin-top:65px}
 section:nth-child(5) .steps{gap:18px}
-section:nth-child(10) .note{font-size:18px}
+section:nth-child(11) .note{font-size:18px}
+.hero .eyebrow{margin-top:65px;line-height:1.3;font-size:23px;font-weight:610;color:#a9bbea}
+.hero h1{margin:20px 0 27px}
+.hero .dates{margin-top:43px}
+.hero .dates .num{font-size:52px}
+.hero .aside{margin-top:25px;font-size:19px;line-height:1.6}
+.mainrow td{background:#eff3ff;color:#293e90}
+.mainrow td:first-child{padding-left:10px}
+.center{text-align:center}
+.desktop,.phone,.dialogshot{overflow:hidden;background:#f5f7fa;position:relative;border:1px solid var(--line);border-radius:12px}
+.desktop{width:1068px;height:524px;margin:22px auto 11px}
+.desktop img,.phone img,.dialogshot img{position:absolute;display:block}
+.desktop img{width:1224px;left:-79px;top:-112px}
+.threeFlows{display:grid;grid-template-columns:320px 320px 1fr;gap:24px}
+.phone{width:320px;height:564px}
+.phone img{width:334px;top:-178px;left:-8px}
+.dialogshot{width:520px;height:459px}
+.dialogshot img{width:1267px;top:-246px;left:-375px}
+section:nth-child(5) .steps h3,section:nth-child(6) .steps h3{font-size:23px}
+section:nth-child(6) .steps{gap:14px;font-size:19px}
+section:nth-child(8) .steps{gap:16px}
+section:nth-child(11) .cols p{font-size:19px}
+section:nth-child(11) td{font-size:18px}
+section:nth-child(11) .note{font-size:18px;margin-top:24px}
+section:nth-child(9) .cols p{font-size:20px}
