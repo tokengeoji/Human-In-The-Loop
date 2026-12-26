@@ -1,0 +1,72 @@
+@font-face{font-family:Pretendard;src:url('../../frontend/PretendardVariable.woff2') format('woff2');font-weight:100 900}
+@page{size:1200px 900px;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font:21px/1.48 Pretendard,sans-serif;color:#172337;letter-spacing:-.021em;word-break:keep-all;background:#eef1f7;--blue:#3648ce;--line:#d6deeb;--gray:#516078;--red:#b83243}
+section{width:1200px;height:900px;position:relative;background:white;break-after:page;padding:43px 65px 50px;overflow:hidden;margin:auto}
+section:last-child{break-after:auto}
+@media screen{section{margin:20px auto}}
+header,footer,.brand, .spread{display:flex;align-items:center;justify-content:space-between}
+header{height:32px;font-size:17px;font-weight:600;color:var(--gray)}
+.brand{gap:9px;font-size:21px;font-weight:760;letter-spacing:-.045em;color:#172337}
+.brand img{width:28px}
+footer{position:absolute;bottom:29px;left:65px;right:65px;padding-top:13px;border-top:1px solid var(--line);font-size:15.5px;color:var(--gray);letter-spacing:0}
+footer b{font-size:17px;color:#1b2e4c}
+h1,h2,h3,p,figure,blockquote{margin:0}
+h1,h2,h3{line-height:1.23;letter-spacing:-.04em}
+h1{font-size:67px;font-weight:740}
+h2{font-size:44px;font-weight:725;margin-top:38px;margin-bottom:15px}
+h3{font-size:25px;font-weight:680;margin-bottom:10px}
+p{color:#43526b}
+a{color:#344abf;text-underline-offset:4px}
+b{font-weight:690}em{font-style:normal;color:var(--blue)}
+.lede{font-size:23px;color:var(--gray);line-height:1.52}
+.small,figcaption{font-size:17px;line-height:1.48;color:#53647b}
+figcaption{margin-top:11px;text-align:center}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:42px}
+.thirds{display:grid;grid-template-columns:repeat(3,1fr);gap:31px}
+.rule{border-top:2px solid #2b3953;padding-top:17px}
+.top{margin-top:32px}.gap{margin-top:21px}
+.label{font-size:16px;font-weight:680;color:var(--blue);letter-spacing:.025em;margin-bottom:11px}
+.num{font-size:63px;font-weight:720;line-height:1.15;letter-spacing:-.047em;font-variant-numeric:tabular-nums}
+.note{padding:19px 24px;background:#eef2ff;color:#253777;font-size:20px;line-height:1.52;border-left:4px solid var(--blue)}
+.note b{color:#263db3}
+table{border-collapse:collapse;width:100%;font-size:20px;line-height:1.42;letter-spacing:-.013em}
+th,td{text-align:left;padding:15px 15px 15px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:17px;font-weight:600;color:#516078;border-top:2px solid #273954}
+td:first-child{font-weight:640;color:#192a47}
+td{color:#344158}
+.tight td,.tight th{padding:12px 13px 12px 0}
+.score td:not(:first-child),.score th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.score .focus td{color:#2c40be;font-weight:690;background:#f0f3ff}
+.score .focus td:first-child{padding-left:8px}
+.red{color:var(--red)}
+.hero{background:#172342;color:white}
+.hero .brand,.hero footer b,.hero p,.hero header,.hero footer{color:#e5ebff}
+.hero .brand img{filter:brightness(0) invert(1)}
+.hero footer{border-color:#485677}
+.hero h1{margin:59px 0 21px}
+.hero h1 span{color:#acbdfd}
+.hero .lede{font-size:25px;max-width:970px}
+.hero .dates{display:grid;grid-template-columns:1fr 140px 1fr;gap:30px;border-top:1px solid #536187;margin-top:47px;padding-top:28px;align-items:center}
+.hero .num{font-size:56px;margin-top:4px}
+.dates small{font-size:19px;font-weight:530;color:#b3c1ea}
+.dates .break{color:#feb9ad;letter-spacing:0;font-size:21px;text-align:center}
+.hero .aside{font-size:18px;margin-top:25px;color:#c1ceef}
+.steps{display:flex;flex-direction:column;gap:22px;font-size:19px}
+.steps article{border-top:1px solid var(--line);padding-top:15px}
+.steps article:first-child{border-color:#253656;border-width:2px}
+.visual{background:#f5f7fb;border:1px solid var(--line);display:block;max-width:100%;margin:auto}
+.flow{display:grid;grid-template-columns:1fr 30px 1fr 30px 1fr 30px 1fr;align-items:center;gap:5px;text-align:center;margin:28px 0 30px}
+.flow div{background:#eef2ff;padding:18px 6px;color:#233b98;font-weight:660}
+.flow span{color:#899ab9}
+.flow small{display:block;font-size:17px;font-weight:470;margin-top:4px}
+code{font-family:Pretendard;font-size:18px;color:var(--blue)}
+.cite{font-size:18.5px}
+.cite a{line-height:1.85;display:inline}
+.cite p{margin:0 0 15px}
+.cite h3{font-size:22px}
+section:nth-child(10) .cols p{font-size:19px}
+section:nth-child(10) td{font-size:18px}
+section:nth-child(10) .note{font-size:19px;margin-top:24px}
+.hero h1{margin-top:90px}
+.hero .dates{margin-top:65px}

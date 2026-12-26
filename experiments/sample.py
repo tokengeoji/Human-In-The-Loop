@@ -18,4 +18,7 @@ with sync_playwright() as worker:
     <h2>UX/UI 설계 방향</h2>현재 순서와 다음 차례를 분리해 보여 준다.
     <h2>구현 계획</h2>1주간 대기 화면을 구현한다.</section>""")
     page.pdf(path=str(Path(__file__).parents[1]/'frontend/가상_기획서.pdf'),prefer_css_page_size=True)
+    page.locator('section').evaluate('''s=>s.insertAdjacentHTML("beforeend","<h2>기대 효과 및 검증 계획</h2>알림 전후 팀별 입장 지연 시간을 비교한다. 목표는 중앙값 1분 단축이다.")''')
+    page.locator('small').evaluate_all("els=>els.forEach(e=>e.textContent=e.textContent.replace('초안','수정본'))")
+    page.pdf(path=str(Path(__file__).parents[1]/'frontend/가상_수정본.pdf'),prefer_css_page_size=True)
     browser.close()

@@ -80,7 +80,9 @@ async def run(request:Request):
                 pages=doc['pages']
                 if not 0<len(name)<=150 or not isinstance(pages,list) or not 1<=len(pages)<=80 or not all(isinstance(p,str) for p in pages):raise ValueError
                 if not ''.join(pages).strip() or sum(map(len,pages))>120000 or sum(len(p.splitlines()) for p in pages)>3000:raise ValueError
-                documents.append(dict(name=name,pages=pages))
+                manual=doc.get('manual','')
+                if manual and manual not in STAGES:reject('출처별 제출 단계를 확인해 주세요.')
+                documents.append(dict(name=name,pages=pages,manual=manual))
         except (KeyError,TypeError,AttributeError,ValueError,JSONDecodeError):
             reject('출처 이름과 본문을 모두 입력하세요. 각 문서는 12만 자, 3천 줄 이내여야 합니다.')
         for file in form.getlist('rules'):

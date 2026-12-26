@@ -19,8 +19,8 @@ const labels={all:'전체',conflict:'규정 충돌',missing:'수정 후보',revi
 const intents={content:'내용',format:'형식',deadline:'일정',limit:'상한',other:'기타'};
 const home='https://daker.ai/public/hackathons/dacon-human-in-the-loop-2026';
 const app=$('#app'), modal=$('#modal');
-let data, draftFile, sample=false, target=stages[0], name='', tab='all', selected='', logs=[], decisions={}, busy=false, toastTimer, mobileDetail=false;
-const state=r=>decisions[r.signature]&&(r.state==='review'||(r.state==='missing'&&r.kind==='content'))?'signed':r.state;
+let signed={}, originals=[], data, draftFile, sample=false, target=stages[0], name='', tab='all', selected='', logs=[], decisions={}, busy=false, toastTimer, mobileDetail=false;
+const state=r=>signed[r.signature]&&(r.state==='review'||(r.state==='missing'&&r.kind==='content'))?'signed':r.state;
 function toast(text){$('#toast').textContent=text;$('#toast').className='on';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').className='',3500)}
 function popup(title,body){
  modal.innerHTML='<div class="modalhead"><h2 id="dialogtitle">'+title+'</h2><button class="plain" aria-label="닫기" id="close">'+icon('close',21)+'</button></div>'+body;
@@ -31,21 +31,33 @@ function work(active=true){
 }
 function note(r){return decisions[r.signature]||''}
 function save(result,reset=false){
- if(reset){logs=[];decisions={};data=null}
+ if(reset){logs=[];decisions={};signed={};data=null;originals=result.docs.map(x=>({name:x.name,pages:[...x.pages]}))}
  let changes=[];
  if(data){
+  for(const doc of result.docs){
+   const old=data.docs.find(x=>x.name===doc.name);
+   if((old?.manual||'')!==(doc.manual||''))changes.push(doc.name+' · 단계 지정 '+(old?.manual||'자동')+' → '+(doc.manual||'자동'));
+   if(!old)changes.push('새 출처 · '+doc.name);
+   else if(JSON.stringify(doc.pages)!==JSON.stringify(old.pages)){
+     const a=old.pages.join('\n').split('\n'),b=doc.pages.join('\n').split('\n');
+     const i=Array.from({length:Math.max(a.length,b.length)},(_,n)=>n).find(n=>a[n]!==b[n])??0;
+     changes.push(doc.name+' · 첫 변경 '+(i+1)+'행 · '+(a[i]||'없음').slice(0,120)+' → '+(b[i]||'없음').slice(0,120))
+   }
+  }
+  if(data.draft?.hash!==result.draft?.hash)changes.push('제출 파일 변경 · '+(data.draft?.name||'없음')+' → '+(result.draft?.name||'없음'));
   const previous=new Map(data.rows.map(r=>[r.id,r]));
   result.rows.forEach(r=>{
     let old=previous.get(r.id);
     if(!old)changes.push('추가 · '+r.title+' · '+r.finding);
     else if(r.signature!==old.signature){
-      if(old.finding!==r.finding||JSON.stringify(r.refs)!==JSON.stringify(old.refs)||note(old))
+      if(old.finding!==r.finding||old.state!==r.state||JSON.stringify(r.refs)!==JSON.stringify(old.refs)||note(old))
         changes.push(r.title+' · '+old.finding+' → '+r.finding+(note(old)?' · 이전 기록 해제':''));
     }
     previous.delete(r.id);
   });
   previous.forEach(r=>changes.push('원문에서 사라짐 · '+r.title+' · 해결 여부 확인 필요'));
  }
+ signed=Object.fromEntries(result.rows.filter(r=>signed[r.signature]).map(r=>[r.signature,true]));
  decisions=Object.fromEntries(result.rows.filter(r=>note(r)).map(r=>[r.signature,note(r)]));
  logs.unshift({when:new Date().toLocaleTimeString('ko-KR'),title:reset?'첫 검사':'다시 검사',items:reset?[result.docs.length+'개 출처 · 검토 항목 '+result.rows.length+'개']:changes.length?changes:['검출된 조건과 판단에 변화가 없습니다.']});
  data=result;tab='all';mobileDetail=false;
@@ -59,29 +71,46 @@ async function demo(){
  const result=await res.json();target=stages[0];sample=true;draftFile=null;name='HUMAN IN THE LOOP';save(result,true);modal.close()}
  catch(e){app.innerHTML='<div class="empty">예시를 불러오지 못했습니다. 서버 연결을 확인하세요.<button id="retry">다시 시도</button></div>';$('#retry').onclick=demo}finally{busy=false}
 }
+function edited(z){
+ const original=originals.find(x=>x.name===z.source);
+ return !original||original.pages[z.page-1]?.split(/\r?\n/)[z.line-1]?.trim()!==z.quote
+}
 function render(){
  if(!data)return;
  work();
  const rows=data.rows.filter(r=>tab==='all'||state(r)===tab);
  const r=rows.find(q=>q.id===selected)||rows[0];selected=r?.id||'';
- const badge=sample?'공고 발췌 · 가상 PDF':draftFile?'내 제출 파일':'공고만 검토';
- const current=data.rows.filter(q=>['공통',target].includes(q.stage)&&['missing','conflict'].includes(state(q))).length;
+ const badge=sample||draftFile?.example?'예시 · 가상 PDF':draftFile?'내 제출 파일':'공고만 검토';
+ const urgent=data.unsure.filter(x=>x.reason);
+ const priority=data.rows.filter(q=>['공통',target].includes(q.stage)&&['missing','conflict'].includes(state(q)));const current=priority.length;
+ const ambiguous=data.rows.some(x=>x.kind==='deadline'&&x.stage==='공통'&&x.refs.some(z=>!z.automatic_stage));
  app.innerHTML=`
  <div class="titleline"><div><div class="kicker">${esc(name)}<span></span>${badge}</div><h1>제출 전 검토</h1></div>
  <div class="actions"><button id="edit">${icon('edit',16)}자료 편집</button><button class="primary" id="rerun">${icon('sync',16)}다시 검사</button></div></div>
  <section class="strip"><button id="sources">${icon('docs',19)}<span>공고·안내 <b>${data.docs.length}개</b></span>${icon('right',14)}</button>
  <button id="draft">${icon('file',19)}<span>${esc(target)} <b>${esc(data.draft?.name||'파일 추가')}</b></span>${icon('right',14)}</button>
- <div class="attention">${current?icon('missing',16):icon('review',16)} 현재 단계 ${current?'우선 검토 '+current+'건':'원문 확인 필요'}</div></section>
+ <button id="priority" class="attention">${current?icon('missing',16):icon('review',16)} 현재 단계 ${current?'우선 검토 '+current+'건':'원문 확인 필요'}${icon('right',13)}</button></section>
+ ${urgent.length?'<button class="alert" id="invalid">'+icon('missing')+' 날짜를 확인하세요 · '+esc(urgent[0].reason)+'</button>':''}
+ ${ambiguous?'<button id="rescope" class="alert">'+icon('review')+'단계가 불분명한 마감이 있습니다. 출처별 단계 지정 '+icon('right',15)+'</button>':''}
  <div class="split ${mobileDetail?'detailOpen':''}">
  <section class="queue">
  <div class="queuehead"><h2>검토 항목 <span>${data.rows.length}</span></h2><button class="plain" id="unparsed">${icon('list',16)}보류 문장 ${data.unsure.length}</button></div>
  <div class="tabs">${Object.keys(labels).filter(k=>k!=='signed'||data.rows.some(q=>state(q)==='signed')).map(k=>`<button data-tab="${k}" aria-pressed="${tab===k}">${labels[k]}${k==='all'?'':` <b>${data.rows.filter(q=>state(q)===k).length}</b>`}</button>`).join('')}</div>
  <div class="rows">${rows.map((q,i)=>`<button class="row ${q.id===selected?'selected':''}" data-row="${i}" aria-current="${q.id===selected}">
  <span class="sticon ${state(q)}">${icon(state(q)==='signed'?'bookmark':state(q),19)}</span>
- <span class="rowtext"><strong>${esc(q.title)}</strong><small>${esc(q.kind==='deadline'&&q.state==='conflict'?q.refs.length+'곳의 마감 표기가 다릅니다':q.finding)}</small></span>
+ <span class="rowtext"><strong>${esc(q.title)}</strong><small>${esc((!['공통',target].includes(q.stage)?'다른 단계 · ':'')+(q.kind==='deadline'&&q.state==='conflict'?q.refs.length+'곳의 마감 표기가 다릅니다':q.finding))}</small></span>
  <span class="status ${state(q)}">${labels[state(q)]}</span>${icon('right',15)}</button>`).join('')||'<div class="empty">해당 항목이 없습니다. 보류 문장과 원문도 살펴보세요.</div>'}</div></section>
  <section id="detail">${r?detail(r):'<div class="empty">조건을 찾지 못한 경우 자료 편집에서 단계와 원문을 확인하세요.</div>'}</section></div>
  <div class="foot"><span>${icon('lock',15)} 이 실행 서버에서 분석하며 새로고침하면 검토 기록이 사라집니다.</span><button class="plain" id="export">${icon('export',15)}검토표 저장</button></div>`;
+ $('#priority').onclick=()=>{
+  const focus=priority[0]||data.rows.find(q=>['공통',target].includes(q.stage)&&state(q)==='review');
+  if(!focus){$('#unparsed').click();return}
+  selected=focus.id;tab='all';mobileDetail=true;render();
+  if(matchMedia('(max-width:800px)').matches)$('#detail').scrollIntoView({block:'start'});
+  else $('.row.selected')?.scrollIntoView({block:'nearest'});
+ };
+ if($('#invalid'))$('#invalid').onclick=()=>$('#unparsed').click();
+ if($('#rescope'))$('#rescope').onclick=()=>editor(false);
  $('#edit').onclick=$('#sources').onclick=$('#draft').onclick=()=>editor(false);
  $('#rerun').onclick=()=>run();$('#export').onclick=download;
  $('#unparsed').onclick=()=>popup('자동 판단을 보류한 문장',`<div class="pad"><p>선택·예외 조건이나 해석이 어려운 문장입니다. 여기에 없는 원문도 빠질 수 있습니다.</p>${data.unsure.map(x=>source(x)).join('')||'<p>이번 검사에서 보류한 문장이 없습니다.</p>'}</div>`);
@@ -95,8 +124,9 @@ function render(){
 }
 function source(z,i=0){
  const value=z.value!==undefined?String(z.value):'';
- return `<div class="source"><div class="origin"><b>${icon('file',15)}${esc(z.source)}</b><span>${z.page}쪽 · ${z.line}행</span></div>
- <blockquote>${esc(z.quote)}</blockquote>
+ return `<div class="source"><div class="origin"><b>${icon('file',15)}${esc(z.source)}${edited(z)?' · 수정 또는 추가한 행':''}</b><span>${z.page}쪽 · ${z.line}행</span></div>
+ ${z.reason?'<strong>'+esc(z.reason)+'</strong>':''}<blockquote>${esc(z.quote)}</blockquote>
+ ${z.automatic_stage?'<div class="manual">단계 직접 지정 · '+esc(z.automatic_stage)+' → '+esc(z.stage)+'</div>':''}
  ${z.kind==='deadline'?'<div class="value">'+icon('calendar',16)+esc(value)+'</div>':''}
  <details><summary>분류 근거</summary>AI 문장 분류 · ${intents[z.model]} (상대 점수 ${z.score.toFixed(2)}, 정답 확률과 다름)<br>단계 문맥 · ${esc(z.context||z.stage)}<br>표기값은 원문에서 별도로 추출합니다.</details></div>`
 }
@@ -107,13 +137,14 @@ function detail(r){
  <h2>${esc(r.title)}</h2>
  <p class="lead">${r.state==='conflict'?(other?'현재 파일과 별개로 확인하세요. ':'')+'같은 단계의 '+(r.kind==='deadline'?'마감이':'조건이')+' 서로 다릅니다.':esc(r.finding)}</p>
  ${r.state==='conflict'&&r.kind==='deadline'&&r.refs.length===2?timeline(r):''}
- <div class="evidence"><h3>원문 근거</h3>${name==='HUMAN IN THE LOOP'?'<a target="_blank" rel="noopener" href="'+home+'">대회 페이지 ↗</a>':''}</div>
+ <div class="evidence"><h3>${r.refs.some(edited)?'편집한 자료 포함':'원문 근거'}</h3>${name==='HUMAN IN THE LOOP'&&!r.refs.some(edited)?'<a target="_blank" rel="noopener" href="'+home+'">대회 페이지 ↗</a>':''}</div>
  <div class="sources">${r.refs.map(source).join('')}</div>
  ${r.hit?'<h3>제출 파일 · '+r.hit.page+'쪽</h3><blockquote>'+esc(r.hit.quote)+'</blockquote>':''}
  <div class="advice"><h3>${r.state==='ok'?'검사 결과':'다음 행동'}</h3><p>${esc(r.fix)}</p>
  ${note(r)?'<div class="memo">내 기록 · '+esc(note(r))+'</div>':''}
  <div class="actions">${r.state==='conflict'?'<button class="primary" id="ask">'+icon('copy',16)+'문의 문구 복사</button>':r.state==='missing'?'<button id="replace" class="primary">'+icon('upload',16)+'파일 교체</button>':''}
- <button id="mark">${icon('bookmark',16)}${note(r)?'기록 수정':'검토 기록'}</button></div></div>`;
+ <button id="mark">${icon('bookmark',16)}${note(r)?'기록 수정':'검토 기록'}</button></div>
+ ${sample&&r.kind==='content'&&r.state==='missing'?'<button class="plain" id="revision">'+icon('sync',15)+'가상 수정본 PDF로 다시 검사</button>':''}</div>`;
 }
 function timeline(r){
  const dates=r.refs.map(z=>String(z.value).replace(/^20\d\d\./,'').split(' '));
@@ -121,17 +152,31 @@ function timeline(r){
 }
 function bindDetail(r){
  $('#back').onclick=()=>{mobileDetail=false;render()};
- if($('#replace'))$('#replace').onclick=()=>editor(false);
+ if($('#revision'))$('#revision').onclick=async()=>{
+  try{
+   const res=await fetch('가상_수정본.pdf');
+   if(!res.ok)throw Error();
+   const file=new File([await res.blob()],'가상_수정본.pdf',{type:'application/pdf'});
+   file.example=true; await run(false,false,file);
+  }catch(e){toast('수정본을 읽지 못했습니다. 다시 시도해 주세요.')}
+ };
+ if($('#replace'))$('#replace').onclick=()=>{editor(false);$('#fileinput').scrollIntoView({block:'center'});$('#fileinput').focus()};
  if($('#ask'))$('#ask').onclick=async()=>{
- const q='안녕하세요. '+r.title+' 관련 안내가 서로 달라 문의드립니다.\n'+r.refs.map(z=>'• '+z.source+' ('+z.page+'쪽 '+z.line+'행) '+z.quote).join('\n')+'\n적용되는 기준과 실제 접수 가능 기간을 확인 부탁드립니다.';
+ const q='안녕하세요. '+r.title+' 관련 안내가 서로 달라 문의드립니다.\n'+r.refs.map(z=>'• '+z.source+(edited(z)?' [편집]':'')+' ('+z.page+'쪽 '+z.line+'행) '+z.quote).join('\n')+'\n적용되는 기준과 실제 접수 가능 기간을 확인 부탁드립니다.';
  try{await navigator.clipboard.writeText(q);toast('문의 문구를 복사했습니다. 게시 전 내용을 확인하세요.')}catch{popup('문의 문구',`<div class="pad"><textarea readonly>${esc(q)}</textarea>직접 복사해 주세요.</div>`)}
  };
  $('#mark').onclick=()=>{
- const canSign=r.state==='review'||(r.state==='missing'&&r.kind==='content');
- popup('검토 기록',`<div class="pad"><h3>${esc(r.title)}</h3><p>${canSign?'직접 대조한 위치와 판단을 적으세요. 파일 또는 근거가 바뀌면 기록이 해제됩니다.':'메모를 남겨도 충돌이나 파일 측정 결과는 바뀌지 않습니다.'}</p><textarea id="note" maxlength="500" placeholder="확인한 출처, 판단 또는 후속 조치">${esc(note(r))}</textarea><div class="actions"><button id="clear">기록 삭제</button><button class="primary" id="record">기록 저장</button></div></div>`);
- $('#record').onclick=()=>{if(!$('#note').value.trim()){toast('판단 근거를 입력하세요.');return}
- decisions[r.signature]=$('#note').value.trim();record('검토 메모 추가',r)};
- $('#clear').onclick=()=>{delete decisions[r.signature];record('검토 메모 해제',r)}
+ const canSign=!!data.draft&&r.kind==='content'&&[target,'공통'].includes(r.stage);
+ popup('검토 기록',`<div class="pad"><h3>${esc(r.title)}</h3><p>${canSign?'메모만 저장하면 경고가 유지됩니다. 본문을 직접 확인한 경우 쪽수나 단락을 함께 기록하세요.':'메모를 남겨도 충돌이나 파일 측정 결과는 바뀌지 않습니다.'}</p><textarea id="note" maxlength="500" placeholder="확인한 출처, 판단 또는 후속 조치">${esc(note(r))}</textarea>
+ ${canSign?'<label class="keep"><input type="checkbox" id="confirm" '+(signed[r.signature]?'checked':'')+'>본문에서 직접 확인함</label><input id="location" placeholder="예 · 3쪽 두 번째 단락" maxlength="80" aria-label="확인한 본문 위치">':''}
+ <p id="noteError" role="alert"></p><div class="actions"><button id="clear">기록 삭제</button><button class="primary" id="record">기록 저장</button></div></div>`);
+ modal.oninput=()=>{if($('#noteError'))$('#noteError').textContent=''};
+ $('#record').onclick=()=>{if(!$('#note').value.trim()){$('#noteError').textContent='판단 근거를 입력하세요.';return}
+ const loc=$('#location')?.value.trim(),confirm=$('#confirm')?.checked;
+ if(confirm&&!loc){$('#noteError').textContent='직접 확인한 쪽수 또는 단락을 입력하세요.';return}
+ signed[r.signature]=!!confirm;
+ decisions[r.signature]=(confirm?'['+loc+'] ':'')+$('#note').value.trim();record(confirm?'본문 직접 확인':'검토 메모 추가',r)};
+ $('#clear').onclick=()=>{delete signed[r.signature];delete decisions[r.signature];record('검토 메모 해제',r)}
  }
 }
 function record(title,r){
@@ -139,7 +184,7 @@ function record(title,r){
 }
 function docField(doc){
  const d=document.createElement('div');d.className='doc';
- d.innerHTML=`<div class="line"><input aria-label="출처 이름" maxlength="140" placeholder="출처 이름" value="${esc(doc.name)}"><button type="button" class="plain del" aria-label="출처 삭제">${icon('close')}</button></div><textarea aria-label="공고 본문" placeholder="단계와 마감이 적힌 문장 등을 원문 그대로 붙여 넣으세요.">${esc(doc.pages.join('\n--- 쪽 구분 ---\n'))}</textarea>`;
+ d.innerHTML=`<div class="line"><input aria-label="출처 이름" maxlength="140" placeholder="출처 이름" value="${esc(doc.name)}"><button type="button" class="plain del" aria-label="출처 삭제">${icon('close')}</button></div><textarea aria-label="공고 본문" placeholder="단계와 마감이 적힌 문장 등을 원문 그대로 붙여 넣으세요.">${esc(doc.pages.join('\n--- 쪽 구분 ---\n'))}</textarea><label class="scope">이 출처의 단계<select aria-label="출처별 단계"><option value="">자동 분류</option>${[...stages,'참가 신청'].map(x=>'<option '+(doc.manual===x?'selected':'')+'>'+x+'</option>').join('')}</select></label>`;
  d.querySelector('.del').onclick=()=>d.remove();
  $('#inputs').appendChild(d)
 }
@@ -151,7 +196,7 @@ function editor(fresh){
  <div class="twocol"><label>검토 이름<input id="name" required maxlength="80" placeholder="대회 이름" value="${esc(fresh?'새 대회':name)}"></label>
  <label>검사할 제출 단계<select id="stage">${stages.map(x=>'<option '+(x===(fresh?stages[0]:target)?'selected':'')+'>'+esc(x)+'</option>').join('')}</select></label></div>
  <h3>공고 및 안내 <small>최대 8개</small></h3><input type="file" id="rules" multiple accept=".pdf,.txt,.md" aria-label="공고 파일">
- <div id="inputs"></div><button type="button" id="add" class="plain">${icon('plus',16)}원문 붙여넣기</button>
+ <p>출처마다 전체 문서에 한 단계를 지정할 수 있습니다. 단계가 섞인 공고는 자동으로 두거나 발췌를 나눠 주세요.</p><div id="inputs"></div><button type="button" id="add" class="plain">${icon('plus',16)}원문 붙여넣기</button>
  <h3>제출 파일 <small>선택</small></h3>
  ${!fresh&&data.draft?'<label class="keep"><input type="checkbox" checked id="keep">현재 파일 유지 · '+esc(data.draft.name)+'</label>':''}
  <input type="file" id="fileinput" accept=".pdf,.txt,.md" aria-label="제출 파일">
@@ -164,11 +209,11 @@ function editor(fresh){
  $('#fileinput').onchange=()=>{if($('#keep'))$('#keep').checked=!$('#fileinput').files.length};
  $('#form').onsubmit=e=>{e.preventDefault();run(fresh,true)}
 }
-async function run(fresh=false,editing=false){
+async function run(fresh=false,editing=false,replacement=null){
  if(busy)return;
- let docs=editing?$$('.doc').map(x=>({name:x.querySelector('input').value,pages:x.querySelector('textarea').value.split('\n--- 쪽 구분 ---\n')})):data.docs.map(({name,pages})=>({name,pages}));
+ let docs=editing?$$('.doc').map(x=>({name:x.querySelector('input').value,manual:x.querySelector('select').value,pages:x.querySelector('textarea').value.split('\n--- 쪽 구분 ---\n')})):data.docs.map(({name,pages,manual})=>({name,pages,manual}));
  const rules=editing?Array.from($('#rules').files):[];
- const newFile=editing?$('#fileinput').files[0]:null;
+ const newFile=replacement||(editing?$('#fileinput').files[0]:null);
  const retain=!editing||(!fresh&&$('#keep')?.checked);
  const file=newFile||(retain?draftFile:null);
  const usingSample=!!(!newFile&&retain&&sample);
@@ -190,7 +235,8 @@ async function run(fresh=false,editing=false){
  const payload=await res.json();
  if(!res.ok)throw Error(typeof payload.detail==='string'?payload.detail:'입력 조건을 확인하세요.');
  draftFile=file;sample=usingSample;target=stage;name=title;modal.close();
- save(payload,fresh)
+ save(payload,fresh);
+ if(replacement){mobileDetail=true;render();if(matchMedia('(max-width:800px)').matches)$('#detail').scrollIntoView()}
  }catch(e){
  const msg=e instanceof TypeError?'서버에 연결할 수 없습니다. 이전 결과를 유지합니다.':e.message;
  if(editing&&$('#error')){$('#error').textContent=msg;$('#error').scrollIntoView({block:'nearest'})}else toast(msg);
@@ -198,8 +244,9 @@ async function run(fresh=false,editing=false){
 }
 function download(){
  const out=['# '+name+' 검토 내역',target+' · '+(data.draft?.name||'제출 파일 없음'),'자동 판정은 완전성을 보장하지 않습니다. 원문을 다시 확인하세요.'];
- data.rows.forEach(r=>out.push('','## '+r.title+' · '+labels[state(r)],r.finding,r.fix,...r.refs.map(z=>'> '+z.source+' · '+z.page+'쪽 '+z.line+'행 · '+z.quote),note(r)));
- out.push('','## 보류 문장',...data.unsure.map(z=>z.source+' · '+z.page+'쪽 '+z.line+'행 · '+z.quote),'','## 변경 기록',...logs.flatMap(z=>[z.when+' '+z.title,...z.items]));
+ out.push('우선 검토 '+data.rows.filter(r=>['conflict','missing'].includes(state(r))).length+'건 · 보류 문장 '+data.unsure.length+'개');
+ data.rows.forEach(r=>out.push('','## '+r.title+' · '+labels[state(r)],r.finding,r.fix,...r.refs.map(z=>'> '+z.source+(z.automatic_stage?' (단계 지정 · '+z.stage+')':'')+(edited(z)?' (편집)':'')+' · '+z.page+'쪽 '+z.line+'행 · '+z.quote),note(r)));
+ out.push('','## 보류 문장',...data.unsure.map(z=>z.source+(z.automatic_stage?' (단계 지정 · '+z.stage+')':'')+(edited(z)?' (편집)':'')+' · '+z.page+'쪽 '+z.line+'행 · '+z.quote),'','## 변경 기록',...logs.flatMap(z=>[z.when+' '+z.title,...z.items]));
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out.join('\n')],{type:'text/plain;charset=utf-8'}));a.download='contestcheck.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
 $('#history').onclick=()=>{
@@ -211,7 +258,7 @@ $('#desk').onclick=render;$('#new').onclick=()=>editor(true);
 $('#help').onclick=()=>popup('이용 안내',`<div class="pad guide">
 <h3>1. 원문을 준비하세요</h3><p>새 검토에서 한 대회 공고와 공지, 운영진 답변을 각각 추가하세요. 일정 표의 경우 단계 제목과 날짜를 같이 넣어야 합니다. 원문 발췌가 누락되면 결과도 달라집니다.</p>
 <h3>2. 실제 파일과 대조하세요</h3><p>현재 단계의 형식과 분량, 1차 필수 구성 8개 표현을 확인합니다. 내용의 품질은 판단하지 않습니다. 원문, 보류 문장, 누락 가능성이 있는 표·그림까지 직접 살펴보세요.</p>
-<h3>3. 판단 근거를 남기고 다시 검사하세요</h3><p>충돌은 운영진에게 확인하세요. 복사한 문구는 자동 전송되지 않습니다. 자료 편집에서 교체하면 변경 기록에서 차이를 볼 수 있습니다. 새로고침 전 검토표를 저장하세요.</p>
+<h3>3. 판단 근거를 남기고 다시 검사하세요</h3><p>충돌은 운영진에게 확인하세요. 복사한 문구는 자동 전송되지 않습니다. 자료 편집에서 한 출처의 단계를 직접 지정하거나 파일을 교체하면 변경 기록에서 차이를 볼 수 있습니다. 새로고침 전 검토표를 저장하세요.</p>
 <h3>예시에 사용한 자료</h3><p><a href="${home}" target="_blank" rel="noopener">DAKER 월간 해커톤 HUMAN IN THE LOOP</a> · 2026.12.26 조회. 규칙의 단계별 제출물과 상세 일정 중 일부를 발췌했습니다. 필수 구성은 제목만 인용했습니다. <a href="가상_기획서.pdf" download>가상 초안 PDF</a>는 테스트용으로 제작했습니다.</p>
 <p>로컬 한국어 문장 분류와 규칙 검사를 사용합니다. 이 도구는 공식 제출이나 접수 여부를 확인하지 않습니다.</p>
 </div>`);

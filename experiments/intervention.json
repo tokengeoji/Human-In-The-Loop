@@ -1,0 +1,115 @@
+{
+  "before": {
+    "target": 79,
+    "pred": 64,
+    "tp": 45,
+    "evidence": 45,
+    "uncertain": 49,
+    "exact_quote": 64,
+    "wrong_stage": 18,
+    "units": 21,
+    "precision": 0.703125,
+    "recall": 0.569620253164557,
+    "f1": 0.6293706293706294,
+    "evidence_precision": 0.703125,
+    "conflicts_correct": 19,
+    "conflicts_total": 20,
+    "conflicts_pos": 1,
+    "conflicts_tp": 0,
+    "conflicts_fp": 0,
+    "conflicts_errors": [
+      "C01"
+    ],
+    "conflicts_accuracy": 0.95,
+    "dates_and_conflicts_correct": 10
+  },
+  "assisted": {
+    "target": 79,
+    "pred": 64,
+    "tp": 62,
+    "evidence": 62,
+    "uncertain": 49,
+    "exact_quote": 64,
+    "wrong_stage": 1,
+    "units": 21,
+    "precision": 0.96875,
+    "recall": 0.7848101265822784,
+    "f1": 0.8671328671328671,
+    "evidence_precision": 0.96875,
+    "conflicts_correct": 20,
+    "conflicts_total": 20,
+    "conflicts_pos": 1,
+    "conflicts_tp": 1,
+    "conflicts_fp": 0,
+    "conflicts_errors": [],
+    "conflicts_accuracy": 1.0,
+    "dates_and_conflicts_correct": 20
+  },
+  "corrections": [
+    [
+      "M00",
+      "일정",
+      "참가 신청"
+    ],
+    [
+      "F00",
+      "일정",
+      "참가 신청"
+    ],
+    [
+      "R00",
+      "일정",
+      "참가 신청"
+    ],
+    [
+      "I00",
+      "일정",
+      "참가 신청"
+    ],
+    [
+      "F02",
+      "제출물 규칙",
+      "3차 프로토타입"
+    ],
+    [
+      "F02",
+      "상세 일정",
+      "3차 프로토타입"
+    ],
+    [
+      "F03",
+      "제출물 규칙",
+      "최종 발표자료"
+    ],
+    [
+      "F03",
+      "상세 일정",
+      "최종 발표자료"
+    ],
+    [
+      "C01",
+      "제출물 규칙",
+      "1차 기획서"
+    ],
+    [
+      "W01",
+      "제출물 규칙",
+      "1차 기획서"
+    ],
+    [
+      "W02",
+      "제출물 규칙",
+      "3차 프로토타입"
+    ],
+    [
+      "W02",
+      "상세 일정",
+      "3차 프로토타입"
+    ],
+    [
+      "T01",
+      "제출물 규칙",
+      "1차 기획서"
+    ]
+  ]
+}

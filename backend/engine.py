@@ -131,6 +131,12 @@ def dates_differ(values):
 
 def inspect(sources, draft=None, target='1차 기획서'):
     facts,unsure=extract(sources)
+    # Optional participant action. Keep the automatic stage and the source unchanged.
+    overrides={doc['name']:doc['manual'] for doc in sources if doc.get('manual') in STAGES}
+    for f in facts:
+        if f['source'] in overrides:
+            f['automatic_stage']=f['stage']
+            f['stage']=overrides[f['source']]
     groups=defaultdict(list)
     for f in facts:
         groups[(f['stage'],f['kind'],f['value'] if f['kind']=='content' else '')].append(f)

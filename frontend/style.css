@@ -160,3 +160,12 @@ nav button{min-height:46px;font-size:14px}
 .advice .actions button{padding:0 11px;font-size:13px}
 .pad{padding:18px}.modalhead,.modalbottom{padding:12px 18px}.source{padding:13px}
 }
+.strip .attention{border:0;background:#fff5e6;min-height:32px;color:#a2470d;padding:4px 10px;font-size:13px;border-radius:6px;gap:6px}
+.strip .attention:hover,.alert{background:#ffebde;color:#983907}
+.strip .attention svg:first-child,#noteError{color:#ad3908}
+.alert{width:100%;margin:-6px 0 14px;padding:10px;text-align:left;border:none}
+@media(max-width:800px){.strip .attention{width:fit-content;margin:6px 0 1px}}
+#revision{color:var(--blue);font-size:14px;padding:0;margin-top:9px}
+.scope{display:flex;align-items:center;gap:15px;font-size:13px;font-weight:520;color:var(--gray);margin:-5px 0 16px}
+.scope select{display:inline-block;width:auto;padding:6px 9px;font-size:13px;margin:0}
+.manual{color:var(--blue);font-size:13px;margin:4px 0}
