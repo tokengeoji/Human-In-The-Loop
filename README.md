@@ -80,4 +80,4 @@ python experiments/run.py
 
 [경쟁 분석](docs/competitor_analysis.md) · [대안 선택](docs/idea_evaluation.md) · [기술 설계와 라이선스](docs/technical_design.md) · [분류 모델](docs/model_card.md) · [개선 기록](docs/improvement_history.md) · [제출 설명](submission/submission_description.md)
 
-제작 과정에서 Codex를 조사, 구현, 테스트와 내부 모의 평가에 사용했다. 참가자가 결과와 규칙을 검토하고 설명해야 한다. 작업은 로컬 Git으로 관리했다. 연결 계정에 새 비공개 GitHub 저장소 생성 권한이 없어 원격에 게시하지 않았다. 제출용 PDF와 개인 검토용 프로젝트 묶음을 구분한다.
+제작 과정에서 Codex를 조사, 구현, 테스트와 내부 모의 평가에 사용했다. 참가자가 결과와 규칙을 검토하고 설명해야 한다. 이 저장소는 개발 및 검증 기록이다. 대회 참가 신청·최종 제출 또는 데이콘 플랫폼에서의 코드 공유 완료를 의미하지 않는다. 예시와 평가 자료의 출처는 각 실험 문서에 표시했다.
