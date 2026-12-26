@@ -16,13 +16,13 @@ TOPICS = {
     '기대 효과 및 검증 계획': ['기대 효과','검증 계획','평가 설계','효과 검증','검증 실험'],
 }
 STAGES=['1차 기획서','2차 설계서','3차 프로토타입','최종 발표자료','참가 신청','공통']
-DATE = re.compile(r'(?:(20\d{2})\s*[년./-]\s*)?(\d{1,2})\s*[월./-]\s*(\d{1,2})(?![\d차])\s*(?:일|\.)?\s*(?:\([월화수목금토일]\))?\s*(?:(오전|오후)\s*)?(?:(\d{1,2})(?::|시\s*)(\d{1,2})?분?)?')
+DATE = re.compile(r'(?:(20\d{2})\s*[년./-]\s*)?(\d{1,2})\s*[월./-]\s*(\d{1,2})(?![\d차]|\s*(?:[mMgGkK][bB]|쪽|페이지|장|%))\s*(?:일|\.)?\s*(?:\([월화수목금토일]\))?\s*(?:(오전|오후)\s*)?(?:(\d{1,2})(?::|시\s*)(\d{1,2})?분?)?')
 LABEL={'deadline':'마감','format':'파일 형식','pages':'쪽수 상한','mb':'파일 용량','content':'필수 구성','link':'링크 제출'}
 def compact(text):
     return re.sub(r'[\W_]+','',text.lower())
 def scope(line, current):
     s=compact(line)
-    if re.search('발표자료|발표제출|발표파일|최종발표|4차',s):return STAGES[3]
+    if re.search('발표자료|발표슬라이드|발표제출|발표파일|최종발표|4차',s):return STAGES[3]
     if '2차' in s or '설계서' in s:return STAGES[1]
     if '3차' in s or '프로토타입' in s:return STAGES[2]
     if '1차' in s or '기획서' in s or '제안서' in s:return STAGES[0]
@@ -50,7 +50,7 @@ def extract(sources):
         for (p,n,x),(typ,score) in zip(lines,scores):
             ref=dict(source=src['name'],page=p,line=n,quote=x,model=typ,score=round(float(score),3))
             before=len(facts)
-            heading=bool(re.search(r'(?:^|\s)[1-4]차|발표\s*자료|(?:기획서|설계서|참가\s*신청)\s*(?:제출|마감)|참가\s*접수',x))
+            heading=bool(re.search(r'(?:^|\s)[1-4]차|발표\s*자료|(?:제안서|기획서|설계서|참가\s*신청)\s*(?:제출|기간|마감)|참가\s*접수',x))
             if heading and len(x)<65 and not DATE.search(x):
                 stage=scope(x,stage)
                 section=False
@@ -58,12 +58,20 @@ def extract(sources):
             if re.search(r'(필수\s*(?:구성|항목|목차|내용)|포함할\s*내용)',x):
                 section=True
             local=scope(x,stage) if not section else stage
+            if stage==STAGES[3] and '프로토타입' in x and not re.search(r'3차',x):local=stage
+            if re.search(r'[,，]\s*(?:URL|링크|동영상|시연|데모).{0,8}선택',x,re.I):
+                x=x.split(',')[0].split('，')[0]
+            if len(x)>2400:
+                ref.update(stage=local,context=context)
+                unsure.append(ref)
+                continue
             ref.update(stage=local,context=context)
             def add(kind,value,**extra):
                 facts.append(dict(ref,kind=kind,value=value,**extra))
-            if re.search(r'선택\s*(?:제출|사항|항목)|\(선택\)|권장|선택적|필수.{0,5}아닙|필요\s*없|제한\s*없|금지|제외|불가|취소|예시\s*[:：]',x):
+            if re.search(r'선택\s*(?:제출|사항|항목)|\(선택\)|권장|선택적|필수.{0,5}아닙|필요\s*없|제한\s*없|금지|제외|불가|취소|예시\s*[:：]|않아도|선택입|가산점|제출 여부|다운로드|불필요|면제|소스\s*코드.{0,5}ZIP',x):
                 if re.search(r'필수|불가|금지|제외|취소|선택',x):unsure.append(ref)
                 continue
+            x=re.sub(r'정오', '12:00', x)
             dates=list(DATE.finditer(x))
             is_end=bool(re.search('마감|기한|까지|제출|접수|신청',x+' '+context)) or typ=='deadline'
             if dates and is_end and not re.search('평가|심사|발표일|개회|수상|시작일|오픈',x):
@@ -71,19 +79,30 @@ def extract(sources):
                     if len(dates)>2 or len(dates)==2 and not re.search('~|∼|부터|–| — | - ',x):
                         raise ValueError
                     values=[when(d) for d in dates]
-                    add('deadline',values[-1],start=values[0] if len(values)>1 else '')
+                    same_day=re.search(r'[,，]\s*([^,，]*?)같은\s*날\s*(\d{1,2}):(\d{2})',x)
+                    if same_day and len(values)==1:
+                        t=datetime(2000,1,1,int(same_day[2]),int(same_day[3])).strftime('%H:%M')
+                        add('deadline',values[0],stage=scope(x[:dates[0].start()],stage))
+                        add('deadline',values[0].split(' ')[0]+' '+t,stage=scope(same_day[1],stage))
+                    else:
+                        add('deadline',values[-1],start=values[0] if len(values)>1 else '')
                 except ValueError:
                     unsure.append(ref)
             if re.search('이내|이하|최대|상한|한도|제한|넘지|초과할 수 없',x) and not re.search('이상|최소|미만',x):
                 for v,u in re.findall(r'(\d+(?:\.\d+)?)\s*(쪽|페이지|[mM][bB]|장|[pP]\b)',x):
+                    if u=='장' and re.search('그림|사진|도표|이미지|배너',x):
+                        unsure.append(ref)
+                        continue
                     add('mb' if u.lower()=='mb' else 'pages',float(v))
-            if re.search('제출|필수|파일|양식|기획서|발표자료|형식|자료|설계서',x) or typ=='format':
+            if re.search('제출|필수|파일|양식|기획서|발표자료|슬라이드|형식|자료|설계서',x) or typ=='format':
                 formats=re.findall(r'(?<![a-zA-Z])(?:pdf|pptx?|docx|hwp[x]?|zip|md|txt)(?![a-zA-Z])',x,re.I)
+                if re.search(r'변환|내보내',x) and len(formats)>1:
+                    formats=formats[-1:]
                 if len(set(z.upper() for z in formats))==1:
                     add('format',formats[0].upper())
                 elif formats: unsure.append(ref)
                 if re.search('URL|웹 링크',x,re.I):add('link','URL')
-            if len(x)<65 and (section or typ=='content' or re.search('필수|포함|작성',x)):
+            if local in (STAGES[0],STAGES[-1]) and len(x)<65 and (section or typ=='content' or re.search('필수|포함|작성',x)):
                 for title,aliases in TOPICS.items():
                     if any(compact(a) in compact(x) for a in aliases) and not re.search(r'배점|점수|평가\s*항목|\d+점',x):
                         add('content',title)
@@ -103,6 +122,8 @@ def inspect(sources, draft=None, target='1차 기획서'):
     for f in facts:
         groups[(f['stage'],f['kind'],f['value'] if f['kind']=='content' else '')].append(f)
     rows=[]
+    lines=[(i,line.strip(),compact(line)) for i,page in enumerate(draft['pages'],1) for line in page.splitlines() if line.strip()] if draft else []
+    headings={compact(title) for title in TOPICS}|{compact(a) for synonyms in TOPICS.values() for a in synonyms}
     for (stage,kind,topic),refs in groups.items():
         vals=list(dict.fromkeys(f['value'] for f in refs))
         v=vals[0]
@@ -130,11 +151,17 @@ def inspect(sources, draft=None, target='1차 기획서'):
             fix='검토할 제출 파일을 추가하세요.'
         elif kind=='content':
             match=[]
-            for i,page in enumerate(draft['pages'],1):
-                for line in page.splitlines():
-                    for alias in TOPICS[v]:
-                        if compact(alias) in compact(line):
-                            match.append((len(line),i,line.strip()))
+            for pos,(i,line,key) in enumerate(lines):
+                if re.search(r'미정|미작성|작성\s*예정|아직.{0,5}없|추후\s*작성|준비\s*중|작성\s*필요',line):
+                    continue
+                if not any(compact(alias) in key for alias in TOPICS[v]):
+                    continue
+                if key.lstrip('0123456789') in headings:
+                    if pos+1>=len(lines):continue
+                    _,body,following=lines[pos+1]
+                    if following.lstrip('0123456789') in headings or len(following)<3 or re.search(r'미정|미작성|작성\s*예정',body):continue
+                    line+=' · '+body
+                match.append((len(line),i,line))
             if match:
                 _,page,text=min(match)
                 hit={'page':page,'quote':text[:260]}
@@ -142,7 +169,7 @@ def inspect(sources, draft=None, target='1차 기획서'):
                 fix='제목이 같은 것만으로 내용이 충분한지 알 수 없습니다. 본문과 원문을 대조하세요.'
             else:
                 state='missing'
-                finding='관련 표현 미발견'
+                finding='본문 단서 미발견'
                 fix=f'「{v}」 본문을 찾아 확인하세요. 빠졌다면 해당 단락을 추가하고 다시 검사하세요.'
         else:
             if kind=='format':
