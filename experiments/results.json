@@ -4,11 +4,11 @@
     "arch": "x86_64",
     "repeat": 7,
     "gold": "3a99a0c32bb51ec90602abfefc39860ec39d7f1cd1bf6d0dfe4c9c7e20bf0156",
-    "engine": "216d3bcfadd86ffdbde67a2c2ffd42fa8b7ad4693deae02fc35e076e0589cfd6",
+    "engine": "8702cc6ea6e40e695d712dac6e6586823c5b6b2ae7044bf4ac2f0a5ed5c0f674",
     "classifier": "28944f581d277638d093fe8810e4abe9f6590b36ce4bcd6401ef9be9374d22fa",
     "train": "474c6a8e39139e16f998a37cac7448144836db061f94ceff1b4cc1ac52dc5378",
     "line_overlap": [],
-    "first_ms": 159.409293
+    "first_ms": 151.216047
   },
   "C": {
     "metrics": {
@@ -205,10 +205,10 @@
     },
     "timing": {
       "calls": 280,
-      "mean_ms": 2.726147767857143,
-      "median_ms": 2.6913145,
+      "mean_ms": 2.995783517857143,
+      "median_ms": 2.7932185,
       "draft_calls": 56,
-      "draft_mean_ms": 2.7094560535714285
+      "draft_mean_ms": 3.032478857142857
     },
     "cases": [
       {
@@ -1984,10 +1984,10 @@
     },
     "timing": {
       "calls": 280,
-      "mean_ms": 0.181111475,
-      "median_ms": 0.1293685,
+      "mean_ms": 0.192900325,
+      "median_ms": 0.148587,
       "draft_calls": 56,
-      "draft_mean_ms": 1.0788343928571429
+      "draft_mean_ms": 1.1536626785714286
     },
     "cases": [
       {

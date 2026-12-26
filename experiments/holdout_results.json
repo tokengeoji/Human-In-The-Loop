@@ -1,0 +1,3105 @@
+{
+  "version": {
+    "engine": "8702cc6ea6e40e695d712dac6e6586823c5b6b2ae7044bf4ac2f0a5ed5c0f674",
+    "classifier": "28944f581d277638d093fe8810e4abe9f6590b36ce4bcd6401ef9be9374d22fa",
+    "runner": "de689aa9f70f648f3df1002547a09cd30d92a14b7bdaf1979275970e55dde064",
+    "app": "900ca376005cbc25309be8c819d48f094d6e2efd05ee5679a3e2efcb63db41a7",
+    "train": "474c6a8e39139e16f998a37cac7448144836db061f94ceff1b4cc1ac52dc5378",
+    "holdout": "97b8d4f709415abe11ad0807a002d2ff62ca5adf3ae62a0d2df5b4df2cf82536",
+    "gold": "1768a91c1ea543edba470d481caa0898e819f32125e9ef99ef62e70115743d89",
+    "overlap": [],
+    "python": "3.12.14",
+    "arch": "x86_64"
+  },
+  "C": {
+    "summary": {
+      "all": {
+        "target": 79,
+        "pred": 64,
+        "tp": 45,
+        "evidence": 45,
+        "uncertain": 49,
+        "exact_quote": 64,
+        "wrong_stage": 18,
+        "units": 21,
+        "precision": 0.703125,
+        "recall": 0.569620253164557,
+        "f1": 0.6293706293706294,
+        "evidence_precision": 0.703125,
+        "conflicts_correct": 19,
+        "conflicts_total": 20,
+        "conflicts_pos": 1,
+        "conflicts_tp": 0,
+        "conflicts_fp": 0,
+        "conflicts_errors": [
+          "C01"
+        ],
+        "conflicts_accuracy": 0.95,
+        "dates_and_conflicts_correct": 10
+      },
+      "application": {
+        "target": 16,
+        "pred": 16,
+        "tp": 12,
+        "evidence": 12,
+        "uncertain": 4,
+        "exact_quote": 16,
+        "wrong_stage": 4,
+        "units": 8,
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1": 0.75,
+        "evidence_precision": 0.75,
+        "conflicts_correct": 8,
+        "conflicts_total": 8,
+        "conflicts_pos": 0,
+        "conflicts_tp": 0,
+        "conflicts_fp": 0,
+        "conflicts_errors": [],
+        "conflicts_accuracy": 1.0,
+        "dates_and_conflicts_correct": 4
+      },
+      "submissions": {
+        "target": 63,
+        "pred": 48,
+        "tp": 33,
+        "evidence": 33,
+        "uncertain": 45,
+        "exact_quote": 48,
+        "wrong_stage": 14,
+        "units": 13,
+        "precision": 0.6875,
+        "recall": 0.5238095238095238,
+        "f1": 0.5945945945945946,
+        "evidence_precision": 0.6875,
+        "conflicts_correct": 11,
+        "conflicts_total": 12,
+        "conflicts_pos": 1,
+        "conflicts_tp": 0,
+        "conflicts_fp": 0,
+        "conflicts_errors": [
+          "C01"
+        ],
+        "conflicts_accuracy": 0.9166666666666666,
+        "dates_and_conflicts_correct": 6
+      },
+      "J": {
+        "target": 9,
+        "pred": 7,
+        "tp": 6,
+        "evidence": 6,
+        "uncertain": 7,
+        "exact_quote": 7,
+        "wrong_stage": 1,
+        "units": 2,
+        "precision": 0.8571428571428571,
+        "recall": 0.6666666666666666,
+        "f1": 0.75,
+        "evidence_precision": 0.8571428571428571,
+        "conflicts_correct": 2,
+        "conflicts_total": 2,
+        "conflicts_pos": 0,
+        "conflicts_tp": 0,
+        "conflicts_fp": 0,
+        "conflicts_errors": [],
+        "conflicts_accuracy": 1.0,
+        "dates_and_conflicts_correct": 2
+      },
+      "M": {
+        "target": 3,
+        "pred": 2,
+        "tp": 1,
+        "evidence": 1,
+        "uncertain": 4,
+        "exact_quote": 2,
+        "wrong_stage": 1,
+        "units": 2,
+        "precision": 0.5,
+        "recall": 0.3333333333333333,
+        "f1": 0.4,
+        "evidence_precision": 0.5,
+        "conflicts_correct": 1,
+        "conflicts_total": 1,
+        "conflicts_pos": 0,
+        "conflicts_tp": 0,
+        "conflicts_fp": 0,
+        "conflicts_errors": [],
+        "conflicts_accuracy": 1.0,
+        "dates_and_conflicts_correct": 0
+      },
+      "F": {
+        "target": 17,
+        "pred": 13,
+        "tp": 6,
+        "evidence": 6,
+        "uncertain": 13,
+        "exact_quote": 13,
+        "wrong_stage": 7,
+        "units": 4,
+        "precision": 0.46153846153846156,
+        "recall": 0.35294117647058826,
+        "f1": 0.4,
+        "evidence_precision": 0.46153846153846156,
+        "conflicts_correct": 4,
+        "conflicts_total": 4,
+        "conflicts_pos": 0,
+        "conflicts_tp": 0,
+        "conflicts_fp": 0,
+        "conflicts_errors": [],
+        "conflicts_accuracy": 1.0,
+        "dates_and_conflicts_correct": 1
+      },
+      "C": {
+        "target": 7,
+        "pred": 7,
+        "tp": 6,
+        "evidence": 6,
+        "uncertain": 4,
+        "exact_quote": 7,
+        "wrong_stage": 1,
+        "units": 2,
+        "precision": 0.8571428571428571,
+        "recall": 0.8571428571428571,
+        "f1": 0.8571428571428571,
+        "evidence_precision": 0.8571428571428571,
+        "conflicts_correct": 1,
+        "conflicts_total": 2,
+        "conflicts_pos": 1,
+        "conflicts_tp": 0,
+        "conflicts_fp": 0,
+        "conflicts_errors": [
+          "C01"
+        ],
+        "conflicts_accuracy": 0.5,
+        "dates_and_conflicts_correct": 1
+      },
+      "R": {
+        "target": 7,
+        "pred": 7,
+        "tp": 5,
+        "evidence": 5,
+        "uncertain": 6,
+        "exact_quote": 7,
+        "wrong_stage": 1,
+        "units": 2,
+        "precision": 0.7142857142857143,
+        "recall": 0.7142857142857143,
+        "f1": 0.7142857142857143,
+        "evidence_precision": 0.7142857142857143,
+        "conflicts_correct": 2,
+        "conflicts_total": 2,
+        "conflicts_pos": 0,
+        "conflicts_tp": 0,
+        "conflicts_fp": 0,
+        "conflicts_errors": [],
+        "conflicts_accuracy": 1.0,
+        "dates_and_conflicts_correct": 1
+      },
+      "W": {
+        "target": 14,
+        "pred": 9,
+        "tp": 4,
+        "evidence": 4,
+        "uncertain": 5,
+        "exact_quote": 9,
+        "wrong_stage": 5,
+        "units": 3,
+        "precision": 0.4444444444444444,
+        "recall": 0.2857142857142857,
+        "f1": 0.34782608695652173,
+        "evidence_precision": 0.4444444444444444,
+        "conflicts_correct": 3,
+        "conflicts_total": 3,
+        "conflicts_pos": 0,
+        "conflicts_tp": 0,
+        "conflicts_fp": 0,
+        "conflicts_errors": [],
+        "conflicts_accuracy": 1.0,
+        "dates_and_conflicts_correct": 1
+      },
+      "T": {
+        "target": 8,
+        "pred": 6,
+        "tp": 5,
+        "evidence": 5,
+        "uncertain": 6,
+        "exact_quote": 6,
+        "wrong_stage": 1,
+        "units": 2,
+        "precision": 0.8333333333333334,
+        "recall": 0.625,
+        "f1": 0.7142857142857143,
+        "evidence_precision": 0.8333333333333334,
+        "conflicts_correct": 2,
+        "conflicts_total": 2,
+        "conflicts_pos": 0,
+        "conflicts_tp": 0,
+        "conflicts_fp": 0,
+        "conflicts_errors": [],
+        "conflicts_accuracy": 1.0,
+        "dates_and_conflicts_correct": 1
+      },
+      "I": {
+        "target": 14,
+        "pred": 13,
+        "tp": 12,
+        "evidence": 12,
+        "uncertain": 4,
+        "exact_quote": 13,
+        "wrong_stage": 1,
+        "units": 4,
+        "precision": 0.9230769230769231,
+        "recall": 0.8571428571428571,
+        "f1": 0.8888888888888888,
+        "evidence_precision": 0.9230769230769231,
+        "conflicts_correct": 4,
+        "conflicts_total": 4,
+        "conflicts_pos": 0,
+        "conflicts_tp": 0,
+        "conflicts_fp": 0,
+        "conflicts_errors": [],
+        "conflicts_accuracy": 1.0,
+        "dates_and_conflicts_correct": 3
+      }
+    },
+    "cases": [
+      {
+        "exact_quote": 2,
+        "wrong_stage": 0,
+        "id": "J00",
+        "src": "J",
+        "target": 2,
+        "pred": 2,
+        "tp": 2,
+        "evidence": 2,
+        "missed": [],
+        "extra": [],
+        "need": [],
+        "flagged": [],
+        "dates_complete": true,
+        "predictions": [
+          [
+            1,
+            2,
+            "deadline",
+            "참가 신청",
+            "11.20 10:00"
+          ],
+          [
+            2,
+            2,
+            "deadline",
+            "참가 신청",
+            "11.20 10:00"
+          ]
+        ],
+        "uncertain": 0,
+        "ms": 160.263091
+      },
+      {
+        "exact_quote": 2,
+        "wrong_stage": 1,
+        "id": "M00",
+        "src": "M",
+        "target": 2,
+        "pred": 2,
+        "tp": 1,
+        "evidence": 1,
+        "missed": [
+          [
+            2,
+            "deadline",
+            "참가 신청",
+            "11.13 12:00"
+          ]
+        ],
+        "extra": [
+          [
+            2,
+            "deadline",
+            "공통",
+            "11.13 12:00"
+          ]
+        ],
+        "need": [],
+        "flagged": [],
+        "dates_complete": false,
+        "predictions": [
+          [
+            1,
+            2,
+            "deadline",
+            "참가 신청",
+            "11.13 12:00"
+          ],
+          [
+            2,
+            2,
+            "deadline",
+            "공통",
+            "11.13 12:00"
+          ]
+        ],
+        "uncertain": 1,
+        "ms": 4.700412
+      },
+      {
+        "exact_quote": 2,
+        "wrong_stage": 1,
+        "id": "F00",
+        "src": "F",
+        "target": 2,
+        "pred": 2,
+        "tp": 1,
+        "evidence": 1,
+        "missed": [
+          [
+            2,
+            "deadline",
+            "참가 신청",
+            "09.07 10:00"
+          ]
+        ],
+        "extra": [
+          [
+            2,
+            "deadline",
+            "공통",
+            "09.07 10:00"
+          ]
+        ],
+        "need": [],
+        "flagged": [],
+        "dates_complete": false,
+        "predictions": [
+          [
+            1,
+            2,
+            "deadline",
+            "참가 신청",
+            "09.07 10:00"
+          ],
+          [
+            2,
+            2,
+            "deadline",
+            "공통",
+            "09.07 10:00"
+          ]
+        ],
+        "uncertain": 1,
+        "ms": 2.986292
+      },
+      {
+        "exact_quote": 2,
+        "wrong_stage": 0,
+        "id": "C00",
+        "src": "C",
+        "target": 2,
+        "pred": 2,
+        "tp": 2,
+        "evidence": 2,
+        "missed": [],
+        "extra": [],
+        "need": [],
+        "flagged": [],
+        "dates_complete": true,
+        "predictions": [
+          [
+            1,
+            2,
+            "deadline",
+            "참가 신청",
+            "09.14 09:59"
+          ],
+          [
+            2,
+            2,
+            "deadline",
+            "참가 신청",
+            "09.14 09:59"
+          ]
+        ],
+        "uncertain": 0,
+        "ms": 2.608658
+      },
+      {
+        "exact_quote": 2,
+        "wrong_stage": 1,
+        "id": "R00",
+        "src": "R",
+        "target": 2,
+        "pred": 2,
+        "tp": 1,
+        "evidence": 1,
+        "missed": [
+          [
+            2,
+            "deadline",
+            "참가 신청",
+            "07.23 10:00"
+          ]
+        ],
+        "extra": [
+          [
+            2,
+            "deadline",
+            "공통",
+            "07.23 10:00"
+          ]
+        ],
+        "need": [],
+        "flagged": [],
+        "dates_complete": false,
+        "predictions": [
+          [
+            1,
+            2,
+            "deadline",
+            "참가 신청",
+            "07.23 10:00"
+          ],
+          [
+            2,
+            2,
+            "deadline",
+            "공통",
+            "07.23 10:00"
+          ]
+        ],
+        "uncertain": 1,
+        "ms": 4.025117
+      },
+      {
+        "exact_quote": 2,
+        "wrong_stage": 0,
+        "id": "W00",
+        "src": "W",
+        "target": 2,
+        "pred": 2,
+        "tp": 2,
+        "evidence": 2,
+        "missed": [],
+        "extra": [],
+        "need": [],
+        "flagged": [],
+        "dates_complete": true,
+        "predictions": [
+          [
+            1,
+            2,
+            "deadline",
+            "참가 신청",
+            "07.27 10:00"
+          ],
+          [
+            2,
+            2,
+            "deadline",
+            "참가 신청",
+            "07.27 10:00"
+          ]
+        ],
+        "uncertain": 0,
+        "ms": 4.083804
+      },
+      {
+        "exact_quote": 2,
+        "wrong_stage": 0,
+        "id": "T00",
+        "src": "T",
+        "target": 2,
+        "pred": 2,
+        "tp": 2,
+        "evidence": 2,
+        "missed": [],
+        "extra": [],
+        "need": [],
+        "flagged": [],
+        "dates_complete": true,
+        "predictions": [
+          [
+            1,
+            2,
+            "deadline",
+            "참가 신청",
+            "05.13 10:00"
+          ],
+          [
+            2,
+            2,
+            "deadline",
+            "참가 신청",
+            "05.13 10:00"
+          ]
+        ],
+        "uncertain": 0,
+        "ms": 4.53729
+      },
+      {
+        "exact_quote": 2,
+        "wrong_stage": 1,
+        "id": "I00",
+        "src": "I",
+        "target": 2,
+        "pred": 2,
+        "tp": 1,
+        "evidence": 1,
+        "missed": [
+          [
+            2,
+            "deadline",
+            "참가 신청",
+            "03.29 13:50"
+          ]
+        ],
+        "extra": [
+          [
+            2,
+            "deadline",
+            "공통",
+            "03.29 13:50"
+          ]
+        ],
+        "need": [],
+        "flagged": [],
+        "dates_complete": false,
+        "predictions": [
+          [
+            1,
+            2,
+            "deadline",
+            "참가 신청",
+            "03.29 13:50"
+          ],
+          [
+            2,
+            2,
+            "deadline",
+            "공통",
+            "03.29 13:50"
+          ]
+        ],
+        "uncertain": 1,
+        "ms": 3.544386
+      },
+      {
+        "exact_quote": 5,
+        "wrong_stage": 1,
+        "id": "J01",
+        "src": "J",
+        "target": 7,
+        "pred": 5,
+        "tp": 4,
+        "evidence": 4,
+        "missed": [
+          [
+            1,
+            "content",
+            "1차 기획서",
+            "구현 계획"
+          ],
+          [
+            1,
+            "content",
+            "1차 기획서",
+            "핵심 기능"
+          ],
+          [
+            1,
+            "content",
+            "1차 기획서",
+            "UX/UI 설계 방향"
+          ]
+        ],
+        "extra": [
+          [
+            1,
+            "content",
+            "공통",
+            "핵심 기능"
+          ]
+        ],
+        "need": [],
+        "flagged": [],
+        "dates_complete": true,
+        "predictions": [
+          [
+            1,
+            1,
+            "deadline",
+            "공통",
+            "11.20 10:00"
+          ],
+          [
+            2,
+            2,
+            "deadline",
+            "공통",
+            "11.20 10:00"
+          ],
+          [
+            1,
+            3,
+            "pages",
+            "1차 기획서",
+            15.0
+          ],
+          [
+            1,
+            5,
+            "content",
+            "공통",
+            "핵심 기능"
+          ],
+          [
+            1,
+            10,
+            "format",
+            "공통",
+            "ZIP"
+          ]
+        ],
+        "uncertain": 7,
+        "ms": 5.230562
+      },
+      {
+        "exact_quote": 0,
+        "wrong_stage": 0,
+        "id": "M01",
+        "src": "M",
+        "target": 1,
+        "pred": 0,
+        "tp": 0,
+        "evidence": 0,
+        "missed": [
+          [
+            1,
+            "format",
+            "참가 신청",
+            "WEBFORM"
+          ]
+        ],
+        "extra": [],
+        "need": null,
+        "flagged": [],
+        "dates_complete": true,
+        "predictions": [],
+        "uncertain": 3,
+        "ms": 2.162303
+      },
+      {
+        "exact_quote": 3,
+        "wrong_stage": 0,
+        "id": "F01",
+        "src": "F",
+        "target": 4,
+        "pred": 3,
+        "tp": 3,
+        "evidence": 3,
+        "missed": [
+          [
+            1,
+            "format",
+            "1차 기획서",
+            "PDF"
+          ]
+        ],
+        "extra": [],
+        "need": [],
+        "flagged": [],
+        "dates_complete": true,
+        "predictions": [
+          [
+            1,
+            2,
+            "deadline",
+            "1차 기획서",
+            "09.07 10:00"
+          ],
+          [
+            2,
+            2,
+            "deadline",
+            "1차 기획서",
+            "09.07 10:00"
+          ],
+          [
+            1,
+            7,
+            "format",
+            "1차 기획서",
+            "PDF"
+          ]
+        ],
+        "uncertain": 2,
+        "ms": 3.757301
+      },
+      {
+        "exact_quote": 4,
+        "wrong_stage": 4,
+        "id": "F02",
+        "src": "F",
+        "target": 5,
+        "pred": 4,
+        "tp": 0,
+        "evidence": 0,
+        "missed": [
+          [
+            1,
+            "deadline",
+            "3차 프로토타입",
+            "09.07 10:00"
+          ],
+          [
+            1,
+            "format",
+            "3차 프로토타입",
+            "PDF"
+          ],
+          [
+            1,
+            "link",
+            "3차 프로토타입",
+            "URL"
+          ],
+          [
+            1,
+            "link",
+            "3차 프로토타입",
+            "URL"
+          ],
+          [
+            2,
+            "deadline",
+            "3차 프로토타입",
+            "09.07 10:00"
+          ]
+        ],
+        "extra": [
+          [
+            1,
+            "deadline",
+            "공통",
+            "09.07 10:00"
+          ],
+          [
+            2,
+            "deadline",
+            "공통",
+            "09.07 10:00"
+          ],
+          [
+            1,
+            "link",
+            "공통",
+            "URL"
+          ],
+          [
+            1,
+            "link",
+            "공통",
+            "URL"
+          ]
+        ],
+        "need": [],
+        "flagged": [],
+        "dates_complete": false,
+        "predictions": [
+          [
+            1,
+            2,
+            "deadline",
+            "공통",
+            "09.07 10:00"
+          ],
+          [
+            2,
+            2,
+            "deadline",
+            "공통",
+            "09.07 10:00"
+          ],
+          [
+            1,
+            5,
+            "link",
+            "공통",
+            "URL"
+          ],
+          [
+            1,
+            7,
+            "link",
+            "공통",
+            "URL"
+          ]
+        ],
+        "uncertain": 5,
+        "ms": 3.622671
+      },
+      {
+        "exact_quote": 4,
+        "wrong_stage": 2,
+        "id": "F03",
+        "src": "F",
+        "target": 6,
+        "pred": 4,
+        "tp": 2,
+        "evidence": 2,
+        "missed": [
+          [
+            1,
+            "deadline",
+            "최종 발표자료",
+            "10.08 10:00"
+          ],
+          [
+            1,
+            "format",
+            "최종 발표자료",
+            "PDF"
+          ],
+          [
+            1,
+            "format",
+            "최종 발표자료",
+            "ZIP"
+          ],
+          [
+            2,
+            "deadline",
+            "최종 발표자료",
+            "10.08 10:00"
+          ]
+        ],
+        "extra": [
+          [
+            1,
+            "deadline",
+            "공통",
+            "10.08 10:00"
+          ],
+          [
+            2,
+            "deadline",
+            "공통",
+            "10.08 10:00"
+          ]
+        ],
+        "need": [],
+        "flagged": [],
+        "dates_complete": false,
+        "predictions": [
+          [
+            1,
+            3,
+            "deadline",
+            "공통",
+            "10.08 10:00"
+          ],
+          [
+            2,
+            2,
+            "deadline",
+            "공통",
+            "10.08 10:00"
+          ],
+          [
+            1,
+            5,
+            "format",
+            "최종 발표자료",
+            "PDF"
+          ],
+          [
+            1,
+            7,
+            "format",
+            "최종 발표자료",
+            "PDF"
+          ]
+        ],
+        "uncertain": 5,
+        "ms": 4.600869
+      },
+      {
+        "exact_quote": 5,
+        "wrong_stage": 1,
+        "id": "C01",
+        "src": "C",
+        "target": 5,
+        "pred": 5,
+        "tp": 4,
+        "evidence": 4,
+        "missed": [
+          [
+            1,
+            "deadline",
+            "1차 기획서",
+            "09.28 10:00"
+          ]
+        ],
+        "extra": [
+          [
+            1,
+            "deadline",
+            "공통",
+            "09.28 10:00"
+          ]
+        ],
+        "need": [
+          "1차 기획서"
+        ],
+        "flagged": [],
+        "dates_complete": false,
+        "predictions": [
+          [
+            1,
+            2,
+            "deadline",
+            "공통",
+            "09.28 10:00"
+          ],
+          [
+            1,
+            3,
+            "format",
+            "1차 기획서",
+            "PDF"
+          ],
+          [
+            1,
+            5,
+            "mb",
+            "1차 기획서",
+            20.0
+          ],
+          [
+            1,
+            5,
+            "pages",
+            "1차 기획서",
+            100.0
+          ],
+          [
+            2,
+            2,
+            "deadline",
+            "1차 기획서",
+            "09.28 09:59"
+          ]
+        ],
+        "uncertain": 4,
+        "ms": 5.623318
+      },
+      {
+        "exact_quote": 5,
+        "wrong_stage": 0,
+        "id": "R01",
+        "src": "R",
+        "target": 5,
+        "pred": 5,
+        "tp": 4,
+        "evidence": 4,
+        "missed": [
+          [
+            1,
+            "format",
+            "공통",
+            "PDF"
+          ]
+        ],
+        "extra": [
+          [
+            1,
+            "format",
+            "공통",
+            "ZIP"
+          ]
+        ],
+        "need": [],
+        "flagged": [],
+        "dates_complete": true,
+        "predictions": [
+          [
+            1,
+            4,
+            "format",
+            "공통",
+            "PDF"
+          ],
+          [
+            1,
+            5,
+            "format",
+            "공통",
+            "ZIP"
+          ],
+          [
+            1,
+            4,
+            "pages",
+            "공통",
+            15.0
+          ],
+          [
+            2,
+            2,
+            "deadline",
+            "공통",
+            "07.23 10:00"
+          ],
+          [
+            3,
+            2,
+            "deadline",
+            "공통",
+            "07.23 10:00"
+          ]
+        ],
+        "uncertain": 5,
+        "ms": 5.655289
+      },
+      {
+        "exact_quote": 3,
+        "wrong_stage": 1,
+        "id": "W01",
+        "src": "W",
+        "target": 6,
+        "pred": 3,
+        "tp": 2,
+        "evidence": 2,
+        "missed": [
+          [
+            1,
+            "deadline",
+            "1차 기획서",
+            "07.27 10:00"
+          ],
+          [
+            1,
+            "content",
+            "1차 기획서",
+            "제안 요약"
+          ],
+          [
+            1,
+            "content",
+            "1차 기획서",
+            "UX/UI 설계 방향"
+          ],
+          [
+            1,
+            "content",
+            "1차 기획서",
+            "사용자 시나리오"
+          ]
+        ],
+        "extra": [
+          [
+            1,
+            "deadline",
+            "공통",
+            "07.27 10:00"
+          ]
+        ],
+        "need": [],
+        "flagged": [],
+        "dates_complete": false,
+        "predictions": [
+          [
+            1,
+            2,
+            "deadline",
+            "공통",
+            "07.27 10:00"
+          ],
+          [
+            1,
+            3,
+            "format",
+            "1차 기획서",
+            "PDF"
+          ],
+          [
+            2,
+            2,
+            "deadline",
+            "1차 기획서",
+            "07.27 10:00"
+          ]
+        ],
+        "uncertain": 1,
+        "ms": 3.061503
+      },
+      {
+        "exact_quote": 4,
+        "wrong_stage": 4,
+        "id": "W02",
+        "src": "W",
+        "target": 6,
+        "pred": 4,
+        "tp": 0,
+        "evidence": 0,
+        "missed": [
+          [
+            1,
+            "deadline",
+            "3차 프로토타입",
+            "08.03 10:00"
+          ],
+          [
+            1,
+            "link",
+            "3차 프로토타입",
+            "URL"
+          ],
+          [
+            1,
+            "link",
+            "3차 프로토타입",
+            "URL"
+          ],
+          [
+            1,
+            "link",
+            "3차 프로토타입",
+            "URL"
+          ],
+          [
+            2,
+            "link",
+            "3차 프로토타입",
+            "URL"
+          ],
+          [
+            2,
+            "deadline",
+            "3차 프로토타입",
+            "08.03 10:00"
+          ]
+        ],
+        "extra": [
+          [
+            1,
+            "deadline",
+            "공통",
+            "08.03 10:00"
+          ],
+          [
+            2,
+            "deadline",
+            "공통",
+            "08.03 10:00"
+          ],
+          [
+            1,
+            "link",
+            "공통",
+            "URL"
+          ],
+          [
+            2,
+            "link",
+            "공통",
+            "URL"
+          ]
+        ],
+        "need": [],
+        "flagged": [],
+        "dates_complete": false,
+        "predictions": [
+          [
+            1,
+            2,
+            "deadline",
+            "공통",
+            "08.03 10:00"
+          ],
+          [
+            2,
+            2,
+            "deadline",
+            "공통",
+            "08.03 10:00"
+          ],
+          [
+            1,
+            4,
+            "link",
+            "공통",
+            "URL"
+          ],
+          [
+            2,
+            1,
+            "link",
+            "공통",
+            "URL"
+          ]
+        ],
+        "uncertain": 4,
+        "ms": 5.225011
+      },
+      {
+        "exact_quote": 4,
+        "wrong_stage": 1,
+        "id": "T01",
+        "src": "T",
+        "target": 6,
+        "pred": 4,
+        "tp": 3,
+        "evidence": 3,
+        "missed": [
+          [
+            1,
+            "deadline",
+            "1차 기획서",
+            "05.13 10:00"
+          ],
+          [
+            1,
+            "content",
+            "1차 기획서",
+            "제안 요약"
+          ],
+          [
+            1,
+            "format",
+            "1차 기획서",
+            "WEBFORM"
+          ]
+        ],
+        "extra": [
+          [
+            1,
+            "deadline",
+            "공통",
+            "05.13 10:00"
+          ]
+        ],
+        "need": [],
+        "flagged": [],
+        "dates_complete": false,
+        "predictions": [
+          [
+            1,
+            4,
+            "deadline",
+            "공통",
+            "05.13 10:00"
+          ],
+          [
+            1,
+            8,
+            "format",
+            "1차 기획서",
+            "PDF"
+          ],
+          [
+            1,
+            10,
+            "format",
+            "1차 기획서",
+            "PDF"
+          ],
+          [
+            2,
+            2,
+            "deadline",
+            "1차 기획서",
+            "05.13 10:00"
+          ]
+        ],
+        "uncertain": 6,
+        "ms": 4.07185
+      },
+      {
+        "exact_quote": 4,
+        "wrong_stage": 0,
+        "id": "I01",
+        "src": "I",
+        "target": 5,
+        "pred": 4,
+        "tp": 4,
+        "evidence": 4,
+        "missed": [
+          [
+            1,
+            "format",
+            "1차 기획서",
+            "WEBFORM"
+          ]
+        ],
+        "extra": [],
+        "need": [],
+        "flagged": [],
+        "dates_complete": true,
+        "predictions": [
+          [
+            1,
+            2,
+            "content",
+            "1차 기획서",
+            "문제 정의 및 근거"
+          ],
+          [
+            1,
+            2,
+            "content",
+            "1차 기획서",
+            "구현 계획"
+          ],
+          [
+            2,
+            2,
+            "deadline",
+            "1차 기획서",
+            "03.29 10:00"
+          ],
+          [
+            3,
+            2,
+            "deadline",
+            "1차 기획서",
+            "03.29 10:00"
+          ]
+        ],
+        "uncertain": 0,
+        "ms": 5.573476
+      },
+      {
+        "exact_quote": 3,
+        "wrong_stage": 0,
+        "id": "I02",
+        "src": "I",
+        "target": 3,
+        "pred": 3,
+        "tp": 3,
+        "evidence": 3,
+        "missed": [],
+        "extra": [],
+        "need": [],
+        "flagged": [],
+        "dates_complete": true,
+        "predictions": [
+          [
+            1,
+            2,
+            "link",
+            "공통",
+            "URL"
+          ],
+          [
+            2,
+            2,
+            "deadline",
+            "공통",
+            "03.29 15:13"
+          ],
+          [
+            3,
+            2,
+            "deadline",
+            "공통",
+            "03.29 15:13"
+          ]
+        ],
+        "uncertain": 3,
+        "ms": 8.308195
+      },
+      {
+        "exact_quote": 4,
+        "wrong_stage": 0,
+        "id": "I03",
+        "src": "I",
+        "target": 4,
+        "pred": 4,
+        "tp": 4,
+        "evidence": 4,
+        "missed": [],
+        "extra": [],
+        "need": [],
+        "flagged": [],
+        "dates_complete": true,
+        "predictions": [
+          [
+            1,
+            1,
+            "format",
+            "최종 발표자료",
+            "PDF"
+          ],
+          [
+            1,
+            2,
+            "format",
+            "최종 발표자료",
+            "PDF"
+          ],
+          [
+            2,
+            2,
+            "deadline",
+            "최종 발표자료",
+            "03.29 16:00"
+          ],
+          [
+            3,
+            2,
+            "deadline",
+            "최종 발표자료",
+            "03.29 16:00"
+          ]
+        ],
+        "uncertain": 0,
+        "ms": 4.243427
+      }
+    ],
+    "omissions": {
+      "tp": 5,
+      "fp": 1,
+      "tn": 10,
+      "fn": 10,
+      "unscoped_warnings": 0,
+      "details": [
+        {
+          "case": "J01",
+          "name": "가상초안1.md",
+          "ms": 4.983622,
+          "missed": [
+            "UX/UI 설계 방향"
+          ],
+          "false_alarms": [],
+          "out_of_scope": [],
+          "expected": [
+            "UX/UI 설계 방향"
+          ]
+        },
+        {
+          "case": "J01",
+          "name": "가상초안2.md",
+          "ms": 4.526598,
+          "missed": [
+            "구현 계획"
+          ],
+          "false_alarms": [],
+          "out_of_scope": [],
+          "expected": [
+            "구현 계획",
+            "핵심 기능"
+          ]
+        },
+        {
+          "case": "J01",
+          "name": "가상초안3.md",
+          "ms": 5.453591,
+          "missed": [
+            "UX/UI 설계 방향",
+            "구현 계획"
+          ],
+          "false_alarms": [],
+          "out_of_scope": [],
+          "expected": [
+            "UX/UI 설계 방향",
+            "구현 계획",
+            "핵심 기능"
+          ]
+        },
+        {
+          "case": "W01",
+          "name": "가상초안4.md",
+          "ms": 3.440437,
+          "missed": [
+            "UX/UI 설계 방향"
+          ],
+          "false_alarms": [],
+          "out_of_scope": [],
+          "expected": [
+            "UX/UI 설계 방향"
+          ]
+        },
+        {
+          "case": "W01",
+          "name": "가상초안5.md",
+          "ms": 3.657594,
+          "missed": [
+            "제안 요약"
+          ],
+          "false_alarms": [],
+          "out_of_scope": [],
+          "expected": [
+            "제안 요약"
+          ]
+        },
+        {
+          "case": "W01",
+          "name": "가상초안6.md",
+          "ms": 4.075547,
+          "missed": [
+            "UX/UI 설계 방향",
+            "사용자 시나리오",
+            "제안 요약"
+          ],
+          "false_alarms": [],
+          "out_of_scope": [],
+          "expected": [
+            "UX/UI 설계 방향",
+            "사용자 시나리오",
+            "제안 요약"
+          ]
+        },
+        {
+          "case": "T01",
+          "name": "가상초안7.md",
+          "ms": 4.870308,
+          "missed": [],
+          "false_alarms": [],
+          "out_of_scope": [],
+          "expected": []
+        },
+        {
+          "case": "T01",
+          "name": "가상초안8.md",
+          "ms": 4.129282,
+          "missed": [
+            "제안 요약"
+          ],
+          "false_alarms": [],
+          "out_of_scope": [],
+          "expected": [
+            "제안 요약"
+          ]
+        },
+        {
+          "case": "I01",
+          "name": "가상초안9.md",
+          "ms": 4.559044,
+          "missed": [],
+          "false_alarms": [],
+          "out_of_scope": [],
+          "expected": []
+        },
+        {
+          "case": "I01",
+          "name": "가상초안10.md",
+          "ms": 4.145558,
+          "missed": [],
+          "false_alarms": [
+            "문제 정의 및 근거"
+          ],
+          "out_of_scope": [],
+          "expected": [
+            "구현 계획"
+          ]
+        },
+        {
+          "case": "I01",
+          "name": "가상초안11.md",
+          "ms": 4.201919,
+          "missed": [],
+          "false_alarms": [],
+          "out_of_scope": [],
+          "expected": [
+            "구현 계획",
+            "문제 정의 및 근거"
+          ]
+        }
+      ],
+      "recall": 0.3333333333333333,
+      "fpr": 0.09090909090909091,
+      "avg_ms": 4.367590909090909
+    },
+    "timing": {
+      "first_ms": 160.263091,
+      "mean_with_first": 11.804039285714286,
+      "mean_other_ms": 4.3810867,
+      "median_ms": 4.243427
+    }
+  },
+  "rules": {
+    "summary": {
+      "all": {
+        "target": 79,
+        "pred": 48,
+        "tp": 38,
+        "evidence": 38,
+        "uncertain": 34,
+        "exact_quote": 48,
+        "wrong_stage": 9,
+        "units": 21,
+        "precision": 0.7916666666666666,
+        "recall": 0.4810126582278481,
+        "f1": 0.5984251968503937,
+        "evidence_precision": 0.7916666666666666,
+        "conflicts_correct": 19,
+        "conflicts_total": 20,
+        "conflicts_pos": 1,
+        "conflicts_tp": 0,
+        "conflicts_fp": 0,
+        "conflicts_errors": [
+          "C01"
+        ],
+        "conflicts_accuracy": 0.95,
+        "dates_and_conflicts_correct": 7
+      },
+      "application": {
+        "target": 16,
+        "pred": 12,
+        "tp": 12,
+        "evidence": 12,
+        "uncertain": 1,
+        "exact_quote": 12,
+        "wrong_stage": 0,
+        "units": 8,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "evidence_precision": 1.0,
+        "conflicts_correct": 8,
+        "conflicts_total": 8,
+        "conflicts_pos": 0,
+        "conflicts_tp": 0,
+        "conflicts_fp": 0,
+        "conflicts_errors": [],
+        "conflicts_accuracy": 1.0,
+        "dates_and_conflicts_correct": 4
+      },
+      "submissions": {
+        "target": 63,
+        "pred": 36,
+        "tp": 26,
+        "evidence": 26,
+        "uncertain": 33,
+        "exact_quote": 36,
+        "wrong_stage": 9,
+        "units": 13,
+        "precision": 0.7222222222222222,
+        "recall": 0.4126984126984127,
+        "f1": 0.5252525252525253,
+        "evidence_precision": 0.7222222222222222,
+        "conflicts_correct": 11,
+        "conflicts_total": 12,
+        "conflicts_pos": 1,
+        "conflicts_tp": 0,
+        "conflicts_fp": 0,
+        "conflicts_errors": [
+          "C01"
+        ],
+        "conflicts_accuracy": 0.9166666666666666,
+        "dates_and_conflicts_correct": 3
+      },
+      "J": {
+        "target": 9,
+        "pred": 5,
+        "tp": 5,
+        "evidence": 5,
+        "uncertain": 4,
+        "exact_quote": 5,
+        "wrong_stage": 0,
+        "units": 2,
+        "precision": 1.0,
+        "recall": 0.5555555555555556,
+        "f1": 0.7142857142857143,
+        "evidence_precision": 1.0,
+        "conflicts_correct": 2,
+        "conflicts_total": 2,
+        "conflicts_pos": 0,
+        "conflicts_tp": 0,
+        "conflicts_fp": 0,
+        "conflicts_errors": [],
+        "conflicts_accuracy": 1.0,
+        "dates_and_conflicts_correct": 1
+      },
+      "M": {
+        "target": 3,
+        "pred": 1,
+        "tp": 1,
+        "evidence": 1,
+        "uncertain": 3,
+        "exact_quote": 1,
+        "wrong_stage": 0,
+        "units": 2,
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1": 0.5,
+        "evidence_precision": 1.0,
+        "conflicts_correct": 1,
+        "conflicts_total": 1,
+        "conflicts_pos": 0,
+        "conflicts_tp": 0,
+        "conflicts_fp": 0,
+        "conflicts_errors": [],
+        "conflicts_accuracy": 1.0,
+        "dates_and_conflicts_correct": 0
+      },
+      "F": {
+        "target": 17,
+        "pred": 9,
+        "tp": 6,
+        "evidence": 6,
+        "uncertain": 11,
+        "exact_quote": 9,
+        "wrong_stage": 3,
+        "units": 4,
+        "precision": 0.6666666666666666,
+        "recall": 0.35294117647058826,
+        "f1": 0.46153846153846156,
+        "evidence_precision": 0.6666666666666666,
+        "conflicts_correct": 4,
+        "conflicts_total": 4,
+        "conflicts_pos": 0,
+        "conflicts_tp": 0,
+        "conflicts_fp": 0,
+        "conflicts_errors": [],
+        "conflicts_accuracy": 1.0,
+        "dates_and_conflicts_correct": 1
+      },
+      "C": {
+        "target": 7,
+        "pred": 7,
+        "tp": 6,
+        "evidence": 6,
+        "uncertain": 2,
+        "exact_quote": 7,
+        "wrong_stage": 1,
+        "units": 2,
+        "precision": 0.8571428571428571,
+        "recall": 0.8571428571428571,
+        "f1": 0.8571428571428571,
+        "evidence_precision": 0.8571428571428571,
+        "conflicts_correct": 1,
+        "conflicts_total": 2,
+        "conflicts_pos": 1,
+        "conflicts_tp": 0,
+        "conflicts_fp": 0,
+        "conflicts_errors": [
+          "C01"
+        ],
+        "conflicts_accuracy": 0.5,
+        "dates_and_conflicts_correct": 1
+      },
+      "R": {
+        "target": 7,
+        "pred": 4,
+        "tp": 3,
+        "evidence": 3,
+        "uncertain": 5,
+        "exact_quote": 4,
+        "wrong_stage": 0,
+        "units": 2,
+        "precision": 0.75,
+        "recall": 0.42857142857142855,
+        "f1": 0.5454545454545454,
+        "evidence_precision": 0.75,
+        "conflicts_correct": 2,
+        "conflicts_total": 2,
+        "conflicts_pos": 0,
+        "conflicts_tp": 0,
+        "conflicts_fp": 0,
+        "conflicts_errors": [],
+        "conflicts_accuracy": 1.0,
+        "dates_and_conflicts_correct": 0
+      },
+      "W": {
+        "target": 14,
+        "pred": 8,
+        "tp": 4,
+        "evidence": 4,
+        "uncertain": 3,
+        "exact_quote": 8,
+        "wrong_stage": 4,
+        "units": 3,
+        "precision": 0.5,
+        "recall": 0.2857142857142857,
+        "f1": 0.36363636363636365,
+        "evidence_precision": 0.5,
+        "conflicts_correct": 3,
+        "conflicts_total": 3,
+        "conflicts_pos": 0,
+        "conflicts_tp": 0,
+        "conflicts_fp": 0,
+        "conflicts_errors": [],
+        "conflicts_accuracy": 1.0,
+        "dates_and_conflicts_correct": 1
+      },
+      "T": {
+        "target": 8,
+        "pred": 6,
+        "tp": 5,
+        "evidence": 5,
+        "uncertain": 3,
+        "exact_quote": 6,
+        "wrong_stage": 1,
+        "units": 2,
+        "precision": 0.8333333333333334,
+        "recall": 0.625,
+        "f1": 0.7142857142857143,
+        "evidence_precision": 0.8333333333333334,
+        "conflicts_correct": 2,
+        "conflicts_total": 2,
+        "conflicts_pos": 0,
+        "conflicts_tp": 0,
+        "conflicts_fp": 0,
+        "conflicts_errors": [],
+        "conflicts_accuracy": 1.0,
+        "dates_and_conflicts_correct": 1
+      },
+      "I": {
+        "target": 14,
+        "pred": 8,
+        "tp": 8,
+        "evidence": 8,
+        "uncertain": 3,
+        "exact_quote": 8,
+        "wrong_stage": 0,
+        "units": 4,
+        "precision": 1.0,
+        "recall": 0.5714285714285714,
+        "f1": 0.7272727272727273,
+        "evidence_precision": 1.0,
+        "conflicts_correct": 4,
+        "conflicts_total": 4,
+        "conflicts_pos": 0,
+        "conflicts_tp": 0,
+        "conflicts_fp": 0,
+        "conflicts_errors": [],
+        "conflicts_accuracy": 1.0,
+        "dates_and_conflicts_correct": 2
+      }
+    },
+    "cases": [
+      {
+        "exact_quote": 2,
+        "wrong_stage": 0,
+        "id": "J00",
+        "src": "J",
+        "target": 2,
+        "pred": 2,
+        "tp": 2,
+        "evidence": 2,
+        "missed": [],
+        "extra": [],
+        "need": [],
+        "flagged": [],
+        "dates_complete": true,
+        "predictions": [
+          [
+            1,
+            2,
+            "deadline",
+            "참가 신청",
+            "11.20 10:00"
+          ],
+          [
+            2,
+            2,
+            "deadline",
+            "참가 신청",
+            "11.20 10:00"
+          ]
+        ],
+        "uncertain": 0,
+        "ms": 0.252257
+      },
+      {
+        "exact_quote": 1,
+        "wrong_stage": 0,
+        "id": "M00",
+        "src": "M",
+        "target": 2,
+        "pred": 1,
+        "tp": 1,
+        "evidence": 1,
+        "missed": [
+          [
+            2,
+            "deadline",
+            "참가 신청",
+            "11.13 12:00"
+          ]
+        ],
+        "extra": [],
+        "need": [],
+        "flagged": [],
+        "dates_complete": false,
+        "predictions": [
+          [
+            1,
+            2,
+            "deadline",
+            "참가 신청",
+            "11.13 12:00"
+          ]
+        ],
+        "uncertain": 1,
+        "ms": 0.29179
+      },
+      {
+        "exact_quote": 1,
+        "wrong_stage": 0,
+        "id": "F00",
+        "src": "F",
+        "target": 2,
+        "pred": 1,
+        "tp": 1,
+        "evidence": 1,
+        "missed": [
+          [
+            2,
+            "deadline",
+            "참가 신청",
+            "09.07 10:00"
+          ]
+        ],
+        "extra": [],
+        "need": [],
+        "flagged": [],
+        "dates_complete": false,
+        "predictions": [
+          [
+            1,
+            2,
+            "deadline",
+            "참가 신청",
+            "09.07 10:00"
+          ]
+        ],
+        "uncertain": 0,
+        "ms": 0.1733
+      },
+      {
+        "exact_quote": 2,
+        "wrong_stage": 0,
+        "id": "C00",
+        "src": "C",
+        "target": 2,
+        "pred": 2,
+        "tp": 2,
+        "evidence": 2,
+        "missed": [],
+        "extra": [],
+        "need": [],
+        "flagged": [],
+        "dates_complete": true,
+        "predictions": [
+          [
+            1,
+            2,
+            "deadline",
+            "참가 신청",
+            "09.14 09:59"
+          ],
+          [
+            2,
+            2,
+            "deadline",
+            "참가 신청",
+            "09.14 09:59"
+          ]
+        ],
+        "uncertain": 0,
+        "ms": 0.179675
+      },
+      {
+        "exact_quote": 1,
+        "wrong_stage": 0,
+        "id": "R00",
+        "src": "R",
+        "target": 2,
+        "pred": 1,
+        "tp": 1,
+        "evidence": 1,
+        "missed": [
+          [
+            2,
+            "deadline",
+            "참가 신청",
+            "07.23 10:00"
+          ]
+        ],
+        "extra": [],
+        "need": [],
+        "flagged": [],
+        "dates_complete": false,
+        "predictions": [
+          [
+            1,
+            2,
+            "deadline",
+            "참가 신청",
+            "07.23 10:00"
+          ]
+        ],
+        "uncertain": 0,
+        "ms": 0.159436
+      },
+      {
+        "exact_quote": 2,
+        "wrong_stage": 0,
+        "id": "W00",
+        "src": "W",
+        "target": 2,
+        "pred": 2,
+        "tp": 2,
+        "evidence": 2,
+        "missed": [],
+        "extra": [],
+        "need": [],
+        "flagged": [],
+        "dates_complete": true,
+        "predictions": [
+          [
+            1,
+            2,
+            "deadline",
+            "참가 신청",
+            "07.27 10:00"
+          ],
+          [
+            2,
+            2,
+            "deadline",
+            "참가 신청",
+            "07.27 10:00"
+          ]
+        ],
+        "uncertain": 0,
+        "ms": 0.177236
+      },
+      {
+        "exact_quote": 2,
+        "wrong_stage": 0,
+        "id": "T00",
+        "src": "T",
+        "target": 2,
+        "pred": 2,
+        "tp": 2,
+        "evidence": 2,
+        "missed": [],
+        "extra": [],
+        "need": [],
+        "flagged": [],
+        "dates_complete": true,
+        "predictions": [
+          [
+            1,
+            2,
+            "deadline",
+            "참가 신청",
+            "05.13 10:00"
+          ],
+          [
+            2,
+            2,
+            "deadline",
+            "참가 신청",
+            "05.13 10:00"
+          ]
+        ],
+        "uncertain": 0,
+        "ms": 0.194255
+      },
+      {
+        "exact_quote": 1,
+        "wrong_stage": 0,
+        "id": "I00",
+        "src": "I",
+        "target": 2,
+        "pred": 1,
+        "tp": 1,
+        "evidence": 1,
+        "missed": [
+          [
+            2,
+            "deadline",
+            "참가 신청",
+            "03.29 13:50"
+          ]
+        ],
+        "extra": [],
+        "need": [],
+        "flagged": [],
+        "dates_complete": false,
+        "predictions": [
+          [
+            1,
+            2,
+            "deadline",
+            "참가 신청",
+            "03.29 13:50"
+          ]
+        ],
+        "uncertain": 0,
+        "ms": 0.210756
+      },
+      {
+        "exact_quote": 3,
+        "wrong_stage": 0,
+        "id": "J01",
+        "src": "J",
+        "target": 7,
+        "pred": 3,
+        "tp": 3,
+        "evidence": 3,
+        "missed": [
+          [
+            1,
+            "content",
+            "1차 기획서",
+            "구현 계획"
+          ],
+          [
+            1,
+            "content",
+            "1차 기획서",
+            "핵심 기능"
+          ],
+          [
+            1,
+            "content",
+            "1차 기획서",
+            "UX/UI 설계 방향"
+          ],
+          [
+            2,
+            "deadline",
+            "공통",
+            "11.20 10:00"
+          ]
+        ],
+        "extra": [],
+        "need": [],
+        "flagged": [],
+        "dates_complete": false,
+        "predictions": [
+          [
+            1,
+            1,
+            "deadline",
+            "공통",
+            "11.20 10:00"
+          ],
+          [
+            1,
+            3,
+            "pages",
+            "1차 기획서",
+            15.0
+          ],
+          [
+            1,
+            10,
+            "format",
+            "공통",
+            "ZIP"
+          ]
+        ],
+        "uncertain": 4,
+        "ms": 0.910619
+      },
+      {
+        "exact_quote": 0,
+        "wrong_stage": 0,
+        "id": "M01",
+        "src": "M",
+        "target": 1,
+        "pred": 0,
+        "tp": 0,
+        "evidence": 0,
+        "missed": [
+          [
+            1,
+            "format",
+            "참가 신청",
+            "WEBFORM"
+          ]
+        ],
+        "extra": [],
+        "need": null,
+        "flagged": [],
+        "dates_complete": true,
+        "predictions": [],
+        "uncertain": 2,
+        "ms": 0.181903
+      },
+      {
+        "exact_quote": 3,
+        "wrong_stage": 0,
+        "id": "F01",
+        "src": "F",
+        "target": 4,
+        "pred": 3,
+        "tp": 3,
+        "evidence": 3,
+        "missed": [
+          [
+            1,
+            "format",
+            "1차 기획서",
+            "PDF"
+          ]
+        ],
+        "extra": [],
+        "need": [],
+        "flagged": [],
+        "dates_complete": true,
+        "predictions": [
+          [
+            1,
+            2,
+            "deadline",
+            "1차 기획서",
+            "09.07 10:00"
+          ],
+          [
+            2,
+            2,
+            "deadline",
+            "1차 기획서",
+            "09.07 10:00"
+          ],
+          [
+            1,
+            7,
+            "format",
+            "1차 기획서",
+            "PDF"
+          ]
+        ],
+        "uncertain": 1,
+        "ms": 0.430595
+      },
+      {
+        "exact_quote": 2,
+        "wrong_stage": 2,
+        "id": "F02",
+        "src": "F",
+        "target": 5,
+        "pred": 2,
+        "tp": 0,
+        "evidence": 0,
+        "missed": [
+          [
+            1,
+            "deadline",
+            "3차 프로토타입",
+            "09.07 10:00"
+          ],
+          [
+            1,
+            "format",
+            "3차 프로토타입",
+            "PDF"
+          ],
+          [
+            1,
+            "link",
+            "3차 프로토타입",
+            "URL"
+          ],
+          [
+            1,
+            "link",
+            "3차 프로토타입",
+            "URL"
+          ],
+          [
+            2,
+            "deadline",
+            "3차 프로토타입",
+            "09.07 10:00"
+          ]
+        ],
+        "extra": [
+          [
+            1,
+            "deadline",
+            "공통",
+            "09.07 10:00"
+          ],
+          [
+            1,
+            "link",
+            "공통",
+            "URL"
+          ]
+        ],
+        "need": [],
+        "flagged": [],
+        "dates_complete": false,
+        "predictions": [
+          [
+            1,
+            2,
+            "deadline",
+            "공통",
+            "09.07 10:00"
+          ],
+          [
+            1,
+            7,
+            "link",
+            "공통",
+            "URL"
+          ]
+        ],
+        "uncertain": 5,
+        "ms": 0.345876
+      },
+      {
+        "exact_quote": 3,
+        "wrong_stage": 1,
+        "id": "F03",
+        "src": "F",
+        "target": 6,
+        "pred": 3,
+        "tp": 2,
+        "evidence": 2,
+        "missed": [
+          [
+            1,
+            "deadline",
+            "최종 발표자료",
+            "10.08 10:00"
+          ],
+          [
+            1,
+            "format",
+            "최종 발표자료",
+            "PDF"
+          ],
+          [
+            1,
+            "format",
+            "최종 발표자료",
+            "ZIP"
+          ],
+          [
+            2,
+            "deadline",
+            "최종 발표자료",
+            "10.08 10:00"
+          ]
+        ],
+        "extra": [
+          [
+            1,
+            "deadline",
+            "공통",
+            "10.08 10:00"
+          ]
+        ],
+        "need": [],
+        "flagged": [],
+        "dates_complete": false,
+        "predictions": [
+          [
+            1,
+            3,
+            "deadline",
+            "공통",
+            "10.08 10:00"
+          ],
+          [
+            1,
+            5,
+            "format",
+            "최종 발표자료",
+            "PDF"
+          ],
+          [
+            1,
+            7,
+            "format",
+            "최종 발표자료",
+            "PDF"
+          ]
+        ],
+        "uncertain": 5,
+        "ms": 0.320263
+      },
+      {
+        "exact_quote": 5,
+        "wrong_stage": 1,
+        "id": "C01",
+        "src": "C",
+        "target": 5,
+        "pred": 5,
+        "tp": 4,
+        "evidence": 4,
+        "missed": [
+          [
+            1,
+            "deadline",
+            "1차 기획서",
+            "09.28 10:00"
+          ]
+        ],
+        "extra": [
+          [
+            1,
+            "deadline",
+            "공통",
+            "09.28 10:00"
+          ]
+        ],
+        "need": [
+          "1차 기획서"
+        ],
+        "flagged": [],
+        "dates_complete": false,
+        "predictions": [
+          [
+            1,
+            2,
+            "deadline",
+            "공통",
+            "09.28 10:00"
+          ],
+          [
+            1,
+            3,
+            "format",
+            "1차 기획서",
+            "PDF"
+          ],
+          [
+            1,
+            5,
+            "mb",
+            "1차 기획서",
+            20.0
+          ],
+          [
+            1,
+            5,
+            "pages",
+            "1차 기획서",
+            100.0
+          ],
+          [
+            2,
+            2,
+            "deadline",
+            "1차 기획서",
+            "09.28 09:59"
+          ]
+        ],
+        "uncertain": 2,
+        "ms": 0.785438
+      },
+      {
+        "exact_quote": 3,
+        "wrong_stage": 0,
+        "id": "R01",
+        "src": "R",
+        "target": 5,
+        "pred": 3,
+        "tp": 2,
+        "evidence": 2,
+        "missed": [
+          [
+            1,
+            "format",
+            "공통",
+            "PDF"
+          ],
+          [
+            2,
+            "deadline",
+            "공통",
+            "07.23 10:00"
+          ],
+          [
+            3,
+            "deadline",
+            "공통",
+            "07.23 10:00"
+          ]
+        ],
+        "extra": [
+          [
+            1,
+            "format",
+            "공통",
+            "ZIP"
+          ]
+        ],
+        "need": [],
+        "flagged": [],
+        "dates_complete": false,
+        "predictions": [
+          [
+            1,
+            4,
+            "format",
+            "공통",
+            "PDF"
+          ],
+          [
+            1,
+            5,
+            "format",
+            "공통",
+            "ZIP"
+          ],
+          [
+            1,
+            4,
+            "pages",
+            "공통",
+            15.0
+          ]
+        ],
+        "uncertain": 5,
+        "ms": 0.537767
+      },
+      {
+        "exact_quote": 3,
+        "wrong_stage": 1,
+        "id": "W01",
+        "src": "W",
+        "target": 6,
+        "pred": 3,
+        "tp": 2,
+        "evidence": 2,
+        "missed": [
+          [
+            1,
+            "deadline",
+            "1차 기획서",
+            "07.27 10:00"
+          ],
+          [
+            1,
+            "content",
+            "1차 기획서",
+            "제안 요약"
+          ],
+          [
+            1,
+            "content",
+            "1차 기획서",
+            "UX/UI 설계 방향"
+          ],
+          [
+            1,
+            "content",
+            "1차 기획서",
+            "사용자 시나리오"
+          ]
+        ],
+        "extra": [
+          [
+            1,
+            "deadline",
+            "공통",
+            "07.27 10:00"
+          ]
+        ],
+        "need": [],
+        "flagged": [],
+        "dates_complete": false,
+        "predictions": [
+          [
+            1,
+            2,
+            "deadline",
+            "공통",
+            "07.27 10:00"
+          ],
+          [
+            1,
+            3,
+            "format",
+            "1차 기획서",
+            "PDF"
+          ],
+          [
+            2,
+            2,
+            "deadline",
+            "1차 기획서",
+            "07.27 10:00"
+          ]
+        ],
+        "uncertain": 0,
+        "ms": 0.353292
+      },
+      {
+        "exact_quote": 3,
+        "wrong_stage": 3,
+        "id": "W02",
+        "src": "W",
+        "target": 6,
+        "pred": 3,
+        "tp": 0,
+        "evidence": 0,
+        "missed": [
+          [
+            1,
+            "deadline",
+            "3차 프로토타입",
+            "08.03 10:00"
+          ],
+          [
+            1,
+            "link",
+            "3차 프로토타입",
+            "URL"
+          ],
+          [
+            1,
+            "link",
+            "3차 프로토타입",
+            "URL"
+          ],
+          [
+            1,
+            "link",
+            "3차 프로토타입",
+            "URL"
+          ],
+          [
+            2,
+            "link",
+            "3차 프로토타입",
+            "URL"
+          ],
+          [
+            2,
+            "deadline",
+            "3차 프로토타입",
+            "08.03 10:00"
+          ]
+        ],
+        "extra": [
+          [
+            1,
+            "deadline",
+            "공통",
+            "08.03 10:00"
+          ],
+          [
+            1,
+            "link",
+            "공통",
+            "URL"
+          ],
+          [
+            2,
+            "link",
+            "공통",
+            "URL"
+          ]
+        ],
+        "need": [],
+        "flagged": [],
+        "dates_complete": false,
+        "predictions": [
+          [
+            1,
+            2,
+            "deadline",
+            "공통",
+            "08.03 10:00"
+          ],
+          [
+            1,
+            4,
+            "link",
+            "공통",
+            "URL"
+          ],
+          [
+            2,
+            1,
+            "link",
+            "공통",
+            "URL"
+          ]
+        ],
+        "uncertain": 3,
+        "ms": 1.071382
+      },
+      {
+        "exact_quote": 4,
+        "wrong_stage": 1,
+        "id": "T01",
+        "src": "T",
+        "target": 6,
+        "pred": 4,
+        "tp": 3,
+        "evidence": 3,
+        "missed": [
+          [
+            1,
+            "deadline",
+            "1차 기획서",
+            "05.13 10:00"
+          ],
+          [
+            1,
+            "content",
+            "1차 기획서",
+            "제안 요약"
+          ],
+          [
+            1,
+            "format",
+            "1차 기획서",
+            "WEBFORM"
+          ]
+        ],
+        "extra": [
+          [
+            1,
+            "deadline",
+            "공통",
+            "05.13 10:00"
+          ]
+        ],
+        "need": [],
+        "flagged": [],
+        "dates_complete": false,
+        "predictions": [
+          [
+            1,
+            4,
+            "deadline",
+            "공통",
+            "05.13 10:00"
+          ],
+          [
+            1,
+            8,
+            "format",
+            "1차 기획서",
+            "PDF"
+          ],
+          [
+            1,
+            10,
+            "format",
+            "1차 기획서",
+            "PDF"
+          ],
+          [
+            2,
+            2,
+            "deadline",
+            "1차 기획서",
+            "05.13 10:00"
+          ]
+        ],
+        "uncertain": 3,
+        "ms": 0.694037
+      },
+      {
+        "exact_quote": 2,
+        "wrong_stage": 0,
+        "id": "I01",
+        "src": "I",
+        "target": 5,
+        "pred": 2,
+        "tp": 2,
+        "evidence": 2,
+        "missed": [
+          [
+            1,
+            "format",
+            "1차 기획서",
+            "WEBFORM"
+          ],
+          [
+            1,
+            "content",
+            "1차 기획서",
+            "문제 정의 및 근거"
+          ],
+          [
+            1,
+            "content",
+            "1차 기획서",
+            "구현 계획"
+          ]
+        ],
+        "extra": [],
+        "need": [],
+        "flagged": [],
+        "dates_complete": true,
+        "predictions": [
+          [
+            2,
+            2,
+            "deadline",
+            "1차 기획서",
+            "03.29 10:00"
+          ],
+          [
+            3,
+            2,
+            "deadline",
+            "1차 기획서",
+            "03.29 10:00"
+          ]
+        ],
+        "uncertain": 0,
+        "ms": 0.266369
+      },
+      {
+        "exact_quote": 1,
+        "wrong_stage": 0,
+        "id": "I02",
+        "src": "I",
+        "target": 3,
+        "pred": 1,
+        "tp": 1,
+        "evidence": 1,
+        "missed": [
+          [
+            2,
+            "deadline",
+            "공통",
+            "03.29 15:13"
+          ],
+          [
+            3,
+            "deadline",
+            "공통",
+            "03.29 15:13"
+          ]
+        ],
+        "extra": [],
+        "need": [],
+        "flagged": [],
+        "dates_complete": false,
+        "predictions": [
+          [
+            1,
+            2,
+            "link",
+            "공통",
+            "URL"
+          ]
+        ],
+        "uncertain": 3,
+        "ms": 0.366884
+      },
+      {
+        "exact_quote": 4,
+        "wrong_stage": 0,
+        "id": "I03",
+        "src": "I",
+        "target": 4,
+        "pred": 4,
+        "tp": 4,
+        "evidence": 4,
+        "missed": [],
+        "extra": [],
+        "need": [],
+        "flagged": [],
+        "dates_complete": true,
+        "predictions": [
+          [
+            1,
+            1,
+            "format",
+            "최종 발표자료",
+            "PDF"
+          ],
+          [
+            1,
+            2,
+            "format",
+            "최종 발표자료",
+            "PDF"
+          ],
+          [
+            2,
+            2,
+            "deadline",
+            "최종 발표자료",
+            "03.29 16:00"
+          ],
+          [
+            3,
+            2,
+            "deadline",
+            "최종 발표자료",
+            "03.29 16:00"
+          ]
+        ],
+        "uncertain": 0,
+        "ms": 0.342912
+      }
+    ],
+    "omissions": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 11,
+      "fn": 15,
+      "unscoped_warnings": 0,
+      "details": [
+        {
+          "case": "J01",
+          "name": "가상초안1.md",
+          "ms": 0.738237,
+          "missed": [
+            "UX/UI 설계 방향"
+          ],
+          "false_alarms": [],
+          "out_of_scope": [],
+          "expected": [
+            "UX/UI 설계 방향"
+          ]
+        },
+        {
+          "case": "J01",
+          "name": "가상초안2.md",
+          "ms": 0.852574,
+          "missed": [
+            "구현 계획",
+            "핵심 기능"
+          ],
+          "false_alarms": [],
+          "out_of_scope": [],
+          "expected": [
+            "구현 계획",
+            "핵심 기능"
+          ]
+        },
+        {
+          "case": "J01",
+          "name": "가상초안3.md",
+          "ms": 0.703851,
+          "missed": [
+            "UX/UI 설계 방향",
+            "구현 계획",
+            "핵심 기능"
+          ],
+          "false_alarms": [],
+          "out_of_scope": [],
+          "expected": [
+            "UX/UI 설계 방향",
+            "구현 계획",
+            "핵심 기능"
+          ]
+        },
+        {
+          "case": "W01",
+          "name": "가상초안4.md",
+          "ms": 0.271006,
+          "missed": [
+            "UX/UI 설계 방향"
+          ],
+          "false_alarms": [],
+          "out_of_scope": [],
+          "expected": [
+            "UX/UI 설계 방향"
+          ]
+        },
+        {
+          "case": "W01",
+          "name": "가상초안5.md",
+          "ms": 0.285087,
+          "missed": [
+            "제안 요약"
+          ],
+          "false_alarms": [],
+          "out_of_scope": [],
+          "expected": [
+            "제안 요약"
+          ]
+        },
+        {
+          "case": "W01",
+          "name": "가상초안6.md",
+          "ms": 0.234347,
+          "missed": [
+            "UX/UI 설계 방향",
+            "사용자 시나리오",
+            "제안 요약"
+          ],
+          "false_alarms": [],
+          "out_of_scope": [],
+          "expected": [
+            "UX/UI 설계 방향",
+            "사용자 시나리오",
+            "제안 요약"
+          ]
+        },
+        {
+          "case": "T01",
+          "name": "가상초안7.md",
+          "ms": 0.638822,
+          "missed": [],
+          "false_alarms": [],
+          "out_of_scope": [],
+          "expected": []
+        },
+        {
+          "case": "T01",
+          "name": "가상초안8.md",
+          "ms": 0.65109,
+          "missed": [
+            "제안 요약"
+          ],
+          "false_alarms": [],
+          "out_of_scope": [],
+          "expected": [
+            "제안 요약"
+          ]
+        },
+        {
+          "case": "I01",
+          "name": "가상초안9.md",
+          "ms": 0.208077,
+          "missed": [],
+          "false_alarms": [],
+          "out_of_scope": [],
+          "expected": []
+        },
+        {
+          "case": "I01",
+          "name": "가상초안10.md",
+          "ms": 0.222862,
+          "missed": [
+            "구현 계획"
+          ],
+          "false_alarms": [],
+          "out_of_scope": [],
+          "expected": [
+            "구현 계획"
+          ]
+        },
+        {
+          "case": "I01",
+          "name": "가상초안11.md",
+          "ms": 0.250233,
+          "missed": [
+            "구현 계획",
+            "문제 정의 및 근거"
+          ],
+          "false_alarms": [],
+          "out_of_scope": [],
+          "expected": [
+            "구현 계획",
+            "문제 정의 및 근거"
+          ]
+        }
+      ],
+      "recall": 0.0,
+      "fpr": 0.0,
+      "avg_ms": 0.45965327272727274
+    },
+    "timing": {
+      "first_ms": 0.252257,
+      "mean_with_first": 0.39266866666666667,
+      "mean_other_ms": 0.39968925,
+      "median_ms": 0.320263
+    }
+  }
+}

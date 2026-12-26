@@ -38,6 +38,16 @@ def when(match):
     dt=datetime(int(year or 2000),int(month),int(day),h,int(minute or 0))
     return (year+'.' if year else '')+dt.strftime('%m.%d')+(dt.strftime(' %H:%M') if hour else '')
 
+def inverted(start, end):
+    # Without a year, December -> January can be a valid cross-year period.
+    a,b=start.split(),end.split()
+    if len(a[0])==len(b[0])==10:
+        if a[0]!=b[0]:return a[0]>b[0]
+    elif a[0][-5:-3]!=b[0][-5:-3]:
+        return False
+    if a[0][-5:]!=b[0][-5:]:return a[0][-5:]>b[0][-5:]
+    return len(a)==len(b)==2 and a[1]>b[1]
+
 def extract(sources):
     facts=[]; unsure=[]
     for src in sources:
@@ -79,6 +89,9 @@ def extract(sources):
                     if len(dates)>2 or len(dates)==2 and not re.search('~|∼|부터|–| — | - ',x):
                         raise ValueError
                     values=[when(d) for d in dates]
+                    if len(values)==2 and inverted(*values):
+                        unsure.append(dict(ref,reason='마감이 접수 시작보다 이릅니다. 날짜와 연도를 확인하세요.'))
+                        continue
                     same_day=re.search(r'[,，]\s*([^,，]*?)같은\s*날\s*(\d{1,2}):(\d{2})',x)
                     if same_day and len(values)==1:
                         t=datetime(2000,1,1,int(same_day[2]),int(same_day[3])).strftime('%H:%M')
@@ -106,7 +119,7 @@ def extract(sources):
                 for title,aliases in TOPICS.items():
                     if any(compact(a) in compact(x) for a in aliases) and not re.search(r'배점|점수|평가\s*항목|\d+점',x):
                         add('content',title)
-            if len(facts)==before and ref not in unsure and x!=context and not re.search(r'기획서 필수 구성',x) and (typ!='other' or re.search('필수|마감|기한|제출|이하|미만|이내',x)):
+            if len(facts)==before and (not unsure or ref != unsure[-1]) and x!=context and not re.search(r'기획서 필수 구성',x) and (typ!='other' or re.search('필수|마감|기한|제출|이하|미만|이내',x)):
                 unsure.append(ref)
     return facts,unsure
 
